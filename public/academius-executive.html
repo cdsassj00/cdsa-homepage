@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>C레벨 임원과정 — AI 아카데미우스 | CDSA</title>
+<meta name="description" content="5시간 뒤, 내 업무를 대신하는 AI 에이전트를 들고 나갑니다. 회차당 6~8명, 개인 노트북 실습 중심의 C레벨 임원과정 4가지(각 하루 5시간). 행정안전부 AI챔피언 인증과정을 설계한 한국데이터사이언티스트협회(CDSA)가 직접 가르칩니다.">
+<meta property="og:title" content="AI 아카데미우스 — C레벨 임원을 위한 소수 정예 AI 실습 과정">
+<link rel="canonical" href="https://cdsa.kr/academius-executive.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "EducationalOrganization", "name": "한국데이터사이언티스트협회 AI 아카데미우스", "url": "https://cdsa.kr/academius-executive.html", "address": {"@type": "PostalAddress", "streetAddress": "벚꽃로36길 30, 6층 622호 (가산 KS TOWER)", "addressLocality": "금천구", "addressRegion": "서울특별시", "addressCountry": "KR"}}, {"@type": "Course", "name": "C레벨 임원과정 Ⅰ AI 에이전트 만들기 — 생성형 AI 원리 · 스킬 · MCP · 사내 문서 활용", "description": "LLM에서 AI 에이전트까지, 스킬과 MCP, 사내 문서 RAG, 24시간 일하는 나만의 AI 에이전트를 만드는 5시간 과정", "inLanguage": "ko-KR", "provider": {"@type": "Organization", "name": "한국데이터사이언티스트협회", "url": "https://cdsa.kr"}}, {"@type": "Course", "name": "C레벨 임원과정 Ⅱ 로컬 AI 매출 · 재무 분석 — 엑셀 통합 · 대시보드 · 경영보고서", "description": "회사 데이터를 외부로 내보내지 않는 로컬 AI로 매출·회계·재무·경쟁사·산업 동향을 분석하는 5시간 과정", "inLanguage": "ko-KR", "provider": {"@type": "Organization", "name": "한국데이터사이언티스트협회", "url": "https://cdsa.kr"}}, {"@type": "Course", "name": "C레벨 임원과정 Ⅲ AI 신사업 기획 — 사업모델 설계 · 제안서", "description": "PESTEL·5 Forces·SWOT·Ansoff·ERRC·비즈니스 모델 캔버스 등 10가지 프레임워크를 에이전트로 돌려 신사업을 설계하는 5시간 과정", "inLanguage": "ko-KR", "provider": {"@type": "Organization", "name": "한국데이터사이언티스트협회", "url": "https://cdsa.kr"}}, {"@type": "Course", "name": "C레벨 임원과정 Ⅳ AI 비서 만들기 — 그록봇·오픈봇·Codex·Claude Code", "description": "봇 에이전트와 코딩 에이전트로 24시간 일하는 나만의 AI 비서를 세우는 5시간 과정", "inLanguage": "ko-KR", "provider": {"@type": "Organization", "name": "한국데이터사이언티스트협회", "url": "https://cdsa.kr"}}]}</script>
+<meta property="og:image" content="https://cdsa.kr/academius/poster.jpg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NZL39P5EYZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NZL39P5EYZ');</script>
+<link rel="preload" as="font" type="font/woff2" href="academius/NotoSerifKR-sub.woff2?v=20" crossorigin>
+<style>
+@font-face{font-family:'Noto Serif KR';src:url(academius/NotoSerifKR-sub.woff2?v=20) format('woff2');font-weight:200 900;font-display:swap}
+.bg-primary.text-on-primary{background-image:linear-gradient(135deg,#b08a4c 0%,#e6d09c 38%,#c9a96a 58%,#9a763b 100%);border:1px solid #b08a4c}
+.bg-primary.text-on-primary:hover{filter:brightness(1.1)}
+.crumb{font-size:13px;color:#d0c5af}.crumb a:hover{color:#c9a96a}.crumb i{font-style:normal;color:#c9a96a;margin:0 8px}
+html,body{margin:0;padding:0}
+body{overscroll-behavior:none;word-break:keep-all}
+::-webkit-scrollbar{display:none}
+.font-mono-cinema{font-family:'Noto Serif KR',serif;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.reveal-item{opacity:0;transform:translateY(32px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.reveal-item.is-revealed{opacity:1;transform:none}
+.cinematic-phase{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;will-change:opacity,transform;padding:0 24px}
+#scrub-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ico{display:inline-block;line-height:1}
+.emblem{display:block;width:min(230px,58vw);aspect-ratio:1;margin:0 0 18px -6px;clip-path:inset(0 100% 0 0);transition:clip-path 1.9s cubic-bezier(.65,0,.35,1) .15s,filter .6s;animation:emb-float 7s ease-in-out infinite}
+.reveal-item.is-revealed .emblem{clip-path:inset(0 0 0 0)}
+article:hover .emblem{filter:drop-shadow(0 0 18px rgba(201,169,106,.35))}
+.emblem-sm{display:block;width:72px;height:72px;margin:-6px 0 4px -6px;opacity:.95}
+@keyframes emb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.emblem{animation:none;clip-path:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.reveal-item{transition:none!important;transform:none!important;opacity:1!important}}
+</style>
+<link rel="stylesheet" href="academius/academius.css?v=20">
+<style>.mb2{display:none}@media(max-width:1080px){.mb2{display:block;position:relative;width:44px;height:44px;background:none;border:0;cursor:pointer;margin-left:auto}.mb2 i{position:absolute;left:10px;right:10px;height:1px;background:#ece6da;transition:.3s}.mb2 i:first-child{top:17px}.mb2 i:last-child{top:27px}.mo2 .mb2 i:first-child{top:22px;transform:rotate(45deg)}.mo2 .mb2 i:last-child{top:22px;transform:rotate(-45deg)}#main-nav a.bg-primary{display:none}}.mn2{position:fixed;inset:0;z-index:39;background:#100d0a;padding:96px 30px 40px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:.35s;overflow:auto}.mn2 a{font-size:20px;padding:13px 0;border-bottom:1px solid rgba(236,230,218,.16);color:#ece6da}.mo2 .mn2{opacity:1;visibility:visible}.mo2 header{background:#100d0a!important;z-index:60!important}.need1{margin-top:16px;font-size:15px;color:#d9d0be}.need1 b{font-weight:500;color:#c9a96a;margin-right:10px}</style></head>
+<body class="bg-surface font-body text-body-md text-on-surface antialiased selection:bg-primary selection:text-on-primary relative overflow-x-hidden">
+
+<header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-md transition-all duration-500 shadow-[0_1px_12px_rgba(0,0,0,0.4)] border-b border-primary/10" id="main-nav">
+  <div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6">
+    <a class="group block select-none" href="academius.html">
+      <span class="font-display text-headline-sm text-primary tracking-wide block">AI 아카데미우스</span>
+      <span class="text-label-sm text-on-surface-variant tracking-wider block">C레벨 임원 AI 실습 과정 · CDSA</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8"><a class="text-label-md text-primary tracking-widest" href="academius.html">← AI 아카데미우스</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors tracking-widest" href="#why">왜 지금</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors tracking-widest" href="#programs-anchor">임원과정</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors tracking-widest" href="#directors-anchor">교수진</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors tracking-widest" href="#invitation-form">오시는 길</a>
+    </nav>
+    <a class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-primary text-on-primary text-label-md tracking-wider shadow-[0_0_20px_rgba(201,169,106,0.2)] hover:bg-primary-fixed transition-all duration-300" href="#invitation-form">수강 문의</a>
+  <button class="mb2" aria-label="메뉴" aria-expanded="false"><i></i><i></i></button></div>
+</header><div class="mn2"><a href="academius.html">AI 아카데미우스 홈</a><a href="academius.html#exe">C레벨 임원과정</a><a href="academius.html#pro">전문가 과정</a><a href="academius.html#car">커리어 과정</a><a href="academius.html#ent">기업 과정</a><a href="academius-curriculum.html">커리큘럼</a><a href="academius.html#faculty">교수진</a><a href="#invitation-form">과정 문의</a></div>
+
+<main class="w-full bg-surface relative" id="top">
+
+<!-- 1. 히어로 -->
+<section class="relative w-full border-b border-primary/10" style="min-height:74vh;background:linear-gradient(0deg,#131315 4%,rgba(14,14,16,.62) 60%,rgba(14,14,16,.5)),url(academius/photo-1.webp?v=20) center/cover">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12" style="padding-top:150px;padding-bottom:80px">
+    <p class="crumb" style="margin-bottom:70px"><a href="/">CDSA 홈</a><i>›</i><a href="academius.html">AI 아카데미우스</a><i>›</i><b style="color:#c9a96a">C레벨 임원과정</b></p>
+    <p class="text-label-lg text-primary mb-4">C레벨 임원과정 · 한 회차 6~8명</p>
+    <h1 class="font-display text-[32px] leading-[46px] md:text-[54px] md:leading-[70px] text-on-surface font-semibold tracking-tight mb-6">5시간 뒤, 내 업무를 대신하는<br class="hidden md:inline"/> <span class="text-primary">AI 에이전트</span>를 들고 나갑니다</h1>
+    <div class="flex flex-col sm:flex-row gap-4"><a class="inline-flex items-center justify-center px-8 py-4 rounded bg-primary text-on-primary text-label-lg font-semibold" href="#programs-anchor">임원과정 보기</a><a class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded bg-surface-container-high/80 text-on-surface text-label-lg border border-primary/25" href="#invitation-form">수강 문의</a></div>
+  </div>
+</section>
+
+<!-- 2. 왜 지금 배워야 하나 (영상) -->
+<section class="w-full py-24 bg-surface-container-lowest border-b border-primary/10" id="why">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-4 reveal-item">
+        <span class="text-label-md text-primary tracking-widest block mb-3">왜 지금 배워야 하나</span>
+        <h2 class="font-display text-[28px] leading-[40px] md:text-headline-lg text-on-surface">AI를 모르는 리더가<br class="hidden md:inline"/> 회사의 AI를 결정할 수는 없습니다</h2>
+        <p class="text-body-md text-on-surface-variant mt-4">직원은 이미 AI로 일하고 있고, AI는 질문에 답하는 챗봇에서 일을 끝내는 에이전트로 바뀌었습니다. 45초 영상으로 왜 지금 리더가 직접 배워야 하는지 정리했습니다.</p>
+        <p class="text-body-sm text-outline mt-3">영상은 소리 없이 재생됩니다. 설명을 들으시려면 영상의 소리를 켜 주세요.</p>
+      </div>
+      <div class="lg:col-span-8 reveal-item">
+        <div class="relative rounded-lg overflow-hidden border border-primary/30 shadow-[0_20px_50px_rgba(0,0,0,0.8)] bg-surface-container-lowest">
+          <video id="why-video" class="w-full block" style="aspect-ratio:16/9" src="academius/why.mp4?v=3" poster="academius/why-poster.jpg?v=3" muted playsinline loop preload="metadata" controls></video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 이런 분께 -->
+<section class="w-full py-24 bg-surface-dim border-b border-primary/10" id="for-whom">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="max-w-3xl mb-14 reveal-item">
+      <span class="text-label-md text-primary tracking-widest block mb-3">이런 분께 권합니다</span>
+      <h2 class="font-display text-[28px] leading-[40px] md:text-headline-lg text-on-surface">이런 고민이 있는 대표·임원께</h2>
+      <p class="text-body-md text-on-surface-variant mt-3">AI 기초 이론을 듣는 시간이 아닙니다. 실제 업무 하나를 골라, 하루 5시간 안에 AI에게 맡기는 방법까지 만들어 갑니다.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <a class="group flex gap-6 p-8 rounded-lg bg-surface-container border border-primary/20 hover:border-primary/60 transition-all duration-300 reveal-item" href="#course-1">
+        <span class="shrink-0 w-14 h-14 rounded-full border border-primary/60 flex items-center justify-center font-display text-primary text-[22px]">Ⅰ</span>
+        <div><h3 class="font-display text-headline-sm text-on-surface">"직원에게 AI를 시키기 전에, 내가 먼저 제대로 알고 싶다"</h3><p class="text-body-md text-on-surface-variant mt-3">ChatGPT에서 AI 에이전트까지 지난 4년의 변화를 그림으로 정리하고, 내 에이전트를 직접 만듭니다.</p><span class="inline-block mt-4 text-label-md text-primary tracking-wider">과정 Ⅰ AI 에이전트 만들기 →</span></div>
+      </a>
+      <a class="group flex gap-6 p-8 rounded-lg bg-surface-container border border-primary/20 hover:border-primary/60 transition-all duration-300 reveal-item" href="#course-2">
+        <span class="shrink-0 w-14 h-14 rounded-full border border-primary/60 flex items-center justify-center font-display text-primary text-[22px]">Ⅱ</span>
+        <div><h3 class="font-display text-headline-sm text-on-surface">"회사 숫자는 밖에 못 내보내는데, AI로 분석은 하고 싶다"</h3><p class="text-body-md text-on-surface-variant mt-3">내 PC 안에서만 도는 AI로 매출·재무·경쟁사를 분석하고, 월간 경영보고서를 자동으로 받아 봅니다.</p><span class="inline-block mt-4 text-label-md text-primary tracking-wider">과정 Ⅱ 로컬 AI 매출 · 재무 분석 →</span></div>
+      </a>
+      <a class="group flex gap-6 p-8 rounded-lg bg-surface-container border border-primary/20 hover:border-primary/60 transition-all duration-300 reveal-item" href="#course-3">
+        <span class="shrink-0 w-14 h-14 rounded-full border border-primary/60 flex items-center justify-center font-display text-primary text-[22px]">Ⅲ</span>
+        <div><h3 class="font-display text-headline-sm text-on-surface">"신사업을 같이 검토해 줄 참모가 필요하다"</h3><p class="text-body-md text-on-surface-variant mt-3">경영 분석 프레임워크 10가지를 AI가 돌리게 하고, 반대 의견까지 내는 나만의 참모를 만듭니다.</p><span class="inline-block mt-4 text-label-md text-primary tracking-wider">과정 Ⅲ AI 신사업 기획 →</span></div>
+      </a>
+      <a class="group flex gap-6 p-8 rounded-lg bg-surface-container border border-primary/20 hover:border-primary/60 transition-all duration-300 reveal-item" href="#course-4">
+        <span class="shrink-0 w-14 h-14 rounded-full border border-primary/60 flex items-center justify-center font-display text-primary text-[22px]">Ⅳ</span>
+        <div><h3 class="font-display text-headline-sm text-on-surface">"내가 자는 동안에도 일하는 AI 비서를 두고 싶다"</h3><p class="text-body-md text-on-surface-variant mt-3">그록봇·오픈봇 같은 봇 에이전트와 Codex·Claude Code로, 24시간 일하는 나만의 AI 비서를 세웁니다.</p><span class="inline-block mt-4 text-label-md text-primary tracking-wider">과정 Ⅳ AI 비서 만들기 →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. C레벨 임원과정 4가지 -->
+<section class="w-full py-28 bg-surface border-b border-primary/10" id="programs-anchor">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="mb-12 reveal-item">
+      <span class="text-label-md text-primary tracking-widest block mb-3">C레벨 임원과정</span>
+      <h2 class="font-display text-[30px] leading-[42px] md:text-[44px] md:leading-[58px] text-on-surface">네 개의 과정, <span class="text-primary">각각 다른 날</span> 하루 5시간</h2>
+      <p class="text-body-lg text-on-surface-variant mt-4 max-w-3xl">필요한 과정 하나만 골라 들으셔도 되고, 네 번에 걸쳐 모두 들으셔도 됩니다. 과정마다 실제로 만들어 가는 결과물이 있습니다.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-14 reveal-item">
+      <a href="#course-1" class="p-5 rounded-lg border border-primary/50 bg-primary/10 hover:bg-primary/20 transition-colors"><img class="emblem-sm" src="academius/emblems/emblem-1.webp?v=20" alt="" width="72" height="72" loading="lazy"/><span class="font-display text-primary text-[28px] leading-none">Ⅰ</span><p class="text-body-sm text-on-surface mt-3 font-semibold">AI 에이전트 만들기</p><p class="text-label-sm text-on-surface-variant mt-1 tracking-wider">첫째 날 · 5시간</p></a>
+      <a href="#course-2" class="p-5 rounded-lg border border-primary/25 bg-surface-container hover:border-primary/60 transition-colors"><img class="emblem-sm" src="academius/emblems/emblem-2.webp?v=20" alt="" width="72" height="72" loading="lazy"/><span class="font-display text-primary text-[28px] leading-none">Ⅱ</span><p class="text-body-sm text-on-surface mt-3 font-semibold">로컬 AI 매출 · 재무 분석</p><p class="text-label-sm text-on-surface-variant mt-1 tracking-wider">다른 날 · 5시간</p></a>
+      <a href="#course-3" class="p-5 rounded-lg border border-primary/25 bg-surface-container hover:border-primary/60 transition-colors"><img class="emblem-sm" src="academius/emblems/emblem-3.webp?v=20" alt="" width="72" height="72" loading="lazy"/><span class="font-display text-primary text-[28px] leading-none">Ⅲ</span><p class="text-body-sm text-on-surface mt-3 font-semibold">AI 신사업 기획</p><p class="text-label-sm text-on-surface-variant mt-1 tracking-wider">다른 날 · 5시간</p></a>
+      <a href="#course-4" class="p-5 rounded-lg border border-primary/25 bg-surface-container hover:border-primary/60 transition-colors"><img class="emblem-sm" src="academius/emblems/emblem-4.webp?v=20" alt="" width="72" height="72" loading="lazy"/><span class="font-display text-primary text-[28px] leading-none">Ⅳ</span><p class="text-body-sm text-on-surface mt-3 font-semibold">AI 비서 만들기</p><p class="text-label-sm text-on-surface-variant mt-1 tracking-wider">다른 날 · 5시간</p></a>
+    </div>
+    <div class="flex flex-col gap-8">
+      <article id="course-1" class="grid grid-cols-1 lg:grid-cols-12 gap-8 p-8 md:p-10 rounded-lg bg-surface-container-high border-2 border-primary shadow-[0_0_35px_rgba(201,169,106,0.12)] reveal-item">
+        <div class="lg:col-span-5">
+          <img class="emblem" src="academius/emblems/emblem-1.webp?v=20" alt="열쇠와 봉인 문서 동판화" width="560" height="560" loading="lazy"/>
+          <div class="flex items-center gap-3 mb-4"><span class="font-display text-primary text-[56px] leading-none">Ⅰ</span><span class="px-2.5 py-1 rounded bg-primary text-on-primary text-label-sm tracking-widest font-bold">처음이라면 여기부터</span></div>
+          <p class="text-label-md text-primary tracking-widest">C레벨 임원과정 Ⅰ · 하루 5시간 · 6~8명</p>
+          <h3 class="font-display text-[28px] leading-[38px] md:text-[34px] md:leading-[46px] text-on-surface mt-2">AI 에이전트 만들기</h3>
+          <p class="font-display text-headline-sm text-on-surface-variant mt-1">생성형 AI 원리 · 스킬 · MCP · 사내 문서 활용</p>
+          <p class="text-body-md text-on-surface-variant mt-4">4년 동안 미뤄 둔 AI 공부를 하루에 끝내고, 내 업무를 대신할 에이전트를 직접 만들어 나갑니다.</p>
+          <div class="p-4 rounded bg-surface-container-lowest border border-primary/25 mt-6"><span class="text-label-sm text-on-surface-variant tracking-widest">만들어 가는 것</span><p class="text-body-md text-primary mt-1">내 업무를 대신하는 AI 에이전트</p></div>
+        </div>
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <ul class="flex flex-col divide-y divide-outline-variant/30 text-body-md text-on-surface">
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">1~2시간</span><span>4년 동안 무슨 일이 있었나 — ChatGPT에서 AI 에이전트까지</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">3시간</span><span>AI에게 업무 매뉴얼을 주고, 공공데이터·법령·구글 드라이브에 연결하기</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">4시간</span><span>우리 회사 엑셀·한글·파워포인트 자료를 AI가 찾아 쓰게 하기</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">5시간</span><span>나만의 AI 에이전트 완성 — 24시간 일하게 하기</span></li>
+          </ul>
+          <a class="mt-6 w-full sm:w-auto self-start inline-flex items-center justify-center px-8 py-3.5 rounded bg-primary text-on-primary text-label-md tracking-wider font-semibold hover:bg-primary-fixed transition-colors" href="academius-course-1.html">과정 Ⅰ 자세히 보기</a>
+        </div>
+      </article>
+
+      <article id="course-2" class="grid grid-cols-1 lg:grid-cols-12 gap-8 p-8 md:p-10 rounded-lg bg-surface-container border border-primary/25 reveal-item">
+        <div class="lg:col-span-5">
+          <img class="emblem" src="academius/emblems/emblem-2.webp?v=20" alt="장부와 차트 동판화" width="560" height="560" loading="lazy"/>
+          <span class="font-display text-primary text-[56px] leading-none block mb-4">Ⅱ</span>
+          <p class="text-label-md text-primary tracking-widest">C레벨 임원과정 Ⅱ · 하루 5시간 · 6~8명</p>
+          <h3 class="font-display text-[28px] leading-[38px] md:text-[34px] md:leading-[46px] text-on-surface mt-2">로컬 AI 매출 · 재무 분석</h3>
+          <p class="font-display text-headline-sm text-on-surface-variant mt-1">엑셀 통합 · 대시보드 · 경영보고서 자동화</p>
+          <p class="text-body-md text-on-surface-variant mt-4">회사 데이터를 밖으로 내보내지 않고, 내 PC 안의 AI가 매출·재무·경쟁사를 읽고 보고합니다.</p>
+          <div class="p-4 rounded bg-surface-container-lowest border border-primary/25 mt-6"><span class="text-label-sm text-on-surface-variant tracking-widest">만들어 가는 것</span><p class="text-body-md text-primary mt-1">내 PC에서 도는 경영분석 AI + 월간 경영보고서</p></div>
+        </div>
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <ul class="flex flex-col divide-y divide-outline-variant/30 text-body-md text-on-surface">
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">1시간</span><span>회사 데이터가 밖으로 나가지 않는 AI를 내 PC에 설치하기</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">2시간</span><span>매출 — 흩어진 월별 엑셀을 대시보드 한 장으로</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">3시간</span><span>회계·재무 — 재무제표를 대화로 읽고 이상한 항목 찾기</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">4시간</span><span>경쟁사·업계 동향 — 공시와 뉴스를 근거 있는 요약으로</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">5시간</span><span>매달 받아 보는 경영보고서 자동으로 만들기</span></li>
+          </ul>
+          <a class="mt-6 w-full sm:w-auto self-start inline-flex items-center justify-center px-8 py-3.5 rounded bg-surface-container-high text-on-surface hover:text-primary border border-primary/30 hover:border-primary/60 text-label-md tracking-wider transition-colors" href="academius-course-2.html">과정 Ⅱ 자세히 보기</a>
+        </div>
+      </article>
+
+      <article id="course-3" class="grid grid-cols-1 lg:grid-cols-12 gap-8 p-8 md:p-10 rounded-lg bg-surface-container border border-primary/25 reveal-item">
+        <div class="lg:col-span-5">
+          <img class="emblem" src="academius/emblems/emblem-3.webp?v=20" alt="지도 위 체스 나이트 동판화" width="560" height="560" loading="lazy"/>
+          <span class="font-display text-primary text-[56px] leading-none block mb-4">Ⅲ</span>
+          <p class="text-label-md text-primary tracking-widest">C레벨 임원과정 Ⅲ · 하루 5시간 · 6~8명</p>
+          <h3 class="font-display text-[28px] leading-[38px] md:text-[34px] md:leading-[46px] text-on-surface mt-2">AI 신사업 기획</h3>
+          <p class="font-display text-headline-sm text-on-surface-variant mt-1">프레임워크 10가지 · 사업모델 설계 · 제안서</p>
+          <p class="text-body-md text-on-surface-variant mt-4">경영 분석 프레임워크 10가지는 AI가 돌리고, 판단은 리더가 합니다. 반대 의견까지 내는 참모를 둡니다.</p>
+          <div class="p-4 rounded bg-surface-container-lowest border border-primary/25 mt-6"><span class="text-label-sm text-on-surface-variant tracking-widest">만들어 가는 것</span><p class="text-body-md text-primary mt-1">신사업 제안서 1부 + 나의 비즈니스 참모 AI</p></div>
+        </div>
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <ul class="flex flex-col divide-y divide-outline-variant/30 text-body-md text-on-surface">
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">1시간</span><span>프레임워크 10가지 한눈에 보기, AI에게 분석법 가르치기</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">2시간</span><span>시장 읽기 — PESTEL · 5 Forces · 3C</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">3시간</span><span>기회 찾기 — SWOT · Ansoff · ERRC(블루오션)</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">4시간</span><span>사업 모델 짜기 — 비즈니스 모델 캔버스 9블록 · 린 캔버스</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">5시간</span><span>반대 의견까지 내는 나만의 비즈니스 참모 AI 완성</span></li>
+          </ul>
+          <a class="mt-6 w-full sm:w-auto self-start inline-flex items-center justify-center px-8 py-3.5 rounded bg-surface-container-high text-on-surface hover:text-primary border border-primary/30 hover:border-primary/60 text-label-md tracking-wider transition-colors" href="academius-course-3.html">과정 Ⅲ 자세히 보기</a>
+        </div>
+      </article>
+
+      <article id="course-4" class="grid grid-cols-1 lg:grid-cols-12 gap-8 p-8 md:p-10 rounded-lg bg-surface-container border border-primary/25 reveal-item">
+        <div class="lg:col-span-5">
+          <img class="emblem" src="academius/emblems/emblem-4.webp?v=20" alt="회중시계와 작은 봇 동판화" width="560" height="560" loading="lazy"/>
+          <span class="font-display text-primary text-[56px] leading-none block mb-4">Ⅳ</span>
+          <p class="text-label-md text-primary tracking-widest">C레벨 임원과정 Ⅳ · 하루 5시간 · 6~8명</p>
+          <h3 class="font-display text-[28px] leading-[38px] md:text-[34px] md:leading-[46px] text-on-surface mt-2">AI 비서 만들기</h3>
+          <p class="font-display text-headline-sm text-on-surface-variant mt-1">그록봇 · 오픈봇 · Codex · Claude Code</p>
+          <p class="text-body-md text-on-surface-variant mt-4">질문에 답만 하는 챗봇이 아니라, 리더가 자는 동안에도 일하는 AI 비서를 직접 세웁니다.</p>
+          <div class="p-4 rounded bg-surface-container-lowest border border-primary/25 mt-6"><span class="text-label-sm text-on-surface-variant tracking-widest">만들어 가는 것</span><p class="text-body-md text-primary mt-1">나만의 AI 비서 봇 + 비서 운영 매뉴얼</p></div>
+        </div>
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <ul class="flex flex-col divide-y divide-outline-variant/30 text-body-md text-on-surface">
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">1시간</span><span>챗봇과 AI 비서의 차이 — 네 가지 비서 방식 비교</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">2시간</span><span>그록봇 — 클라우드에서 24시간 일하는 비서</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">3시간</span><span>오픈봇 — ChatGPT 구독만으로 운영하는 나만의 비서</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">4시간</span><span>ChatGPT Codex · Claude Code — 내 컴퓨터의 파일을 다루는 비서</span></li>
+            <li class="flex items-start gap-4 py-3"><span class="text-primary text-label-md mt-1 w-16 shrink-0">5시간</span><span>어떤 일을 어떤 비서에게 맡길지 — 나만의 운영 원칙 정하기</span></li>
+          </ul>
+          <a class="mt-6 w-full sm:w-auto self-start inline-flex items-center justify-center px-8 py-3.5 rounded bg-surface-container-high text-on-surface hover:text-primary border border-primary/30 hover:border-primary/60 text-label-md tracking-wider transition-colors" href="academius-course-4.html">과정 Ⅳ 자세히 보기</a>
+        </div>
+      </article>
+    </div>
+    <p class="mt-10 text-body-md text-on-surface-variant reveal-item">개강일은 과정별로 따로 정합니다. 관심 과정을 남겨 주시면 가장 가까운 일정을 안내드립니다.</p>
+  </div>
+</section>
+
+<!-- 5. 누가 가르치나요 -->
+<section class="w-full py-28 bg-surface-container-lowest border-b border-primary/10" id="directors-anchor">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="max-w-4xl mb-14 reveal-item">
+      <span class="text-label-md text-primary tracking-widest block mb-3">누가 가르치나요</span>
+      <h2 class="font-display text-[30px] leading-[44px] md:text-[46px] md:leading-[60px] text-on-surface">정부가 <span class="text-primary">AI 교육의 기준</span>을 맡긴 사람들이<br class="hidden md:inline"/> 리더 옆자리에서 직접 가르칩니다</h2>
+      <p class="text-body-lg text-on-surface-variant mt-5">행정안전부 AI챔피언 인증평가와 해커톤 평가체계를 설계하고, 행안부·NIA 전문인재 과정의 주임교수를 4년째 맡고 있는 한국데이터사이언티스트협회(CDSA)입니다. 삼성전자 인재개발원부터 중앙부처까지, 600곳이 넘는 기관에서 강의했습니다.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-px rounded-xl overflow-hidden border border-primary/30 mb-14 reveal-item" style="background:rgba(201,169,106,.18)">
+      <div class="bg-surface-container-low p-6 text-center"><span class="font-display text-[34px] md:text-[48px] leading-none text-primary">600+</span><p class="text-label-md text-on-surface mt-3">강의한 기관</p><p class="text-body-sm text-on-surface-variant">대기업·중앙부처·공공기관</p></div>
+      <div class="bg-surface-container-low p-6 text-center"><span class="font-display text-[34px] md:text-[48px] leading-none text-primary">4년</span><p class="text-label-md text-on-surface mt-3">행안부·NIA 주임교수</p><p class="text-body-sm text-on-surface-variant">AI·데이터분석 전문인재 (2023–2026)</p></div>
+      <div class="bg-surface-container-low p-6 text-center"><span class="font-display text-[34px] md:text-[48px] leading-none text-primary">400억</span><p class="text-label-md text-on-surface mt-3">신사업 투자 컨설팅</p><p class="text-body-sm text-on-surface-variant">유한양행 신사업 BM·스핀오프</p></div>
+      <div class="bg-surface-container-low p-6 text-center"><span class="font-display text-[34px] md:text-[48px] leading-none text-primary">2회</span><p class="text-label-md text-on-surface mt-3">기관장 표창</p><p class="text-body-sm text-on-surface-variant">행정안전부장관 · 서울시의회 의장</p></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 mb-16 text-body-md text-on-surface reveal-item">
+      <p class="flex gap-3 border-b border-outline-variant/30 pb-4"><span class="text-primary font-display">—</span>행정안전부 <b class="font-semibold text-primary-fixed">AI챔피언</b> 인증평가·해커톤 과제와 평가체계 설계</p>
+      <p class="flex gap-3 border-b border-outline-variant/30 pb-4"><span class="text-primary font-display">—</span>국민권익위원회 <b class="font-semibold text-primary-fixed">인공지능·데이터심의위원회</b> 위원 (2026–2028)</p>
+      <p class="flex gap-3 border-b border-outline-variant/30 pb-4"><span class="text-primary font-display">—</span>행정안전부 공공데이터 전문위원 · 과기정통부 데이터 활용 자문위원</p>
+      <p class="flex gap-3 border-b border-outline-variant/30 pb-4"><span class="text-primary font-display">—</span>유한건강생활 CFO 시절 <b class="font-semibold text-primary-fixed">220억</b> 투자유치 — 경영을 아는 강사</p>
+      <p class="flex gap-3 border-b border-outline-variant/30 pb-4"><span class="text-primary font-display">—</span>저서 『AI, 지금부터 따라잡으면 됩니다』 『매일 하던 일을 AI에게 맡겼습니다』</p>
+      <p class="flex gap-3 border-b border-outline-variant/30 pb-4"><span class="text-primary font-display">—</span>아이뉴스24 보도 — 공공 AI 도입으로 "업무 시간 4.5시간 → 45분"</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="reveal-item"><div class="rounded-lg overflow-hidden border border-primary/25"><img class="w-full aspect-[4/5] object-cover object-top" src="tutors/shin-sungjin.jpg" alt="신성진 AI전문가" loading="lazy"/></div><h3 class="font-display text-headline-md text-on-surface mt-5">신성진</h3><p class="text-label-md text-primary tracking-wider">AI전문가</p><ul class="mt-3 flex flex-col gap-1.5 text-body-sm text-on-surface-variant"><li>· 경영지도사, 前 유한건강생활 경영지원실장(CFO)</li><li>· 행안부·NIA 전문인재 과정 주임교수</li><li>· 행안부 AI챔피언 인증과정 설계</li><li>· 국민권익위 인공지능·데이터심의위원</li></ul></div>
+      <div class="reveal-item"><div class="rounded-lg overflow-hidden border border-primary/25"><img class="w-full aspect-[4/5] object-cover object-top" src="tutors/lee-jungkyun.jpg" alt="이중균 AI전문가" loading="lazy"/></div><h3 class="font-display text-headline-md text-on-surface mt-5">이중균</h3><p class="text-label-md text-primary tracking-wider">AI전문가</p><ul class="mt-3 flex flex-col gap-1.5 text-body-sm text-on-surface-variant"><li>· 前 hy(한국야쿠르트) 데이터센터장·인재개발원장</li><li>· 前 LG텔레콤 CRM 기획·운영팀장</li><li>· 과기정통부·한국가스기술공사 AI 성과 심사위원</li><li>· 경상북도 의성군 정책자문위원</li></ul></div>
+      <div class="reveal-item"><div class="rounded-lg overflow-hidden border border-primary/25"><img class="w-full aspect-[4/5] object-cover object-top" src="tutors/hyun-jungkyun.jpg" alt="현중균 AI전문가" loading="lazy"/></div><h3 class="font-display text-headline-md text-on-surface mt-5">현중균</h3><p class="text-label-md text-primary tracking-wider">AI전문가</p><ul class="mt-3 flex flex-col gap-1.5 text-body-sm text-on-surface-variant"><li>· 디브릿지 대표, 前 슈파스 미래사업총괄</li><li>· 가톨릭대 의료AI 박사과정 수료</li><li>· 명지대 융합ICT·연성대 겸임교수</li><li>· Intel AI4FW Facilitator</li></ul></div>
+      <div class="reveal-item"><div class="rounded-lg overflow-hidden border border-primary/25"><img class="w-full aspect-[4/5] object-cover object-top" src="tutors/kim-yongjae.jpg" alt="김용재 AI전문가" loading="lazy"/></div><h3 class="font-display text-headline-md text-on-surface mt-5">김용재</h3><p class="text-label-md text-primary tracking-wider">AI전문가</p><ul class="mt-3 flex flex-col gap-1.5 text-body-sm text-on-surface-variant"><li>· 국가공인 AICE 자격증 전문강사</li><li>· AICE 수험서 2권 공저 (이패스코리아, 2026)</li><li>· 前 CJ올리브네트웍스·한국경제 DT 과정 주임교수</li><li>· 前 행안부 데이터분석 전문가 과정 교수</li></ul></div>
+    </div>
+    <div class="mt-16 pt-10 border-t border-outline-variant/30 reveal-item">
+      <p class="text-label-md text-primary tracking-widest mb-5">강의한 기관 일부</p>
+      <p class="font-display text-headline-sm text-on-surface leading-[42px]">행정안전부 · 과학기술정보통신부 · 인사혁신처 · 식품의약품안전처 · 법무부 · 농촌진흥청 · 소방청 · NIA · KOTRA · 한국전력공사 · LH · 국민건강보험공단 · <span class="text-primary">삼성전자 인재개발원</span> · SK텔레콤 · LG에너지솔루션 · LG인화원 · 한진그룹 · KCC · 카카오엔터테인먼트 · 풀무원 · 유한양행 · 아모레퍼시픽 · CJ올리브영 · HD현대중공업 · 한화투자증권</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 수업 방식 + 강의실 -->
+<section class="w-full py-28 bg-surface-dim border-b border-primary/10" id="how">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="max-w-3xl mb-14 reveal-item">
+      <span class="text-label-md text-primary tracking-widest block mb-3">수업 방식</span>
+      <h2 class="font-display text-[28px] leading-[40px] md:text-headline-lg text-on-surface">수업은 이렇게 진행됩니다</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+      <div class="p-8 rounded-lg bg-surface-container border border-primary/20 reveal-item"><span class="font-display text-primary text-[40px] leading-none">01</span><h3 class="font-display text-headline-sm text-on-surface mt-4">마주 앉아 원리 이해하기</h3><p class="text-body-md text-on-surface-variant mt-3">LLM, 에이전트, RAG 같은 용어를 쉬운 말과 그림으로 풀어 설명합니다. 비전공 임원도 한 번에 이해할 수 있게 풉니다.</p></div>
+      <div class="p-8 rounded-lg bg-surface-container border border-primary/20 reveal-item"><span class="font-display text-primary text-[40px] leading-none">02</span><h3 class="font-display text-headline-sm text-on-surface mt-4">내 노트북으로 직접 만들기</h3><p class="text-body-md text-on-surface-variant mt-3">가상의 예제가 아니라 각자의 보고서·회의·숫자로 실습합니다. 시간 대부분을 직접 만드는 데 씁니다.</p></div>
+      <div class="p-8 rounded-lg bg-surface-container border border-primary/20 reveal-item"><span class="font-display text-primary text-[40px] leading-none">03</span><h3 class="font-display text-headline-sm text-on-surface mt-4">결과물 점검과 회사 적용</h3><p class="text-body-md text-on-surface-variant mt-3">소규모라 강사가 한 사람씩 결과물을 봐 드립니다. 마지막에는 우리 회사에 어디부터 적용할지 정리해서 가져갑니다.</p></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 relative rounded-lg overflow-hidden border border-primary/25 shadow-2xl min-h-[280px] md:min-h-[420px] reveal-item">
+        <img class="absolute inset-0 w-full h-full object-cover" src="academius/photo-2.webp?v=20" alt="AI 아카데미우스 강의실 3D 렌더링 — 긴 테이블 두 개와 가죽 의자 여덟 개" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-transparent"></div>
+        <span class="absolute bottom-4 left-4 px-2.5 py-1 rounded bg-surface-container-lowest/85 border border-primary/30 text-label-md text-primary">실제 공간을 3D로 렌더링한 사진입니다.</span>
+      </div>
+      <div class="lg:col-span-5 reveal-item">
+        <span class="text-label-md text-primary tracking-widest block mb-3">왜 이 강의실인가</span>
+        <h3 class="font-display text-[24px] leading-[36px] md:text-headline-md text-on-surface">수십 명이 앉는 강의실에서는<br/> 질문이 사라집니다</h3>
+        <p class="text-body-md text-on-surface-variant mt-4">600곳 넘는 기관에서 강의하며 얻은 결론입니다. 그래서 8명이 각자의 업무를 테이블에 펼쳐 놓고, 얼굴을 보며 마음껏 묻고 바로 만들어 볼 수 있는 강의실을 따로 만들었습니다.</p>
+        <div class="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-outline-variant/30">
+          <div><span class="font-display text-primary text-[32px]">8석</span><p class="text-body-sm text-on-surface-variant">긴 테이블 두 개, 가죽 의자 8개</p></div>
+          <div><span class="font-display text-primary text-[32px]">서가</span><p class="text-body-sm text-on-surface-variant">생각이 먼저 나오는 벽</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 수강 문의 + 오시는 길 -->
+<section class="w-full py-28 bg-surface-dim border-t border-primary/10" id="invitation-form">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 flex flex-col gap-6 reveal-item" id="location-anchor">
+        <span class="text-label-md text-primary tracking-widest">수강 문의 · 오시는 길</span>
+        <h2 class="font-display text-[30px] leading-[42px] md:text-[40px] md:leading-[52px] text-on-surface">관심 과정을 남겨 주시면<br/> <span class="text-primary">일정을 안내드립니다</span></h2>
+        <p class="text-body-md text-on-surface-variant">원하시는 과정과 희망 일정을 남겨 주시면 회차와 진행 방식을 개별로 안내드립니다. 회사 단위 문의도 같은 창구로 받습니다.</p>
+        <div class="rounded-lg bg-surface-container border border-primary/20 overflow-hidden">
+          <div class="h-44 bg-cover bg-center relative" style="background-image:url('academius/photo-1.webp?v=20')"><div class="absolute inset-0 bg-surface-container-lowest/30"></div><span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/85 border border-primary/30 text-label-sm text-primary">622호 강의실</span></div>
+          <div class="p-6 flex flex-col gap-4">
+            <div><span class="text-label-sm text-on-surface-variant tracking-widest">주소</span><p class="text-body-md text-on-surface mt-1">서울특별시 금천구 벚꽃로36길 30<br/>KS TOWER 6층 622호</p></div>
+            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-outline-variant/30">
+              <div><span class="text-label-sm text-on-surface-variant tracking-widest">정원</span><p class="text-body-md text-on-surface mt-1">회차당 6~8명</p></div>
+              <div><span class="text-label-sm text-on-surface-variant tracking-widest">준비물</span><p class="text-body-md text-on-surface mt-1">개인 노트북</p></div>
+            </div>
+            <a class="inline-flex items-center justify-center gap-2 py-3 rounded border border-primary/40 text-label-md text-primary tracking-wider hover:bg-primary/10 transition-colors" href="https://map.naver.com/p/search/%EB%B2%9A%EA%BD%83%EB%A1%9C36%EA%B8%B8%2030" target="_blank" rel="noopener"><span class="ico text-base"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>지도에서 보기</a>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-7 reveal-item">
+        <div class="p-8 sm:p-12 rounded-xl bg-surface-container border border-primary/30 shadow-[0_25px_60px_rgba(0,0,0,0.85)]">
+          <div class="mb-8">
+            <h2 class="font-display text-[24px] leading-[36px] md:text-headline-md text-on-surface">수강 신청서</h2>
+            <p class="text-body-md text-on-surface-variant mt-2">필수 항목은 성함과 이메일입니다. 남겨 주신 연락처로 직접 회신드립니다.</p>
+          </div>
+          <form class="flex flex-col gap-6" id="inq-form">
+            <input name="website" style="display:none" tabindex="-1" autocomplete="off"/>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="flex flex-col gap-2"><label class="text-label-md text-on-surface tracking-wider">성함 *</label><input name="name" required maxlength="50" class="w-full px-4 py-3.5 rounded bg-surface-container-lowest border border-outline-variant/40 text-on-surface placeholder:text-on-surface-variant/40 focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="홍길동" type="text"/></div>
+              <div class="flex flex-col gap-2"><label class="text-label-md text-on-surface tracking-wider">이메일 *</label><input name="email" required maxlength="100" class="w-full px-4 py-3.5 rounded bg-surface-container-lowest border border-outline-variant/40 text-on-surface placeholder:text-on-surface-variant/40 focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="name@company.com" type="email"/></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="flex flex-col gap-2"><label class="text-label-md text-on-surface tracking-wider">회사 · 직함</label><input name="org" maxlength="100" class="w-full px-4 py-3.5 rounded bg-surface-container-lowest border border-outline-variant/40 text-on-surface placeholder:text-on-surface-variant/40 focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="(주)회사명 / 대표이사" type="text"/></div>
+              <div class="flex flex-col gap-2"><label class="text-label-md text-on-surface tracking-wider">연락처</label><input name="phone" maxlength="20" class="w-full px-4 py-3.5 rounded bg-surface-container-lowest border border-outline-variant/40 text-on-surface placeholder:text-on-surface-variant/40 focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="010-0000-0000" type="tel"/></div>
+            </div>
+            <div class="flex flex-col gap-2"><label class="text-label-md text-on-surface tracking-wider">관심 과정 *</label>
+              <select name="prog" class="w-full px-4 py-3.5 rounded bg-surface-container-lowest border border-outline-variant/40 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                <option value="과정 Ⅰ">임원과정 Ⅰ · AI 에이전트 만들기 — 생성형 AI 원리 · 스킬 · MCP</option>
+                <option value="과정 Ⅱ">임원과정 Ⅱ · 로컬 AI 매출 · 재무 분석 — 엑셀 통합 · 대시보드 · 경영보고서</option>
+                <option value="과정 Ⅲ">임원과정 Ⅲ · AI 신사업 기획 — 사업모델 설계 · 제안서</option>
+                <option value="과정 Ⅳ">임원과정 Ⅳ · AI 비서 만들기 — 그록봇·오픈봇·Codex·Claude Code</option>
+                <option value="기업 맞춤형 바이브코딩">기업 맞춤형 바이브코딩</option>
+                <option value="직무별 맞춤형 바이브코딩">직무별 맞춤형 바이브코딩 & AI 실무</option>
+                <option value="미정">아직 정하지 않음</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-2"><label class="text-label-md text-on-surface tracking-wider">문의 내용</label><textarea name="message" rows="3" maxlength="1500" class="w-full px-4 py-3.5 rounded bg-surface-container-lowest border border-outline-variant/40 text-on-surface placeholder:text-on-surface-variant/40 focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-none" placeholder="희망 일정, 참여 인원, AI로 해결하고 싶은 업무를 편하게 적어 주세요."></textarea></div>
+            <div class="p-4 rounded bg-surface-container-lowest border border-primary/20 flex items-start gap-3"><input name="consent" class="mt-1 rounded text-primary focus:ring-primary bg-surface-container border-outline-variant" id="privacy-agree" required type="checkbox"/><label class="text-body-sm text-on-surface-variant cursor-pointer" for="privacy-agree"><strong class="text-primary font-semibold">[필수] 개인정보 수집 동의</strong><br/>문의 회신을 위해 성함·이메일·회사·연락처를 수집하며, 회신 목적으로만 이용합니다.</label></div>
+            <button id="inq-btn" class="w-full mt-2 py-4 rounded bg-primary text-on-primary text-label-lg tracking-widest font-semibold shadow-[0_0_30px_rgba(201,169,106,0.3)] hover:bg-primary-fixed transition-all duration-300 flex items-center justify-center gap-2" type="submit"><span>수강 문의 보내기</span><span class="ico text-base">→</span></button>
+            <p id="inq-err" class="hidden text-body-sm text-center" style="color:#E39B7B">전송에 실패했습니다. 잠시 후 다시 시도하시거나 sjshin@cdsa.kr 로 연락 주세요.</p>
+          </form>
+          <div id="inq-done" class="hidden text-center py-10"><span class="ico text-primary text-5xl">✓</span><p class="font-display text-headline-md text-on-surface mt-4">접수되었습니다</p><p class="text-body-md text-on-surface-variant mt-2">남겨 주신 연락처로 곧 안내드리겠습니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="w-full bg-surface-container-lowest text-on-surface-variant py-16 border-t border-outline-variant/30">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12">
+      <div class="md:col-span-5 flex flex-col gap-4"><div class="font-display text-headline-sm text-primary tracking-wide">AI 아카데미우스</div><p class="text-body-sm max-w-md">C레벨 임원과 핵심 인재를 위한 소수 정예 AI 실습 과정. 한국데이터사이언티스트협회(CDSA)가 설계하고 운영합니다.</p></div>
+      <div class="md:col-span-4 flex flex-col gap-2"><div class="text-label-lg text-on-surface tracking-widest mb-1">오시는 길</div><p class="text-body-sm">서울특별시 금천구 벚꽃로36길 30, 6층 622호<br/>(가산동, 가산 KS TOWER)</p></div>
+      <div class="md:col-span-3 flex flex-col gap-2"><div class="text-label-lg text-on-surface tracking-widest mb-1">C레벨 임원과정</div><ul class="flex flex-col gap-1.5 text-body-sm"><li><a class="hover:text-primary" href="academius-course-1.html">Ⅰ AI 에이전트 만들기</a></li><li><a class="hover:text-primary" href="academius-course-2.html">Ⅱ 로컬 AI 매출 · 재무 분석</a></li><li><a class="hover:text-primary" href="academius-course-3.html">Ⅲ AI 신사업 기획</a></li><li><a class="hover:text-primary" href="academius-course-4.html">Ⅳ AI 비서 만들기</a></li><li><a class="hover:text-primary" href="academius.html#ent">기업 과정</a></li></ul></div>
+    </div>
+    <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-body-sm border-t border-outline-variant/20">
+      <div class="text-label-sm tracking-wider">㈜한국데이터사이언티스트협회 (CDSA) · 325-88-02939 · 대표 신성진</div>
+      <div class="flex items-center gap-6 text-label-sm tracking-wider"><a class="hover:text-on-surface" href="/privacy.html">개인정보처리방침</a><a class="hover:text-on-surface" href="/">cdsa.kr</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 등장
+  var rv = document.querySelectorAll('.reveal-item');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-revealed'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -60px 0px', threshold:.12});
+    rv.forEach(function(el){ io.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add('is-revealed'); });
+
+  // 내비 배경
+  var nav = document.getElementById('main-nav');
+  addEventListener('scroll', function(){ nav.classList.toggle('bg-surface-container-lowest/95', scrollY > 60); }, {passive:true});
+
+  // 왜 지금 영상: 화면에 보일 때만 재생
+  var wv = document.getElementById('why-video');
+  if (wv && 'IntersectionObserver' in window) { new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var p = wv.play(); if(p && p.catch) p.catch(function(){}); } else wv.pause(); }); }, {threshold:.4}).observe(wv); }
+
+  // 카드 문의 버튼 → 선택값
+  var sel = document.querySelector('#inq-form select[name=prog]');
+  document.querySelectorAll('[data-prog]').forEach(function(a){ a.addEventListener('click', function(){ sel.value = a.dataset.prog; }); });
+
+  // 문의 전송
+  var f = document.getElementById('inq-form');
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault(); var b = document.getElementById('inq-btn'), er = document.getElementById('inq-err');
+    b.disabled = true; er.classList.add('hidden');
+    var label = sel.options[sel.selectedIndex].text;
+    fetch('/api/inquiry', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({course:'AI 아카데미우스 - ' + label, name:f.name.value, email:f.email.value, org:f.org.value, phone:f.phone.value, message:f.message.value, website:f.website.value, consent:f.consent.checked})})
+      .then(function(r){ if(!r.ok) throw 0; f.classList.add('hidden'); document.getElementById('inq-done').classList.remove('hidden'); if(typeof gtag === 'function') gtag('event', 'inquiry_submit', {course:'academius-salon'}); })
+      .catch(function(){ b.disabled = false; er.classList.remove('hidden'); });
+  });
+});
+</script>
+<script>(function(){var b=document.body,m=document.querySelector(".mb2");if(!m)return;function t(o){b.classList.toggle("mo2",o);m.setAttribute("aria-expanded",o);document.documentElement.style.overflow=o?"hidden":""}m.onclick=function(){t(!b.classList.contains("mo2"))};document.querySelectorAll(".mn2 a").forEach(function(a){a.onclick=function(){t(false)}});addEventListener("keydown",function(e){if(e.key==="Escape")t(false)})})()</script></body>
+</html>

@@ -12,8 +12,9 @@ import Footer from './sections/Footer'
 import FloatingInsights from './sections/FloatingInsights'
 import FloatingSites from './sections/FloatingSites'
 import FloatingChat from './sections/FloatingChat'
-import ExecutiveLoungeStrip from './sections/FloatingLounge'
+import AcademiusStrip from './sections/FloatingLounge'
 import BuilderHost from './sections/BuilderHost'
+import AcademiusPopup from './sections/AcademiusPopup'
 
 function SectionDots() {
   return <div className="section-dots"><span /></div>
@@ -22,7 +23,7 @@ function SectionDots() {
 function App() {
   return (
     <div className="min-h-screen">
-      <ExecutiveLoungeStrip />
+      <AcademiusStrip />
       <Nav />
       <Hero />
       <SectionDots />
@@ -44,6 +45,7 @@ function App() {
       <FloatingSites />
       <FloatingChat />
       <BuilderHost />
+      <AcademiusPopup />
     </div>
   )
 }
