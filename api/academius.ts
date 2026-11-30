@@ -65,10 +65,39 @@ const auth = (key: string) => 'Basic ' + Buffer.from(key + ':').toString('base64
 const kst = (ms: number) => new Date(ms + 9 * 3600 * 1000).toISOString().slice(0, 19);
 
 let memo: { at: number; txs: Tx[] } | null = null;
+let flying: Promise<Tx[]> | null = null;
+
+/** 화면에 필요한 값만 돌려준다. 토스 결제 객체 전체(카드·구매자 정보 등)를 그대로 내보내지 않는다. */
+const pick = (d: Record<string, any>) => ({
+  status: d.status, orderId: d.orderId, orderName: d.orderName, totalAmount: d.totalAmount, method: d.method, approvedAt: d.approvedAt,
+  receipt: d.receipt && typeof d.receipt.url === 'string' ? { url: d.receipt.url } : null,
+  virtualAccount: d.virtualAccount
+    ? { bankCode: d.virtualAccount.bankCode, accountNumber: d.virtualAccount.accountNumber, customerName: d.virtualAccount.customerName, dueDate: d.virtualAccount.dueDate }
+    : null,
+});
+/** 토스가 준 실패 사유에서 코드와 문장만 */
+const fault = (d: Record<string, any>) => ({ code: d?.code, message: d?.message });
 
 /** 판매 시작일부터 지금까지의 거래 기록. 조회 기간을 28일씩 끊어서 가져온다. */
-async function transactions(key: string, fresh = false): Promise<Tx[]> {
-  if (!fresh && memo && Date.now() - memo.at < MEMO_MS) return memo.txs;
+/**
+ * maxAge(밀리초) 안에 받아 둔 것이 있으면 그것을 쓰고, 마침 받는 중이면 그 요청을 함께 쓴다.
+ * 0 이면 반드시 새로 받는다(승인 직후 재확인). 잘못된 요청을 연달아 보내 토스 조회를 계속 일으키는 것을 막는다.
+ */
+async function transactions(key: string, maxAge = MEMO_MS): Promise<Tx[]> {
+  if (maxAge > 0) {
+    if (memo && Date.now() - memo.at < maxAge) return memo.txs;
+    if (flying) return flying;
+  }
+  const job = load(key);
+  if (maxAge > 0) {
+    flying = job;
+    const done = () => { if (flying === job) flying = null; };
+    job.then(done, done);
+  }
+  return job;
+}
+
+async function load(key: string): Promise<Tx[]> {
   const out: Tx[] = [];
   const end = Date.now() + DAY;
   let from = Date.parse(SALES_FROM + 'T00:00:00+09:00');
@@ -149,6 +178,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // ── 결제 승인 ──
   const { paymentKey, orderId, amount } = req.body || {};
   if (!paymentKey || !orderId || !amount) return res.status(400).json({ error: 'Missing required fields' });
+  // 형식이 맞지 않는 요청은 토스에 묻기 전에 돌려보낸다
+  if (typeof paymentKey !== 'string' || typeof orderId !== 'string' || !/^[A-Za-z0-9_=-]{6,200}$/.test(paymentKey) || !/^[A-Za-z0-9_=-]{6,64}$/.test(orderId)) {
+    return res.status(400).json({ error: 'Invalid request' });
+  }
   const part = String(orderId).split('-');
   const c = COURSES.find((x) => x.prefix === part[0]);
   const s = c?.sessions.find((x) => x.code === part[1]);
@@ -161,7 +194,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // 1) 승인 전에 자리를 확인한다. 확인하지 못하면 승인하지 않는다.
   let txs: Tx[];
   try {
-    txs = await transactions(key, true);
+    txs = await transactions(key, 1500);
   } catch (e) {
     console.error('academius seat check', e);
     return res.status(503).json({ code: 'SEAT_CHECK_FAILED', message: 'Seat check failed; payment was not approved' });
@@ -173,7 +206,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     try {
       const r = await fetch(`${TOSS}/payments/${encodeURIComponent(paymentKey)}`, { headers });
       const d = await r.json();
-      return res.status(r.ok ? 200 : r.status).json(r.ok ? { ...d, ...extra } : d);
+      return res.status(r.ok ? 200 : r.status).json(r.ok ? { ...pick(d), ...extra } : fault(d));
     } catch {
       return res.status(500).json({ error: 'Payment lookup failed' });
     }
@@ -188,14 +221,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     const r = await fetch(`${TOSS}/payments/confirm`, { method: 'POST', headers, body: JSON.stringify({ paymentKey, orderId, amount }) });
     data = await r.json();
-    if (!r.ok) return res.status(r.status).json(data);
+    if (!r.ok) return res.status(r.status).json(fault(data));
   } catch {
     return res.status(500).json({ error: 'Payment confirmation failed' });
   }
 
   // 3) 승인 직후 다시 센다. 같은 순간에 들어온 결제로 정원을 넘었으면, 결제 순서가 정원 밖인 결제를 취소한다.
   try {
-    const list = holds(await transactions(key, true), c.prefix)[s.code] || [];
+    const list = holds(await transactions(key, 0), c.prefix)[s.code] || [];
     const rank = list.findIndex((h) => h.paymentKey === paymentKey);
     const over = rank >= 0 ? rank >= allowed : list.length >= allowed;
     if (over) {
@@ -210,5 +243,5 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     console.error('academius recheck', e); // 재확인 실패는 승인 결과를 바꾸지 않는다
   }
   memo = null;
-  return res.status(200).json({ ...data, ...extra });
+  return res.status(200).json({ ...pick(data), ...extra });
 }

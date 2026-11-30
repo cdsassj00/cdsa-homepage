@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>신청 결과 | AI 아카데미우스</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NZL39P5EYZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NZL39P5EYZ');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NZL39P5EYZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NZL39P5EYZ',{page_location:location.origin+location.pathname});</script>
 <link rel="stylesheet" href="academius/course.css?v=22"><style>body{min-height:100vh;display:flex;flex-direction:column}main{flex:1;padding:118px 0 90px}footer{margin-top:auto}[hidden]{display:none!important}
 h1{font-size:clamp(28px,3.2vw,40px);line-height:1.3;margin-top:8px}.cr{margin-bottom:26px}
 .dn{max-width:680px;text-align:center}.dn h1{margin-top:10px}.dn .tx{margin:16px auto 0;font-size:16.5px}
@@ -26,7 +26,8 @@ h1{font-size:clamp(28px,3.2vw,40px);line-height:1.3;margin-top:8px}.cr{margin-bo
 var C={"e1":{"prefix":"ACDE1","name":"AI 에이전트 만들기","track":"C레벨 임원과정 Ⅰ","short":"Ⅰ AI 에이전트 만들기","orderName":"AI 아카데미우스 C레벨 Ⅰ AI 에이전트 만들기","amount":396000,"page":"academius-course-1.html","sessions":[{"code":"1215","date":"2026-12-15","start":"13:00","end":"18:00"},{"code":"1218","date":"2026-12-18","start":"13:00","end":"18:00"},{"code":"1228","date":"2026-12-28","start":"13:00","end":"18:00"}]}},NOTES=["환불: 교육 3일 전 전액 / 당일 불가","교육 종료 후 전자세금계산서를 별도 발행합니다"],PLACE='서울 금천구 벚꽃로36길 30, KS TOWER 622호',PV=!!window.__ACD_PREVIEW,WD='일월화수목금토',q=new URLSearchParams(location.search);
 var BANK={'02':'KDB산업은행','03':'IBK기업은행','06':'KB국민은행','07':'Sh수협은행','11':'NH농협은행','20':'우리은행','23':'SC제일은행','27':'씨티은행','31':'iM뱅크','32':'부산은행','34':'광주은행','35':'제주은행','37':'전북은행','39':'경남은행','45':'새마을금고','48':'신협','71':'우체국','81':'하나은행','88':'신한은행','89':'케이뱅크','90':'카카오뱅크','92':'토스뱅크'};
 function $(i){return document.getElementById(i)}
-var pk=q.get('paymentKey'),oid=q.get('orderId')||'',am=Number(q.get('amount')),k,c=null;
+var pk=q.get('paymentKey'),oid=q.get('orderId')||'',am=Number(q.get('amount')),k,c=null,SK='acd_done';
+try{if(pk){sessionStorage.setItem(SK,JSON.stringify([pk,oid,am]));history.replaceState(null,'',location.pathname)}else{var sv=JSON.parse(sessionStorage.getItem(SK)||'null');if(sv&&sv.length===3){pk=String(sv[0]);oid=String(sv[1]);am=Number(sv[2])}}}catch(e){}
 for(k in C)if(C[k].prefix===oid.split('-')[0])c=C[k];if(!c)c=C[Object.keys(C)[0]];
 function won(n){return Number(n).toLocaleString('ko-KR')+'원'}
 function when(s){var d=new Date(s.date+'T00:00:00');return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+') '+s.start+' – '+s.end}
