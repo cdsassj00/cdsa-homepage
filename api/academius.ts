@@ -79,7 +79,7 @@ async function transactions(key: string, fresh = false): Promise<Tx[]> {
       const q = new URLSearchParams({ startDate: kst(from), endDate: kst(to), limit: '5000' });
       if (after) q.set('startingAfter', after);
       const r = await fetch(`${TOSS}/transactions?${q}`, { headers: { Authorization: auth(key) } });
-      if (!r.ok) throw new Error('transactions ' + r.status);
+      if (!r.ok) throw new Error('transactions ' + r.status + ' ' + (await r.text().catch(() => '')).slice(0, 300)); // 토스가 준 사유는 서버 기록에만 남긴다
       const list = (await r.json()) as Tx[];
       if (!Array.isArray(list)) throw new Error('transactions: unexpected response');
       out.push(...list);
