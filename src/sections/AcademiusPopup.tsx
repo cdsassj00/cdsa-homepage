@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 /**
  * AcademiusPopup
  * 홈 첫 화면에 뜨는 AI 아카데미우스 오픈 안내 팝업.
- * "오늘 하루 보지 않기"는 이 브라우저에만 기억한다. 해시로 들어온 방문(#curriculum 등)에는 띄우지 않는다.
+ * "오늘 하루 보지 않기"는 이 브라우저에만 기억한다. 해시로 바로 들어온 방문(#curriculum 등)에는 띄우지 않는다.
  */
 const KEY = 'cdsa:academius-popup-hide'
 const today = () => new Date().toLocaleDateString('sv-SE')
@@ -23,7 +23,11 @@ export default function AcademiusPopup() {
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   useEffect(() => {
-    if (window.location.hash || hiddenToday()) return
+    // 다른 곳에서 특정 구획(#curriculum 등)으로 바로 들어온 방문은 가리지 않는다. 맨 위(#top)나 새로 고침은 평소처럼 띄운다.
+    const hash = window.location.hash
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    const deepLink = hash !== '' && hash !== '#' && hash !== '#top' && nav?.type !== 'reload'
+    if (deepLink || hiddenToday()) return
     const t = window.setTimeout(() => setOpen(true), 900)
     return () => window.clearTimeout(t)
   }, [])

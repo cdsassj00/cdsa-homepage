@@ -79,13 +79,11 @@ export default function Nav() {
 
         <div className="flex items-center gap-3">
           <a
-            href="/executive-lounge.html"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/academius.html"
             className="hidden md:inline-flex items-center gap-1.5 text-[11px] tracking-[0.08em] font-serif font-semibold px-3.5 py-2 rounded-sm bg-ink-900 text-[#C9A96A] border border-[#C9A96A]/50 hover:bg-black hover:border-[#C9A96A] hover:shadow-[0_0_12px_rgba(201,169,106,0.25)] transition-all"
           >
             <span className="w-1 h-1 rounded-full bg-[#C9A96A]" />
-            경영자 AI 라운지
+            AI 아카데미우스
           </a>
           <button
             onClick={openInquiry}
