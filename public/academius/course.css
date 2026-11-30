@@ -120,3 +120,12 @@ header .w{height:66px;max-width:1200px}header .br{font-size:18px}.btn{padding:12
 #hero{padding:124px 0 72px}.num{font-size:42px;margin-bottom:12px}h1{font-size:clamp(32px,3.5vw,48px);font-weight:400;line-height:1.28;text-wrap:balance}.st{font-size:clamp(17px,1.5vw,21px)}.lead{font-size:clamp(16px,1.35vw,18px);margin-top:18px}.meta{margin-top:26px}.meta div{padding:14px 0}.meta b{font-size:20px}.meta span{font-size:13px}.bs{margin-top:26px}.emb{width:min(100%,340px)}
 .list li{font-size:15.5px;padding:13px 0 13px 26px}
 }
+
+/* ── 휴대폰 글자 크기 (mobile_css.py) ── */
+@media(max-width:760px){
+body{font-size:15px}.eb{font-size:12px}h2{font-size:22.5px;line-height:1.44}.tx{font-size:15px}header .br{font-size:18px}.btn{font-size:14px}
+.num{font-size:44px}h1{font-size:30px}h1[style]{font-size:28px!important}.st{font-size:16.5px}.lead{font-size:15.5px}.meta b{font-size:16.5px}.meta span{font-size:12px}
+.list li{font-size:15px}.hint{font-size:12.5px}.mod .h{font-size:38px}.mod .h small{font-size:12px}.mod .h.sm{font-size:26px}.mod h3{font-size:19px}
+.bx small,.ez small{font-size:12px}.c h3{font-size:17.5px}.c p,.c li{font-size:14px}.take .sf{font-size:19px}summary{font-size:16px}
+label{font-size:13px}#ok .sf{font-size:21px}footer{font-size:12.5px}.cr{font-size:12px}.pn small{font-size:12.5px}.pn b{font-size:17px}
+}

@@ -182,10 +182,13 @@ img.acd-pop-bg { animation: acd-zoom 14s ease-out both; }
   .acd-pop-box { aspect-ratio: auto; height: min(560px, 86svh); }
   .acd-pop-sh { background: linear-gradient(0deg, rgba(9, 7, 5, .97) 30%, rgba(9, 7, 5, .5) 60%, rgba(9, 7, 5, .1)); }
   .acd-pop-c { left: 30px; right: 30px; bottom: 78px; }
-  .acd-pop-c h2 { font-size: 29px; margin-top: 14px; }
-  .acd-pop-k { font-size: 14px; padding: 6px 11px 7px 18px; }
-  .acd-pop-l { font-size: 15.5px; }
-  .acd-pop-d { left: 0; right: 0; bottom: 24px; text-align: center; }
+  .acd-pop-c h2 { font-size: 24px; margin-top: 13px; }
+  .acd-pop-k { font-size: 12.5px; padding: 5px 9px 6px 15px; }
+  .acd-pop-l { font-size: 14px; margin-top: 10px; }
+  .acd-pop-m { font-size: 12.5px; }
+  .acd-pop-b { font-size: 13.5px; margin-top: 20px; }
+  .acd-pop-cta { padding: 10px 26px; }
+  .acd-pop-d { left: 0; right: 0; bottom: 24px; text-align: center; font-size: 12px; }
 }
 @keyframes acd-fade { from { opacity: 0; } }
 @keyframes acd-rise { from { opacity: 0; transform: translateY(22px); } }

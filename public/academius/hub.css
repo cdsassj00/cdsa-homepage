@@ -1,5 +1,5 @@
-@font-face{font-family:'Noto Sans KR Note';src:url(NotoSansKR-note.woff2?v=21) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Noto Serif KR';src:url(NotoSerifKR-sub.woff2?v=21) format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:'Noto Sans KR Note';src:url(NotoSansKR-note.woff2?v=22) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Noto Serif KR';src:url(NotoSerifKR-sub.woff2?v=22) format('woff2');font-weight:200 900;font-display:swap}
 :root{--bg:#131110;--deep:#0c0b0a;--card:#1b1816;--gold:#c9a96a;--ink:#ece6da;--mut:#cfc3ac;--line:rgba(201,169,106,.36);--metal:linear-gradient(135deg,#b08a4c 0%,#e6d09c 38%,#c9a96a 58%,#9a763b 100%)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -78,6 +78,11 @@ footer{padding:52px 0;background:#090807;color:var(--mut);font-size:14px;border-
 
 @media(max-width:760px){.note3d{right:0;left:0;text-align:center;bottom:9px;font-size:10.5px}}
 
+/* C레벨 진행 원칙 */
+.pr4{margin-top:44px;border-top:1px solid var(--line);padding-top:22px}.pr4 ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}.pr4 li{padding-right:18px}.pr4 li+li{padding-left:18px;border-left:1px solid rgba(201,169,106,.2)}.pr4 b{display:block;font-weight:500;font-size:16px;color:#e3cb94}.pr4 span{display:block;font-size:14px;color:var(--mut);line-height:1.7;margin-top:5px}
+@media(max-width:1080px){.pr4 ul{grid-template-columns:1fr 1fr;gap:20px 0}.pr4 li:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:760px){.pr4 ul{grid-template-columns:1fr;gap:16px}.pr4 li,.pr4 li+li{padding:0;border-left:0}}
+
 /* 교수진 */
 #faculty{background:var(--deep);border-top:1px solid var(--line)}
 .fs{display:grid;grid-template-columns:repeat(4,1fr);margin:54px 0 90px;border:solid var(--line);border-width:1px 0}.fs>div{padding:30px 22px;text-align:center}.fs>div+div{border-left:1px solid rgba(201,169,106,.2)}.fs b{display:block;font-size:clamp(28px,3.2vw,42px);line-height:1.2;font-weight:500;color:#e3cb94}.fs span{font-size:15px;color:var(--mut);line-height:1.6;display:block;margin-top:8px}
@@ -147,6 +152,27 @@ footer{font-size:13px}
 .need{display:grid;grid-template-columns:170px 1fr;gap:28px;margin-top:74px;padding:22px 26px;border:1px solid var(--line);background:rgba(201,169,106,.06);font-size:15.5px;line-height:1.75}.need b{font-weight:500;color:#e3cb94}.need span{color:#ddd2bc}
 #apply{padding-top:0}.seat{position:relative;height:min(76vh,700px);margin-bottom:84px;overflow:hidden;background:#080706}.seat video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.seat:after{content:'';position:absolute;inset:0;background:radial-gradient(56% 46% at 50% 50%,rgba(8,7,6,.5),rgba(8,7,6,.14) 74%,transparent),linear-gradient(0deg,var(--bg),transparent 20%,transparent 84%,rgba(8,7,6,.4));pointer-events:none}.seat .t{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}.seat .eb{font-size:14.5px;color:#f3e2b4;text-shadow:0 1px 12px rgba(0,0,0,.9)}.seat h2{font-size:clamp(32px,4.8vw,70px);line-height:1.28;font-weight:500;color:#fffdf6;margin-top:12px;letter-spacing:-.012em;text-shadow:0 2px 30px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)}.seat h2 b{font-weight:500;color:#ffe7a6}.seat .note3d{right:16px;bottom:12px;z-index:2}
 @media(min-width:761px){.ph h1{font-size:clamp(34px,4vw,58px)}}
+.op{display:inline-block;margin-left:12px;padding:1px 10px 2px;border:1px solid rgba(201,169,106,.6);border-radius:2px;font-weight:500;font-size:12.5px;line-height:1.6;color:#f0d9a0;vertical-align:1px;white-space:nowrap}
 #ok{line-height:1.9}
 @media(max-width:1080px){.mb{display:block}header .w{justify-content:flex-start}header .btn{margin-left:auto}}
-@media(max-width:760px){#hero-scrub-section{height:360vh}#space{height:430vh}header .btn{display:none}.mb{margin-left:auto}.tri{display:grid;grid-template-columns:1fr 1fr;width:min(320px,100%)}.tri span{padding:10px 8px}.tri span+span{border-left:0}.tri span:nth-child(even){border-left:1px solid var(--line)}.tri span:nth-child(n+3){border-top:1px solid var(--line)}.film.ppl img{aspect-ratio:4/3;object-position:58% 50%}.need{grid-template-columns:1fr;gap:4px;margin-top:56px;padding:18px 20px}.ph h1{font-size:34px}.seat{height:auto;aspect-ratio:620/800;margin-bottom:48px}.seat h2{font-size:35px}.seat h2 span,.seat h2 b{display:block}.seat .eb{font-size:13.5px}}
+@media(max-width:760px){#hero-scrub-section{height:360vh}#space{height:430vh}header .btn{display:none}.mb{margin-left:auto}.tri{display:grid;grid-template-columns:1fr 1fr;width:min(320px,100%)}.tri span{padding:10px 8px}.tri span+span{border-left:0}.tri span:nth-child(even){border-left:1px solid var(--line)}.tri span:nth-child(n+3){border-top:1px solid var(--line)}.film.ppl img{aspect-ratio:4/3;object-position:58% 50%}.need{grid-template-columns:1fr;gap:4px;margin-top:56px;padding:18px 20px}.ph h1{font-size:34px}.op{display:table;margin:7px 0 2px;font-size:12px}.seat{height:auto;aspect-ratio:620/800;margin-bottom:48px}.seat h2{font-size:35px}.seat h2 span,.seat h2 b{display:block}.seat .eb{font-size:13.5px}}
+
+/* ── 휴대폰 글자 크기 (mobile_css.py) ── */
+@media(max-width:760px){
+body{font-size:15px;line-height:1.8}.eb{font-size:12px}h2{font-size:23px;line-height:1.44}.tx{font-size:15px}.btn{font-size:14px}
+header .br{font-size:18px}header .br small{font-size:11px}
+.ph .kick{font-size:13.5px}.ph h1{font-size:28px}.ph .h{font-size:21px}.ph p:not([class]){font-size:15px}.tri span{font-size:12.5px}.tri b{font-size:16px}.ph .big8{font-size:64px}
+.man p.l{font-size:19px}.man .s{font-size:15px}
+#space .ttl h2{font-size:19px}#space .st .n{font-size:14px}#space .st h3{font-size:21px}#space .st p{font-size:14.5px}
+.film .cap{font-size:13.5px}.cmp h3{font-size:18.5px}.cmp li{font-size:14.5px}.co .n{font-size:28px}.co h3{font-size:18px}.co p{font-size:14.5px}
+#map .pn small{font-size:12.5px}#map .pn h3{font-size:23px}#map .pn p{font-size:15px}#map .lg button{font-size:13px}
+.bk .vol{font-size:12px}.bk h3{font-size:16.5px}.bk p{font-size:12.5px}
+.rw h3{font-size:17.5px}.rw p{font-size:14.5px}.rw .m{font-size:12.5px}.rw .go{font-size:13px}.op{font-size:11.5px}.need{font-size:13.5px}
+.fa h3{font-size:18px}.fa span{font-size:13px}.fa p{font-size:14px}.cl{font-size:15px}label{font-size:13.5px}#ok b{font-size:22px}footer{font-size:12.5px}
+.pr4 b{font-size:14.5px}.pr4 span{font-size:12.5px}.fs b{font-size:22px}.fs span{font-size:12.5px}.np b{font-size:19px}.np span{font-size:12.5px}.qt{font-size:20px}
+.tl button{font-size:14px}.tb dt{font-size:13px}.tb dd{font-size:14.5px}.jr b{font-size:17.5px}.jr span{font-size:14px}.jr small{font-size:12.5px}
+.pf .dm{font-size:13px}.pf h3{font-size:22px}.pf h3 span{font-size:13.5px}.pf .ln{font-size:15px}.st3 b{font-size:17px}.st3 span{font-size:12.5px}.pf li{font-size:14.5px}.kv{font-size:13.5px}
+.sg small{font-size:12.5px}.sg h3{font-size:20px}.sg p{font-size:14.5px}.sg .btn{font-size:13.5px}.fl button{font-size:13.5px}
+.wk b{font-size:14px}.wk small{font-size:12.5px}.cv em{font-size:12px}.cv small{font-size:11px}.bkz figcaption{font-size:12px}.bkz figcaption b{font-size:13px}.prs span{font-size:13px}.prs b{font-size:15px}
+.mn a{font-size:18px}.mn .btn{font-size:14.5px}.seat .eb{font-size:12px}.seat h2{font-size:26px}
+}

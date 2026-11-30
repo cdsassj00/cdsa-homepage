@@ -27,3 +27,11 @@ footer{padding:46px 0;background:#090807;color:#cfc3ac;font-size:14px;border-top
 
 /* 밀도 */
 @media(min-width:761px) and (hover:hover){body{font-size:15.5px}.w{max-width:1080px}header .w{height:66px}header .br{font-size:18px}.hd{padding:34px 0 46px;grid-template-columns:1fr 230px}.hd img{width:100%;height:auto}h1{font-size:clamp(28px,3.2vw,42px);font-weight:400}.ld{font-size:16px}.bk{padding:50px 56px 56px}}
+
+/* ── 휴대폰 글자 크기 (mobile_css.py) ── */
+@media(max-width:760px){
+body{font-size:15px}header .br{font-size:18px}header .br small{font-size:11px}.btn{font-size:14px}.cr{font-size:12.5px}.eb{font-size:12px}
+h1{font-size:27px}.ld{font-size:15.5px}.ov small{font-size:12.5px}.ov b{font-size:15px}.bk h2{font-size:21px}
+.se .t{font-size:15px}.se .t i{font-size:24px}.se h3{font-size:19px}.se small{font-size:13px}.op p{font-size:14.5px}
+.pn small{font-size:12.5px}.pn b{font-size:16.5px}footer{font-size:12.5px}.tk h2{font-size:23px}.tk h2 small{font-size:13px}.tb b{font-size:18px}
+}
