@@ -121,6 +121,23 @@ header .w{height:66px;max-width:1200px}header .br{font-size:18px}.btn{padding:12
 .list li{font-size:15.5px;padding:13px 0 13px 26px}
 }
 
+/* ── 과정 페이지 공통: AI 아카데미우스 소개(공간 3D 영상)와 교수진 얼굴 줄 (brand_block.py) ── */
+@font-face{font-family:'Noto Sans KR Note';src:url(NotoSansKR-note.woff2) format('woff2');font-weight:400;font-display:swap}
+.acdb{background:linear-gradient(180deg,#0b0a09,#16130f);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.acdb .w{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:44px 56px;align-items:center}
+.acdb-v{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0c0a08}
+.acdb-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.acdb-n{position:absolute;right:14px;bottom:10px;z-index:1;font:400 12px/1.4 'Noto Sans KR Note','Malgun Gothic',sans-serif;color:rgba(236,230,218,.62);text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.acdb h2 b{display:block;margin-top:8px;font-size:.6em;line-height:1.5;letter-spacing:.02em}
+.acdb-q{margin-top:18px;color:var(--ink);font-size:16.5px}.acdb .tx{margin-top:8px}
+.acdb-s{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:solid var(--line);border-width:1px 0}
+.acdb-s li{padding:20px 20px 18px 24px;border-left:1px solid rgba(201,169,106,.22)}.acdb-s li:first-child{padding-left:0;border-left:0}
+.acdb-s b{display:block;font:500 24px/1.3 'Noto Serif KR',serif;color:#e6d09c}.acdb-s span{display:block;margin-top:5px;font-size:13.5px;line-height:1.6;color:var(--mut)}
+.acdb-f{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:440px}
+.acdb-f img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.acdb-f b{display:block;margin-top:9px;font-weight:500;font-size:14.5px;color:var(--ink)}.acdb-f span{display:block;font-size:12px;color:var(--gold)}
+@media(max-width:900px){.acdb .w{grid-template-columns:minmax(0,1fr);gap:32px}.acdb-s{grid-template-columns:1fr 1fr}.acdb-s li{padding:18px 0 16px}.acdb-s li:nth-child(even){padding-left:20px}.acdb-s li:nth-child(odd){padding-right:14px;border-left:0}.acdb-s li:nth-child(n+3){border-top:1px solid rgba(201,169,106,.22)}}
+
 /* ── 휴대폰 글자 크기 (mobile_css.py) ── */
 @media(max-width:760px){
 body{font-size:15px}.eb{font-size:12px}h2{font-size:22.5px;line-height:1.44}.tx{font-size:15px}header .br{font-size:18px}.btn{font-size:14px}
@@ -128,4 +145,5 @@ body{font-size:15px}.eb{font-size:12px}h2{font-size:22.5px;line-height:1.44}.tx{
 .list li{font-size:15px}.hint{font-size:12.5px}.mod .h{font-size:38px}.mod .h small{font-size:12px}.mod .h.sm{font-size:26px}.mod h3{font-size:19px}
 .bx small,.ez small{font-size:12px}.c h3{font-size:17.5px}.c p,.c li{font-size:14px}.take .sf{font-size:19px}summary{font-size:16px}
 label{font-size:13px}#ok .sf{font-size:21px}footer{font-size:12.5px}.cr{font-size:12px}.pn small{font-size:12.5px}.pn b{font-size:17px}
+.acdb h2 b{font-size:14.5px;margin-top:6px}.acdb-q{font-size:15px}.acdb-s li{padding:16px 0 14px}.acdb-s li:nth-child(even){padding-left:18px}.acdb-n{font-size:10.5px;right:10px;bottom:7px}.acdb-s b{font-size:19px}.acdb-s span{font-size:12px}.acdb-f{gap:10px;margin-top:22px}.acdb-f b{font-size:13px}.acdb-f span{font-size:11px}
 }

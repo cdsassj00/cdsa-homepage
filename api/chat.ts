@@ -4,6 +4,217 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 const DEFAULT_MODEL = 'anthropic/claude-haiku-4.5';
 const FALLBACK_MODELS = ['google/gemini-2.5-flash'];
 
+// ── AI 아카데미우스 지식 ──
+// 아래 <academius> 구간은 academius3d/hub_refine/patch_chat.py 가 과정 원고(hub/data.py · course_pages/content.py)와
+// 개강 설정(hub_refine/open_config.py)에서 만들어 넣는다. 과정이나 개강 회차를 고치고 make.py 를 돌리면 함께 바뀐다.
+// 이 구간은 직접 고치지 말 것.
+type AcdCourse = { title: string; meta: string; desc: string; makes: string; url: string };
+type AcdOpen = { key: string; name: string; amount: number; capacity: number; url: string; sessions: { code: string; date: string; start: string; end: string }[] };
+type Academius = { place: string; notes: string[]; tracks: { name: string; url: string; courses: AcdCourse[] }[]; open: AcdOpen[] };
+// <academius>
+const ACADEMIUS: Academius = {
+  "place": "서울 금천구 벚꽃로36길 30, KS TOWER 622호",
+  "notes": [
+    "환불: 교육 3일 전 전액 / 당일 불가",
+    "교육 종료 후 전자세금계산서를 별도 발행합니다"
+  ],
+  "tracks": [
+    {
+      "name": "C레벨 임원과정",
+      "url": "https://cdsa.kr/academius-executive.html",
+      "courses": [
+        {
+          "title": "Ⅰ AI 에이전트 만들기",
+          "meta": "하루 5시간 · 6~8명",
+          "desc": "생성형 AI 원리부터 스킬 · MCP · RAG까지 배우고 내 업무 에이전트를 만듭니다",
+          "makes": "내 업무를 대신하는 AI 에이전트",
+          "url": "https://cdsa.kr/academius-course-1.html"
+        },
+        {
+          "title": "Ⅱ 로컬 AI 매출 · 재무 분석",
+          "meta": "하루 5시간 · 6~8명",
+          "desc": "회사 데이터를 밖으로 내보내지 않고 매출 · 재무 · 경쟁사를 AI로 분석합니다",
+          "makes": "내 PC에서 도는 경영분석 AI + 월간 경영보고서",
+          "url": "https://cdsa.kr/academius-course-2.html"
+        },
+        {
+          "title": "Ⅲ AI 신사업 기획",
+          "meta": "하루 5시간 · 6~8명",
+          "desc": "프레임워크 10가지를 AI로 돌려 신사업 제안서를 완성합니다",
+          "makes": "신사업 제안서 1부 + 나의 비즈니스 참모 AI",
+          "url": "https://cdsa.kr/academius-course-3.html"
+        },
+        {
+          "title": "Ⅳ AI 비서 만들기",
+          "meta": "하루 5시간 · 6~8명",
+          "desc": "그록봇 · 오픈봇 · Codex · Claude Code로 업무를 맡길 비서를 만듭니다",
+          "makes": "나만의 AI 비서 봇 + 비서 운영 매뉴얼",
+          "url": "https://cdsa.kr/academius-course-4.html"
+        },
+        {
+          "title": "생성형 AI 기초와 업무 활용",
+          "meta": "2시간씩 3회 · 6명 이내",
+          "desc": "ChatGPT · Claude · Gemini를 내 업무와 회사 문서에 쓰는 법을 배웁니다",
+          "makes": "나만의 AI 운영 환경과 운영 지침서",
+          "url": "https://cdsa.kr/academius-study.html"
+        }
+      ]
+    },
+    {
+      "name": "전문가 과정",
+      "url": "https://cdsa.kr/academius.html#pro",
+      "courses": [
+        {
+          "title": "AI챔피언 전문강사 양성",
+          "meta": "8모듈 · 6~8명",
+          "desc": "대한민국 공공대표강사 육성 프로젝트, 육성된 강사는 CDSA 강사진으로 활동합니다",
+          "makes": "하루 과정을 맡는 강의 포트폴리오 + CDSA 강사진 활동",
+          "url": "https://cdsa.kr/academius-instructor.html"
+        },
+        {
+          "title": "RAG & Context Injection",
+          "meta": "6모듈 · 6~8명",
+          "desc": "사내 문서를 AI에 정확히 넣고, 출처를 밝히는 답을 받는 시스템을 만듭니다",
+          "makes": "출처를 밝히는 사내 문서 RAG 챗봇 + 평가표",
+          "url": "https://cdsa.kr/academius-rag.html"
+        },
+        {
+          "title": "Agentic AI & 바이브코딩",
+          "meta": "6모듈 · 6~8명",
+          "desc": "AI 에이전트에게 일을 맡기고 말로 지시해 업무 프로그램을 완성합니다",
+          "makes": "내가 만들어 배포한 업무 프로그램 + 에이전트 작업 지침",
+          "url": "https://cdsa.kr/academius-agentic.html"
+        }
+      ]
+    },
+    {
+      "name": "커리어 과정",
+      "url": "https://cdsa.kr/academius.html#car",
+      "courses": [
+        {
+          "title": "취업준비 AI 역량강화",
+          "meta": "하루 8시간 · 오프라인 6~8명",
+          "desc": "취업에서 보여 줄 AI 실무역량의 증거 네 가지를 만듭니다",
+          "makes": "취업에서 보여 줄 네 가지 증거",
+          "url": "https://cdsa.kr/academius-career.html"
+        }
+      ]
+    },
+    {
+      "name": "기업 과정",
+      "url": "https://cdsa.kr/academius.html#ent",
+      "courses": [
+        {
+          "title": "AXP-10 생성형 AI 실무 심화",
+          "meta": "2일 16시간 · 6~8명",
+          "desc": "교육기획 · HR · 데이터 분석 · 보고서까지 직무에 AI를 붙이는 이틀 과정",
+          "makes": "직무별 프롬프트와 업무 흐름, 전략제안서",
+          "url": "https://cdsa.kr/academius-axp10.html"
+        },
+        {
+          "title": "기업 맞춤형 바이브코딩",
+          "meta": "일정 협의 · 우리 회사 단독",
+          "desc": "우리 회사에 필요한 프로그램을 임직원이 직접 만들어 갑니다",
+          "makes": "우리 회사에서 쓰는 프로그램 + 스스로 고칠 수 있는 설명서",
+          "url": "https://cdsa.kr/academius-corp-vibe.html"
+        },
+        {
+          "title": "직무별 맞춤형 바이브코딩 & AI 실무",
+          "meta": "직무 선택 · 일정 협의",
+          "desc": "기획 · 인사 · 재무 · 영업 · 지원 · 생산, 직무마다 다른 AI 실무와 업무 도구를 만듭니다",
+          "makes": "직무별 프롬프트 모음 + 직무별 업무 도구",
+          "url": "https://cdsa.kr/academius-corp-job.html"
+        }
+      ]
+    }
+  ],
+  "open": [
+    {
+      "key": "e1",
+      "name": "C레벨 임원과정 Ⅰ AI 에이전트 만들기",
+      "amount": 396000,
+      "capacity": 8,
+      "url": "https://cdsa.kr/academius-course-1.html#open",
+      "sessions": [
+        {
+          "code": "1215",
+          "date": "2026-12-15",
+          "start": "13:00",
+          "end": "18:00"
+        },
+        {
+          "code": "1218",
+          "date": "2026-12-18",
+          "start": "13:00",
+          "end": "18:00"
+        },
+        {
+          "code": "1228",
+          "date": "2026-12-28",
+          "start": "13:00",
+          "end": "18:00"
+        }
+      ]
+    }
+  ]
+};
+// </academius>
+
+type Seat = { code: string; open: boolean; past: boolean; left: number | null };
+const WD = '일월화수목금토';
+let seatMemo: { at: number; key: string; seats: Seat[] | null }[] = [];
+
+/** 회차별 자리 상태(같은 사이트의 /api/academius). 읽지 못하면 null — 그때는 자리 상태를 말하지 않는다. */
+async function seats(key: string): Promise<Seat[] | null> {
+  const hit = seatMemo.find((m) => m.key === key && Date.now() - m.at < 30000);
+  if (hit) return hit.seats;
+  let out: Seat[] | null = null;
+  try {
+    const r = await fetch('https://cdsa.kr/api/academius?c=' + encodeURIComponent(key), { signal: AbortSignal.timeout(1500) });
+    if (r.ok) {
+      const d = await r.json();
+      if (Array.isArray(d?.sessions)) out = d.sessions;
+    }
+  } catch {
+    /* 자리 상태 없이 답한다 */
+  }
+  seatMemo = [...seatMemo.filter((m) => m.key !== key), { at: Date.now(), key, seats: out }];
+  return out;
+}
+
+/** 질문을 받을 때마다 오늘 날짜 기준으로 만든다: 지난 회차는 빼고, 남은 회차에는 지금의 자리 상태를 붙인다. */
+async function academius(): Promise<string> {
+  const A = ACADEMIUS;
+  if (!A.tracks.length) return '';
+  const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  const L: string[] = [
+    '## AI 아카데미우스 (오프라인 소규모 과정) — https://cdsa.kr/academius.html',
+    `- CDSA가 ${A.place} 서재에서 여는 오프라인 워크샵. 한 회차 6~8명이 마주 앉아 각자의 노트북(Windows 또는 macOS, 지참)으로 실습하고 강사가 옆에서 함께 푼다. 원리부터 배워 바이브코딩으로 직접 만든다.`,
+    '- 전체 커리큘럼: https://cdsa.kr/academius-curriculum.html',
+  ];
+  for (const t of A.tracks) {
+    L.push(`- ${t.name} (${t.url})`);
+    for (const c of t.courses) L.push(`  · ${c.title} [${c.meta}] ${c.desc}.${c.makes ? ' 결과물: ' + c.makes + '.' : ''} ${c.url}`);
+  }
+  const up = A.open.map((o) => ({ ...o, sessions: o.sessions.filter((s) => s.date >= today) })).filter((o) => o.sessions.length);
+  L.push(`## 아카데미우스 개강 일정 (오늘은 ${today})`);
+  if (!up.length) L.push('- 지금 온라인으로 신청받는 개강 회차는 없다. 일정은 각 과정 페이지의 수강 문의나 sjshin@cdsa.kr 로 안내한다.');
+  for (const o of up) {
+    const live = await seats(o.key);
+    const rows = o.sessions.map((s) => {
+      const d = new Date(s.date + 'T00:00:00Z');
+      const v = live?.find((x) => x.code === s.code);
+      const state = !v ? '' : v.open ? (v.left == null ? ' — 신청 가능' : ` — 남은 자리 ${v.left}`) : v.past ? ' — 접수 종료' : ' — 마감';
+      return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일(${WD[d.getUTCDay()]}) ${s.start}–${s.end}${state}`;
+    });
+    L.push(`- ${o.name}: 수강료 ${o.amount.toLocaleString('ko-KR')}원(1인, VAT 포함). 회차: ${rows.join(' / ')}. 회차당 ${o.capacity}자리이고 자리가 차면 자동으로 마감된다. 신청과 결제(토스페이먼츠): ${o.url}`);
+    if (!live) L.push('  (자리 남음 여부는 방금 확인하지 못했다. 신청 화면에서 확인하도록 안내한다.)');
+  }
+  if (up.length) for (const n of A.notes) L.push('- ' + n);
+  L.push('- 위 개강 일정에 없는 과정의 일정과 수강료는 아직 정해지지 않았다. 해당 과정 페이지의 수강 문의로 희망 일정을 남기도록 안내한다.');
+  return L.join('\n');
+}
+
 // 지식 컨텍스트
 const SYSTEM = `당신은 한국데이터사이언티스트협회(CDSA, cdsa.kr) 홈페이지의 안내 도우미입니다. 방문자의 질문에 한국어 존댓말로, 간결하게(2~5문장) 답합니다.
 
@@ -20,6 +231,8 @@ const SYSTEM = `당신은 한국데이터사이언티스트협회(CDSA, cdsa.kr)
 2) 취업준비 AI 역량강화 과정 — https://cdsa.kr/courses/ai-jumpstart.html
    하루 8시간, 99,000원(라이브+다시보기 30일). 결과물 4종(AI 업무개선 사례, 데이터분석 미니 리포트, 업무자동화/바이브코딩 프로토타입, 나의 AI 역량 설명서). 페이지에서 토스페이먼츠로 바로 결제 가능.
 
+{{ACADEMIUS}}
+
 ## 관련 리소스
 - 블로그: https://cdsa.kr/blog/ — AI 에이전트, 하네스, MCP, System One, 로컬 시맨틱 검색, 바이브코딩 등 30여 편.
 - 로컬 시맨틱 검색 데모: https://cdsa.kr/apps/semantic-search.html — 서버 없이 브라우저에서 돌아가는 의미 검색 체험.
@@ -35,6 +248,8 @@ const SYSTEM = `당신은 한국데이터사이언티스트협회(CDSA, cdsa.kr)
 
 ## 답변 규칙
 - 모르는 내용, 확정되지 않은 일정·가격은 지어내지 말고 "확정되는 대로 안내되며, sjshin@cdsa.kr로 문의해 주세요"라고 안내.
+- AI 아카데미우스의 일정·수강료·자리 상태는 위 '아카데미우스 개강 일정'에 적힌 그대로만 안내한다. 마감이나 접수 종료로 적힌 회차는 권하지 말고, 남은 회차나 과정 페이지의 수강 문의를 안내한다.
+- 어떤 과정이 맞는지 묻는 방문자에게는 상황에 맞는 과정 한두 개를 골라 그 과정 페이지 URL과 함께 안내한다.
 - 마크다운 문법을 절대 쓰지 말 것 (굵게 **, 제목 ##, 링크 [](), 목록 기호 포함). 일반 텍스트 문장으로만 답한다. 관련 페이지가 있으면 URL을 그대로 적는다.
 - 협회의 내부 운영·조직 구성·재무 등 내부 사항은 답하지 않고 공식 문의로 안내.
 - CDSA와 무관한 질문(일반 상식, 숙제 등)은 정중히 사양하고 CDSA 교육·콘텐츠 관련 질문을 권유.
@@ -69,6 +284,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(500).json({ error: 'Chat configuration error' });
   }
   const model = process.env.OPENROUTER_MODEL || DEFAULT_MODEL;
+  const knowledge = await academius().catch(() => '');
+  const system = SYSTEM.replace('{{ACADEMIUS}}', () => knowledge);
 
   try {
     const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -83,7 +300,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         model,
         models: [model, ...FALLBACK_MODELS],
         max_tokens: 1024,
-        messages: [{ role: 'system', content: SYSTEM }, ...clean],
+        messages: [{ role: 'system', content: system }, ...clean],
       }),
     });
 
