@@ -137,20 +137,20 @@ const ACADEMIUS: Academius = {
       "url": "https://cdsa.kr/academius-course-1.html#open",
       "sessions": [
         {
-          "code": "1215",
-          "date": "2026-12-15",
-          "start": "13:00",
-          "end": "18:00"
-        },
-        {
-          "code": "1218",
-          "date": "2026-12-18",
+          "code": "1222",
+          "date": "2026-12-22",
           "start": "13:00",
           "end": "18:00"
         },
         {
           "code": "1228",
           "date": "2026-12-28",
+          "start": "13:00",
+          "end": "18:00"
+        },
+        {
+          "code": "1230",
+          "date": "2026-12-30",
           "start": "13:00",
           "end": "18:00"
         }

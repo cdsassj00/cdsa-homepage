@@ -24,17 +24,8 @@ const COURSES: Course[] = [
     "page": "academius-course-1.html",
     "sessions": [
       {
-        "code": "1215",
-        "date": "2026-12-15",
-        "start": "13:00",
-        "end": "18:00",
-        "capacity": 8,
-        "reserved": 0,
-        "closed": false
-      },
-      {
-        "code": "1218",
-        "date": "2026-12-18",
+        "code": "1222",
+        "date": "2026-12-22",
         "start": "13:00",
         "end": "18:00",
         "capacity": 8,
@@ -49,6 +40,33 @@ const COURSES: Course[] = [
         "capacity": 8,
         "reserved": 0,
         "closed": false
+      },
+      {
+        "code": "1230",
+        "date": "2026-12-30",
+        "start": "13:00",
+        "end": "18:00",
+        "capacity": 8,
+        "reserved": 0,
+        "closed": false
+      },
+      {
+        "code": "1215",
+        "date": "2026-12-15",
+        "start": "13:00",
+        "end": "18:00",
+        "capacity": 8,
+        "reserved": 0,
+        "closed": true
+      },
+      {
+        "code": "1218",
+        "date": "2026-12-18",
+        "start": "13:00",
+        "end": "18:00",
+        "capacity": 8,
+        "reserved": 0,
+        "closed": true
       }
     ]
   }
