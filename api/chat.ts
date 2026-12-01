@@ -26,7 +26,7 @@ const ACADEMIUS: Academius = {
         {
           "title": "Ⅰ AI 에이전트 만들기",
           "meta": "하루 5시간 · 6~8명",
-          "desc": "생성형 AI 원리부터 스킬 · MCP · RAG까지 배우고 내 업무 에이전트를 만듭니다",
+          "desc": "4년간의 AI 흐름을 하루에 정리하고, 스킬 · MCP · RAG로 내 업무 에이전트를 만듭니다",
           "makes": "내 업무를 대신하는 AI 에이전트",
           "url": "https://cdsa.kr/academius-course-1.html"
         },

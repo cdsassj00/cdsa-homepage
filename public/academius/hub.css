@@ -154,6 +154,17 @@ footer{font-size:13px}
 @media(min-width:761px){.ph h1{font-size:clamp(34px,4vw,58px)}}
 .op{display:inline-block;margin-left:12px;padding:1px 10px 2px;border:1px solid rgba(201,169,106,.6);border-radius:2px;font-weight:500;font-size:12.5px;line-height:1.6;color:#f0d9a0;vertical-align:1px;white-space:nowrap}
 #ok{line-height:1.9}
+/* 본 적은 있는데, 내가 하려면 막히는 것들 */
+.stk{margin-top:64px;padding:38px 44px 34px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(201,169,106,.07),rgba(201,169,106,.02))}.stk h3{font-size:21px;line-height:1.5;font-weight:500}.stk h3 b{font-weight:500;color:#e3cb94}.stk ul{list-style:none;margin-top:16px}.stk li{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:13px 0;border-top:1px solid rgba(201,169,106,.2);font-size:15.5px;line-height:1.7}.stk li b{font-weight:500;color:#e3cb94}.stk li span{color:#ddd2bc}.stk>p{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.85;color:var(--ink)}
+@media(max-width:760px){.stk{margin-top:44px;padding:26px 22px 24px}.stk h3{font-size:18px}.stk li{grid-template-columns:minmax(0,1fr);gap:2px;padding:12px 0;font-size:14.5px}.stk>p{font-size:14.5px}}
+/* 개강 중인 과정 줄: 금색 그라데이션과 은은한 빛. 그렇지 않은 과정은 한 톤 낮춘다(올리면 원래 밝기) */
+.rwo{position:relative;margin:10px -22px;padding-left:22px;padding-right:22px;border:1px solid rgba(230,208,156,.62);border-radius:4px;background:linear-gradient(100deg,rgba(201,169,106,.24),rgba(201,169,106,.07) 46%,rgba(201,169,106,.16));box-shadow:0 0 0 1px rgba(12,10,8,.7),0 0 22px rgba(230,208,156,.24),inset 0 0 36px rgba(201,169,106,.09);animation:rwglow 3.8s ease-in-out infinite}
+@keyframes rwglow{50%{box-shadow:0 0 0 1px rgba(12,10,8,.7),0 0 38px rgba(240,217,160,.42),inset 0 0 44px rgba(201,169,106,.14)}}
+.rwo h3{background:linear-gradient(180deg,#fff6dc,#ecd193 60%,#c9a96a);-webkit-background-clip:text;background-clip:text;color:transparent}.rwo:hover h3{color:transparent}.rwo p{color:#efe6d2}
+.rwo .go{background:var(--metal);color:#1a1408;border-color:transparent;font-weight:600}.rwo .op{background:var(--metal);color:#1a1408;border-color:transparent;font-weight:600}
+.acd-on .rw:not(.rwo)>*{opacity:.58;transition:opacity .3s}.acd-on .rw:not(.rwo):hover>*,.acd-on .rw:not(.rwo):focus-visible>*{opacity:1}
+@media(max-width:760px){.rwo{margin:8px -12px;padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){.rwo{animation:none}}
 @media(max-width:1080px){.mb{display:block}header .w{justify-content:flex-start}header .btn{margin-left:auto}}
 @media(max-width:760px){#hero-scrub-section{height:360vh}#space{height:430vh}header .btn{display:none}.mb{margin-left:auto}.tri{display:grid;grid-template-columns:1fr 1fr;width:min(320px,100%)}.tri span{padding:10px 8px}.tri span+span{border-left:0}.tri span:nth-child(even){border-left:1px solid var(--line)}.tri span:nth-child(n+3){border-top:1px solid var(--line)}.film.ppl img{aspect-ratio:4/3;object-position:58% 50%}.need{grid-template-columns:1fr;gap:4px;margin-top:56px;padding:18px 20px}.ph h1{font-size:34px}.op{display:table;margin:7px 0 2px;font-size:12px}.seat{height:auto;aspect-ratio:620/800;margin-bottom:48px}.seat h2{font-size:35px}.seat h2 span,.seat h2 b{display:block}.seat .eb{font-size:13.5px}}
 

@@ -106,7 +106,7 @@ show(0);var vis=false;seen($('.sg'),function(v){vis=v});setInterval(function(){i
 // ── 문의 위 영상: 의자와 시계 클로즈업 ──
 (function(){var v=$('.seat video');if(!v)return;if(MB){if(v.dataset.m)v.src=v.dataset.m;if(v.dataset.pm)v.poster=v.dataset.pm}if(reduce)return;seen(v,function(s){if(s){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})})();
 // ── 지난 개강 표시는 감춘다 ──
-$$('.op[data-until]').forEach(function(b){if(new Date(b.getAttribute('data-until')+'T23:59:59')<new Date())b.style.display='none'});
+$$('.op[data-until]').forEach(function(b){if(new Date(b.getAttribute('data-until')+'T23:59:59')<new Date()){b.style.display='none';var r=b.closest('.rwo');if(r){r.classList.remove('rwo');var g=r.querySelector('.go');if(g)g.textContent='자세히 보기'}}});if(!document.querySelector('.rwo'))document.documentElement.classList.remove('acd-on');
 // ── 휴대폰 메뉴 ──
 (function(){var m=$('.mb'),n=$('.mn'),b=document.body;function t(o){b.classList.toggle('mo',o);m.setAttribute('aria-expanded',o);n.setAttribute('aria-hidden',!o);document.documentElement.style.overflow=o?'hidden':''}
 m.addEventListener('click',function(){t(!b.classList.contains('mo'))});$$('.mn a').forEach(function(a){a.addEventListener('click',function(){t(false)})});addEventListener('keydown',function(e){if(e.key==='Escape')t(false)})})();
