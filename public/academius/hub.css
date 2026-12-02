@@ -1,5 +1,5 @@
-@font-face{font-family:'Noto Sans KR Note';src:url(NotoSansKR-note.woff2?v=22) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Noto Serif KR';src:url(NotoSerifKR-sub.woff2?v=22) format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:'Noto Sans KR Note';src:url(NotoSansKR-note.woff2?v=25) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Noto Serif KR';src:url(NotoSerifKR-sub.woff2?v=25) format('woff2');font-weight:200 900;font-display:swap}
 :root{--bg:#131110;--deep:#0c0b0a;--card:#1b1816;--gold:#c9a96a;--ink:#ece6da;--mut:#cfc3ac;--line:rgba(201,169,106,.36);--metal:linear-gradient(135deg,#b08a4c 0%,#e6d09c 38%,#c9a96a 58%,#9a763b 100%)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}

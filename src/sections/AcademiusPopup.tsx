@@ -105,7 +105,7 @@ export default function AcademiusPopup() {
             </a>
           </p>
         </div>
-        <p className="acd-pop-n">실제 공간을 3D로 렌더링한 사진입니다.</p>
+        <p className="acd-pop-n">실제 공간을 촬영해 연출·보정한 사진입니다.</p>
         <button type="button" onClick={() => close(true)} className="acd-pop-d">
           오늘 하루 보지 않기
         </button>
