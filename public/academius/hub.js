@@ -14,7 +14,7 @@ function Seq(cv,dir,n){var cx=cv.getContext('2d'),imgs=[],ok=[],last=-1,cur=0,st
  function near(i){if(ok[i])return i;for(var d=1;d<n;d++){if(i-d>=0&&ok[i-d])return i-d;if(i+d<n&&ok[i+d])return i+d}return -1}
  function draw(i){var k=near(i);if(k<0||k===last)return;last=k;var im=imgs[k],W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
  for(i=0;i<n;i+=12)order.push(i);for(i=0;i<n;i+=st)if(order.indexOf(i)<0)order.push(i);if(order.indexOf(n-1)<0)order.push(n-1);
- function pump(){while(started<order.length&&fly<6){(function(i){fly++;var im=new Image();im.onload=function(){ok[i]=true;fly--;last=-1;pump()};im.onerror=function(){fly--;pump()};var v=window.__VS&&window.__VS[dir];if(v){if(v[i])im.src=v[i];else setTimeout(im.onerror,0)}else im.src='academius/'+dir+'/f_'+pad(i+1)+'.webp?v=26';imgs[i]=im})(order[started++])}}
+ function pump(){while(started<order.length&&fly<6){(function(i){fly++;var im=new Image();im.onload=function(){ok[i]=true;fly--;last=-1;pump()};im.onerror=function(){fly--;pump()};var v=window.__VS&&window.__VS[dir];if(v){if(v[i])im.src=v[i];else setTimeout(im.onerror,0)}else im.src='academius/'+dir+'/f_'+pad(i+1)+'.webp?v=27';imgs[i]=im})(order[started++])}}
  q.target=0;q.start=function(){if(!started)pump()};q.tick=function(){cur+=reduce?(q.target-cur):(q.target-cur)*.14;draw(Math.round(cur))};size();addEventListener('resize',size)}
 var sec=$('#hero-scrub-section'),hero=new Seq($('#scrub-canvas'),MB?'h2m':'h2',N);hero.start();
 var ph=$$('.ph'),fill=$('.prog i');
