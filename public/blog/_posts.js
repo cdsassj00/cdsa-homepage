@@ -35,6 +35,17 @@
   // publishTime = '09:00:00' 같은 KST 시각. 미명시 시 '09:00:00'
   const POSTS = [
     {
+      slug: 'ai-curriculum-design-board',
+      title: '교육과정을 표 한 장으로 설계하다 — 생성형 AI 업무활용 교육과정 설계 보드, 그리고 쉽게 가르치는 법',
+      date: '2026. 12. 07',
+      category: 'AI 교육 설계',
+      href: '/blog/ai-curriculum-design-board.html',
+      author: '신성진',
+      publishTime: '09:00:00',
+      dek: '도구가 아니라 업무에서 시작하는 AI 교육. 업무 영역 × AI 활용 방법(L1 대화형~L4 구축형) 표에서 역량 모듈 83개, 실습 예시 591개를 골라 기관 맞춤 과정표를 만드는 설계 보드를 소개하고, 쉽게 이해되는 교육을 위한 다섯 가지 원칙을 정리합니다.',
+      views: { base: 10, daily: 8, publishedISO: '2026-12-07' },
+    },
+    {
       slug: 'november-2026-model-wave',
       title: '최근 2주, AI 모델이 한꺼번에 쏟아졌다 — 제미나이 4 하이드로젠·카본, 클로드 페이블 5.2, 뮤즈 엠버',
       date: '2026. 11. 14',

@@ -3,6 +3,11 @@ import { announcePanel, onPanelChange } from './floatingBus'
 
 const articles = [
   {
+    title: '교육과정을 표 한 장으로 설계하다 — AI 업무활용 교육과정 설계 보드',
+    description: '업무 영역 × AI 활용 방법 표에서 역량 모듈을 골라 기관 맞춤 과정표로. 쉽게 이해되는 AI 교육의 다섯 가지 원칙까지.',
+    href: '/blog/ai-curriculum-design-board.html',
+  },
+  {
     title: '이 열기가 금지령으로 끝나지 않으려면 — 공공 바이브코딩에 바라는 것',
     description: '상상을 현실로 만드는 열기를 함께 만든 사람의 자기 점검. 만든 것이 남아야 이 흐름이 오래간다.',
     href: '/blog/public-ai-not-freelancer.html',
