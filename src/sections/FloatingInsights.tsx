@@ -8,11 +8,6 @@ const articles = [
     href: '/blog/ai-curriculum-design-board.html',
   },
   {
-    title: '전북 Open WebUI 사례로 본 공공부문 1인 1에이전트의 기술적 대안',
-    description: '중앙집중형·개인 실행형·브라우저 분산형. 전북AI 공개 자료와 자체 VibeStack 실험을 같은 눈높이에서 비교하고, 공공기관이 1인 1에이전트를 꺼낼 때 먼저 정할 것을 정리한 연구노트.',
-    href: '/blog/jeonbuk-ai-public-agent.html',
-  },
-  {
     title: '이 열기가 금지령으로 끝나지 않으려면 — 공공 바이브코딩에 바라는 것',
     description: '상상을 현실로 만드는 열기를 함께 만든 사람의 자기 점검. 만든 것이 남아야 이 흐름이 오래간다.',
     href: '/blog/public-ai-not-freelancer.html',
