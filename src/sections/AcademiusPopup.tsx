@@ -4,8 +4,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
  * AcademiusPopup
  * 홈 첫 화면에 뜨는 AI 아카데미우스 오픈 안내 팝업.
  * "오늘 하루 보지 않기"는 이 브라우저에만 기억한다. 해시로 바로 들어온 방문(#curriculum 등)에는 띄우지 않는다.
+ *
+ * 12월 개강 동안에는 과정 Ⅰ 광고 영상(58초, 소리 있음, 처음엔 소리 끔)을 팝업 본문으로 크게 보여 준다 (대표 2026-12-05: "일단 팝업만 바꿔주고").
+ * 영상 끝 장면에 12/22·28·30 날짜가 박혀 있어서 마지막 회차가 끝나면(AD_UNTIL) 예전 공간 영상 팝업으로 저절로 돌아간다.
+ * 영상은 promo/소재/광고영상_새공간 의 광고판 58초(가로·세로)를 웹용 720p로 줄인 것: public/academius/ad.mp4 · adm.mp4 (+ .webp 첫 장면).
  */
 const KEY = 'cdsa:academius-popup-hide'
+const AD_UNTIL = new Date('2026-12-30T18:00:00+09:00')
+const AD_PAGE = '/academius-course-1.html'
 const today = () => new Date().toLocaleDateString('sv-SE')
 
 function hiddenToday() {
@@ -18,7 +24,11 @@ function hiddenToday() {
 
 export default function AcademiusPopup() {
   const [open, setOpen] = useState(false)
+  const [muted, setMuted] = useState(true)
   const boxRef = useRef<HTMLDivElement>(null)
+  const vidRef = useRef<HTMLVideoElement>(null)
+  const ad = Date.now() < AD_UNTIL.getTime()
+  const tall = typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
   const still =
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -71,7 +81,59 @@ export default function AcademiusPopup() {
     }
   }, [open, close])
 
+  const sound = () => {
+    const v = vidRef.current
+    if (!v) return
+    v.muted = !muted
+    if (muted) v.play().catch(() => {})
+    setMuted(!muted)
+  }
+
   if (!open) return null
+
+  if (ad) {
+    const base = tall ? '/academius/adm' : '/academius/ad'
+    return (
+      <div className="acd-pop" onMouseDown={(e) => e.target === e.currentTarget && close()}>
+        <div ref={boxRef} role="dialog" aria-modal="true" aria-labelledby="acd-pop-title" tabIndex={-1} className={'acd-pop-box acd-pop-ad' + (tall ? ' tall' : '')}>
+          <div className="acd-pop-v">
+            {still ? (
+              <img src={base + '.webp'} alt="" />
+            ) : (
+              <video ref={vidRef} src={base + '.mp4'} poster={base + '.webp'} autoPlay muted loop playsInline preload="auto" />
+            )}
+            <button type="button" onClick={() => close()} aria-label="닫기" className="acd-pop-x">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.3">
+                <path d="M5 5l14 14M19 5L5 19" />
+              </svg>
+            </button>
+            {!still && (
+              <button type="button" onClick={sound} aria-pressed={!muted} className="acd-pop-snd">
+                {muted ? '소리 켜기' : '소리 끄기'}
+              </button>
+            )}
+          </div>
+          <div className="acd-pop-bar">
+            <div className="acd-pop-i">
+              <p className="acd-pop-m">AI 아카데미우스 · 12월 개강</p>
+              <h2 id="acd-pop-title">C레벨 Ⅰ AI 에이전트 만들기</h2>
+            </div>
+            <p className="acd-pop-b">
+              <a href={AD_PAGE} className="acd-pop-cta">
+                과정 보기
+              </a>
+              <a href="/academius.html" className="acd-pop-t">
+                둘러보기
+              </a>
+            </p>
+            <button type="button" onClick={() => close(true)} className="acd-pop-d">
+              오늘 하루 보지 않기
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="acd-pop" onMouseDown={(e) => e.target === e.currentTarget && close()}>

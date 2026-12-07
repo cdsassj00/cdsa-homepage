@@ -190,6 +190,31 @@ img.acd-pop-bg { animation: acd-zoom 14s ease-out both; }
   .acd-pop-cta { padding: 10px 26px; }
   .acd-pop-d { left: 0; right: 0; bottom: 24px; text-align: center; font-size: 12px; }
 }
+/* 12월 개강 동안의 광고 영상 팝업 (AcademiusPopup.tsx 의 ad) */
+.acd-pop-ad { aspect-ratio: auto; height: auto; width: min(960px, 100%, calc((100svh - 150px) * 16 / 9)); display: flex; flex-direction: column; }
+.acd-pop-ad::after { display: none; }
+.acd-pop-v { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.acd-pop-v video, .acd-pop-v img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.acd-pop-ad .acd-pop-x { right: 12px; top: 12px; border-radius: 50%; background: rgba(9, 7, 5, .55); }
+.acd-pop-snd { position: absolute; left: 14px; bottom: 14px; z-index: 3; padding: 7px 15px 8px; font-size: 13px; color: #f0deb0; background: rgba(9, 7, 5, .66); border: 1px solid rgba(201, 169, 106, .6); transition: background .25s, color .25s; }
+.acd-pop-snd:hover { background: #c9a96a; color: #1a1408; }
+.acd-pop-bar { display: flex; align-items: center; gap: 26px; padding: 18px 26px 18px 28px; border-top: 1px solid rgba(201, 169, 106, .42); }
+.acd-pop-i { flex: 1; min-width: 0; }
+.acd-pop-ad .acd-pop-m { margin: 0; font-size: 12.5px; letter-spacing: .08em; color: #c9a96a; }
+.acd-pop-ad h2 { margin-top: 4px; font-size: 21px; line-height: 1.35; font-weight: 400; color: #f3e6c4; }
+.acd-pop-ad .acd-pop-b { margin: 0; flex: none; }
+.acd-pop-ad .acd-pop-d { position: static; flex: none; padding: 6px 0; }
+@media (max-width: 640px) {
+  .acd-pop-ad { width: min(100%, calc((100svh - 190px) * 9 / 16)); }
+  .acd-pop-ad.tall .acd-pop-v { aspect-ratio: 9 / 16; }
+  .acd-pop-bar { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 18px 12px; text-align: center; }
+  .acd-pop-ad h2 { font-size: 17px; }
+  .acd-pop-ad .acd-pop-m { font-size: 11.5px; }
+  .acd-pop-ad .acd-pop-b { justify-content: center; gap: 18px; font-size: 13.5px; }
+  .acd-pop-ad .acd-pop-cta { padding: 9px 26px; }
+  .acd-pop-ad .acd-pop-d { padding: 2px 0; font-size: 12px; }
+  .acd-pop-snd { left: 10px; bottom: 10px; font-size: 12px; padding: 6px 12px 7px; }
+}
 @keyframes acd-fade { from { opacity: 0; } }
 @keyframes acd-rise { from { opacity: 0; transform: translateY(22px); } }
 @keyframes acd-zoom { from { transform: scale(1.06); } }

@@ -9,7 +9,7 @@
     <atom:link href="https://cdsa.kr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>AI 시대, 일하는 방식을 바꾸는 전문가들. 중앙정부·지자체·공기업·대기업 등 600개 기관에서 AI·데이터 교육을 직접 설계하고 실행합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 14 Nov 2026 02:40:30 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 17:02:28 GMT</lastBuildDate>
     <image>
       <url>https://cdsa.kr/og-image.png</url>
       <title>한국데이터사이언티스트협회 · CDSA 블로그</title>
@@ -110,6 +110,15 @@
     <span>#폐쇄망AI</span>
     <span>#역량모듈</span>
   </div>]]></content:encoded>
+    </item>
+    <item>
+      <title>전북 Open WebUI 빌더 하네스 구축 사례로 본 공공부문 1인 1에이전트의 기술적 대안</title>
+      <link>https://cdsa.kr/blog/jeonbuk-ai-public-agent.html</link>
+      <guid isPermaLink="true">https://cdsa.kr/blog/jeonbuk-ai-public-agent.html</guid>
+      <pubDate>Sat, 05 Dec 2026 08:00:00 GMT</pubDate>
+      <dc:creator>신성진</dc:creator>
+      <category>기술정책 연구노트</category>
+      <description>중앙집중형·개인 실행형·브라우저 분산형. 전북AI 공개 자료와 자체 VibeStack 실험을 같은 눈높이에서 비교하고, 공공기관이 &quot;1인 1에이전트&quot;를 꺼낼 때 무엇을 먼저 정해야 하는지 — DRM·칸막이·검증 단계 — 를 정리한 연구노트.</description>
     </item>
     <item>
       <title>최근 2주, AI 모델이 한꺼번에 쏟아졌다 — 제미나이 4 하이드로젠·카본, 클로드 페이블 5.2, 뮤즈 엠버</title>
