@@ -35,6 +35,17 @@
   // publishTime = '09:00:00' 같은 KST 시각. 미명시 시 '09:00:00'
   const POSTS = [
     {
+      slug: 'seoul-world-model-2',
+      title: '서울 월드 모델 2: 말 한마디로 실제 도시를 시뮬레이션하는 AI, 공공은 무엇을 준비해야 하나',
+      date: '2026. 12. 8',
+      category: '큐레이션 · 논문 읽기',
+      href: '/blog/seoul-world-model-2.html',
+      author: '신성진',
+      publishTime: '09:00:00',
+      dek: '2026년 12월 arXiv에 오른 NAVER AI Lab·KAIST AI 공동 연구 Seoul World Model 2. "이 구역에 시간당 90mm 비가 오면?" 한 문장을 받아 지형·건물·도로 기록을 뒤지고 거리에서 하늘까지 카메라를 스스로 계획해 영상으로 답하는 에이전트형 월드 모델. 다섯 모듈 구조, 근거가 된 공공데이터, 1편 대비 수치, 물리적 타당성 미검증 같은 한계, 그리고 공공 담당자가 지금 준비할 일. 카드뉴스 9장 포함.',
+      views: { base: 10, daily: 8, publishedISO: '2026-12-08' },
+    },
+    {
       slug: 'embeddinggemma-2-airgapped-rag',
       title: 'EmbeddingGemma 2: 폐쇄망에서도 돌아가는 멀티모달 RAG, 1세대와 무엇이 달라졌나',
       date: '2026. 10. 7',

@@ -2,6 +2,11 @@ import { useState } from 'react'
 
 const articles = [
   {
+    title: '서울 월드 모델 2: 말 한마디로 실제 도시를 시뮬레이션하는 AI',
+    description: '네이버·KAIST의 에이전트형 월드 모델. 공공데이터가 AI의 근거가 된 사례와 물리적 타당성 미검증 같은 한계, 공공 담당자가 준비할 일. 카드뉴스 9장 포함.',
+    href: '/blog/seoul-world-model-2.html',
+  },
+  {
     title: 'EmbeddingGemma 2: 폐쇄망에서도 돌아가는 멀티모달 RAG',
     description: '글·이미지·영상·오디오를 한 벡터 공간에, Apache 2.0으로 기관 내부에서. 1세대 비교와 공공기관 폐쇄망 도입 주의사항.',
     href: '/blog/embeddinggemma-2-airgapped-rag.html',
