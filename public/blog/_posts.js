@@ -46,17 +46,6 @@
       views: { base: 10, daily: 8, publishedISO: '2026-12-07' },
     },
     {
-      slug: 'jeonbuk-ai-public-agent',
-      title: '전북 Open WebUI 빌더 하네스 구축 사례로 본 공공부문 1인 1에이전트의 기술적 대안',
-      date: '2026. 12. 05',
-      category: '기술정책 연구노트',
-      href: '/blog/jeonbuk-ai-public-agent.html',
-      author: '신성진',
-      publishTime: '17:00:00',
-      dek: '중앙집중형·개인 실행형·브라우저 분산형. 전북AI 공개 자료와 자체 VibeStack 실험을 같은 눈높이에서 비교하고, 공공기관이 "1인 1에이전트"를 꺼낼 때 무엇을 먼저 정해야 하는지 — DRM·칸막이·검증 단계 — 를 정리한 연구노트.',
-      views: { base: 10, daily: 8, publishedISO: '2026-12-05' },
-    },
-    {
       slug: 'november-2026-model-wave',
       title: '최근 2주, AI 모델이 한꺼번에 쏟아졌다 — 제미나이 4 하이드로젠·카본, 클로드 페이블 5.2, 뮤즈 엠버',
       date: '2026. 11. 14',
