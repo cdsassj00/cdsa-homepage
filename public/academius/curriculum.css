@@ -35,3 +35,11 @@ h1{font-size:27px}.ld{font-size:15.5px}.ov small{font-size:12.5px}.ov b{font-siz
 .se .t{font-size:15px}.se .t i{font-size:24px}.se h3{font-size:19px}.se small{font-size:13px}.op p{font-size:14.5px}
 .pn small{font-size:12.5px}.pn b{font-size:16.5px}footer{font-size:12.5px}.tk h2{font-size:23px}.tk h2 small{font-size:13px}.tb b{font-size:18px}
 }
+
+/* ── 다크 서재 (2026-12-09 대표 "다크 스타일 다 어디 가고 왜 빈티지로"): 크림 종이 카드를 어두운 판에 금색 선으로 ── */
+:root{--ink:#ece6da;--sub:#cfc3ac;--acc:#c9a96a;--pl:rgba(201,169,106,.055);--ln:rgba(201,169,106,.26)}
+.bk{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));color:#ece6da;border:1px solid rgba(201,169,106,.32);box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(230,208,156,.08)}
+.bk:before{border-color:rgba(201,169,106,.16);outline-color:rgba(201,169,106,.07)}
+.bk h2{color:#e3cb94}.se h3{color:#f3ecdf}.ov b{color:#f3ecdf}.op p,.se .f div{color:#ddd2bc}.se .c li,.ul li,.ck li{color:#ddd2bc}
+.se .t,.se .t i{color:#e3cb94}
+@media print{:root{--ink:#2b2117;--sub:#5d4e39;--acc:#7c5c22;--pl:#f7f0df;--ln:rgba(124,92,34,.32)}.bk{border:0;color:#2b2117}.bk h2,.se h3,.ov b,.op p,.se .f div,.se .c li,.ul li,.ck li,.se .t,.se .t i{color:#2b2117}}
