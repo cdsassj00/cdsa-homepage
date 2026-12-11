@@ -35,6 +35,17 @@
   // publishTime = '09:00:00' 같은 KST 시각. 미명시 시 '09:00:00'
   const POSTS = [
     {
+      slug: 'seoul-world-model-2',
+      title: '서울 월드 모델 2: 말 한마디로 실제 도시를 시뮬레이션하는 AI, 공공은 무엇을 준비해야 하나',
+      date: '2026. 12. 8',
+      category: '큐레이션 · 논문 읽기',
+      href: '/blog/seoul-world-model-2.html',
+      author: '신성진',
+      publishTime: '09:00:00',
+      dek: '2026년 12월 arXiv에 오른 NAVER AI Lab·KAIST AI 공동 연구 Seoul World Model 2. "이 구역에 시간당 90mm 비가 오면?" 한 문장을 받아 지형·건물·도로 기록을 뒤지고 거리에서 하늘까지 카메라를 스스로 계획해 영상으로 답하는 에이전트형 월드 모델. 다섯 모듈 구조, 근거가 된 공공데이터, 1편 대비 수치, 물리적 타당성 미검증 같은 한계, 그리고 공공 담당자가 지금 준비할 일. 카드뉴스 9장 포함.',
+      views: { base: 10, daily: 8, publishedISO: '2026-12-08' },
+    },
+    {
       slug: 'ai-curriculum-design-board',
       title: '교육과정을 표 한 장으로 설계하다 — 생성형 AI 업무활용 교육과정 설계 보드, 그리고 쉽게 가르치는 법',
       date: '2026. 12. 07',
@@ -109,6 +120,17 @@
       author: '신성진',
       publishTime: '09:00:00',
       dek: '서버도 API도 없이 브라우저에서 돌아가는 의미 기반 검색을 직접 만들어 봤다. 어제 공개된 EmbeddingGemma 2로 언어를 좌표로 바꾸고, 검색은 수학이 한다. 이것은 RAG에서 G(생성)를 뺀 구조 — 환각 원천 차단, 비용 없음, 자료 유출 없음, 오프라인 작동. 폐쇄망 조직이 가장 먼저 가질 수 있는 AI.',
+      views: { base: 10, daily: 8, publishedISO: '2026-10-07' },
+    },
+    {
+      slug: 'embeddinggemma-2-airgapped-rag',
+      title: 'EmbeddingGemma 2: 폐쇄망에서도 돌아가는 멀티모달 RAG, 1세대와 무엇이 달라졌나',
+      date: '2026. 10. 7',
+      category: 'AI 인프라 실무',
+      href: '/blog/embeddinggemma-2-airgapped-rag.html',
+      author: '신성진',
+      publishTime: '09:00:00',
+      dek: '2026년 10월 구글이 공개한 EmbeddingGemma 2. 텍스트 전용이던 1세대와 달리 글·코드·이미지·영상·오디오를 하나의 벡터 공간에 넣고, Apache 2.0으로 기관 내부에서 돌아간다. 1세대와의 수치 비교, 모듈형 구조와 8K 예산, float16·차원 축소·접두어 같은 모델 카드 주의사항, 그리고 공공기관 폐쇄망 RAG 구성 예시와 도입 전 점검 목록.',
       views: { base: 10, daily: 8, publishedISO: '2026-10-07' },
     },
     {

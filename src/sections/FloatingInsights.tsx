@@ -3,6 +3,11 @@ import { announcePanel, onPanelChange } from './floatingBus'
 
 const articles = [
   {
+    title: '서울 월드 모델 2: 말 한마디로 실제 도시를 시뮬레이션하는 AI',
+    description: '네이버·KAIST의 에이전트형 월드 모델. 공공데이터가 AI의 근거가 된 사례와 물리적 타당성 미검증 같은 한계, 공공 담당자가 준비할 일. 카드뉴스 9장 포함.',
+    href: '/blog/seoul-world-model-2.html',
+  },
+  {
     title: '교육과정을 표 한 장으로 설계하다 — AI 업무활용 교육과정 설계 보드',
     description: '업무 영역 × AI 활용 방법 표에서 역량 모듈을 골라 기관 맞춤 과정표로. 쉽게 이해되는 AI 교육의 다섯 가지 원칙까지.',
     href: '/blog/ai-curriculum-design-board.html',
@@ -31,6 +36,11 @@ const articles = [
     title: 'AI가 검색하는 것이 아니라, AI가 만든 의미 지도를 탐색한다',
     description: '브라우저에서 서버 없이 돌아가는 로컬 시맨틱 검색 제작기. EmbeddingGemma 2로 의미를 좌표로 바꾸면 검색은 수학이 한다.',
     href: '/blog/local-semantic-search.html',
+  },
+  {
+    title: 'EmbeddingGemma 2: 폐쇄망에서도 돌아가는 멀티모달 RAG',
+    description: '글·이미지·영상·오디오를 한 벡터 공간에, Apache 2.0으로 기관 내부에서. 1세대 비교와 공공기관 폐쇄망 도입 주의사항.',
+    href: '/blog/embeddinggemma-2-airgapped-rag.html',
   },
   {
     title: 'AI에게 말을 시키지 말고, 판단만 시켜라 — System One과 Jev',

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>서울 월드 모델 2: 말 한마디로 실제 도시를 시뮬레이션하는 AI, 공공은 무엇을 준비해야 하나 · CDSA 블로그</title>
+<meta name="description" content="2026년 12월 3일 arXiv에 공개된 NAVER AI Lab·KAIST AI 공동 연구 'Seoul World Model 2'. 자연어 한 문장을 받아 서울의 지형·건물·도로 기록을 뒤지고, 거리에서 하늘까지 카메라를 스스로 계획해 가상 사건을 영상으로 시뮬레이션하는 에이전트형 월드 모델을 공공·도시행정 관점에서 읽는다.">
+<meta property="og:title" content="서울 월드 모델 2: 말 한마디로 실제 도시를 시뮬레이션하는 AI, 공공은 무엇을 준비해야 하나">
+<meta property="og:description" content="네이버·KAIST의 Seoul World Model 2. '이 구역에 시간당 90mm 비가 오면?' 한 문장으로 실제 서울을 시뮬레이션한다. 공공데이터가 AI의 근거가 된 사례와 한계를 정리한다.">
+<meta property="og:type" content="article">
+<!-- BEGIN SEO -->
+<meta name="keywords" content="서울 월드 모델, Seoul World Model 2, SWM2, 월드 모델, world model, 네이버 AI Lab, KAIST, 도시 시뮬레이션, 디지털 트윈, 재난 시뮬레이션, 공공데이터, 도시계획 AI, Cosmos 3, 신성진">
+
+<link rel="canonical" href="https://cdsa.kr/blog/seoul-world-model-2.html">
+<meta property="og:url" content="https://cdsa.kr/blog/seoul-world-model-2.html">
+<meta property="og:site_name" content="한국데이터사이언티스트협회">
+<meta property="og:image" content="https://cdsa.kr/blog/img/seoul-world-model-2/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-08T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-08T09:00:00+09:00">
+<meta property="article:author" content="신성진">
+<meta property="article:section" content="큐레이션 · 논문 읽기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="서울 월드 모델 2: 말 한마디로 실제 도시를 시뮬레이션하는 AI">
+<meta name="twitter:description" content="네이버·KAIST의 Seoul World Model 2를 공공·도시행정 관점에서 읽는다. 공공데이터가 AI의 근거가 된 사례와 한계.">
+<meta name="twitter:image" content="https://cdsa.kr/blog/img/seoul-world-model-2/og.png">
+<meta name="author" content="신성진">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "서울 월드 모델 2: 말 한마디로 실제 도시를 시뮬레이션하는 AI, 공공은 무엇을 준비해야 하나",
+  "description": "NAVER AI Lab·KAIST AI 공동 연구 Seoul World Model 2를 공공·도시행정 관점에서 읽는다. 자연어 질의로 실제 서울의 가상 사건을 거리에서 하늘까지 시뮬레이션하는 에이전트형 월드 모델의 구조, 데이터, 성과, 한계.",
+  "datePublished": "2026-12-08T09:00:00+09:00",
+  "dateModified": "2026-12-08T09:00:00+09:00",
+  "author": {
+    "@type": "Person",
+    "name": "신성진",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "한국데이터사이언티스트협회",
+      "url": "https://cdsa.kr"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "한국데이터사이언티스트협회",
+    "url": "https://cdsa.kr",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://cdsa.kr/og-image.png"
+    }
+  },
+  "image": [
+    "https://cdsa.kr/blog/img/seoul-world-model-2/og.png"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://cdsa.kr/blog/seoul-world-model-2.html"
+  },
+  "articleSection": "큐레이션 · 논문 읽기",
+  "inLanguage": "ko-KR"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "CDSA", "item": "https://cdsa.kr/" },
+    { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://cdsa.kr/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "서울 월드 모델 2: 말 한마디로 실제 도시를 시뮬레이션하는 AI, 공공은 무엇을 준비해야 하나", "item": "https://cdsa.kr/blog/seoul-world-model-2.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "서울 월드 모델 2(Seoul World Model 2)는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NAVER AI Lab, NAVER LABS, KAIST AI, 서울대 AIIS가 함께 발표한 에이전트형 도시 시뮬레이터입니다(arXiv 2612.05086, 2026년 12월 3일). '이 구역에 시간당 90mm 비가 오면?' 같은 자연어 질의를 받으면 AI 에이전트가 지형·건물·도로 기록에서 사건의 장소와 물리 제약을 도출하고, 거리에서 공중까지 카메라 경로를 계획한 뒤, 실제 서울 사진을 바탕으로 사건의 진행을 영상으로 생성합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1편 서울 월드 모델과 무엇이 달라졌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1편(2026년 3월)은 네이버지도 거리 파노라마 120만 장으로 실제 서울을 거리 높이에서 렌더링했지만, 카메라 경로와 사건 내용을 사용자가 텍스트로 지정해야 했습니다. 2편은 질의 이해, 지리 근거, 카메라 계획, 시뮬레이션 초안, 영상 생성의 다섯 모듈로 이 결정을 에이전트가 대신하고, 거리와 공중을 하나의 카메라 제어로 다룹니다. 거리 영상 FVD가 27.3% 개선되고 공중 카메라 오차가 65.9% 줄었으며, 도시 시나리오 66개의 시뮬레이션 성공률이 31.8%에서 83.3%로 올랐습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공공기관이나 지자체가 재난 시뮬레이션에 바로 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아직 아닙니다. 저자들은 생성된 침수 범위나 붕괴 양상이 물리적으로 실제와 같은지는 검증하지 않았다고 명시했고, 코드와 모델은 공개 예정 상태입니다. 다만 이 모델이 VISIT SEOUL, 소상공인 상권정보, 국토부 건물정보, 지형 고도 데이터, V-World 3D 데이터 같은 공공 기록을 근거로 작동한다는 점은 중요합니다. 공공이 개방한 데이터의 정확도와 최신성이 곧 시뮬레이션 품질이 되므로, 데이터 품질 관리와 과거 실제 사건 기반 검증 체계를 먼저 준비하는 것이 현실적인 대응입니다."
+      }
+    }
+  ]
+}
+</script>
+<!-- END SEO -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NZL39P5EYZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NZL39P5EYZ');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/_layout.css">
+<style>
+  :root {
+    --cream: #faf9f5;
+    --cream-deep: #f3efe3;
+    --ink: #1a1a1a;
+    --ink-soft: #3d3d3a;
+    --ink-mute: #6b6b66;
+    --rule: #d9d6cc;
+    --clay: #cc785c;
+    --clay-deep: #a85a42;
+    --code-bg: #f2f0e8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  body { font-family: "Fraunces", "Noto Serif KR", Georgia, serif; font-weight: 300; font-size: 19px; line-height: 1.72; letter-spacing: -0.005em; }
+
+  .topnav { position: fixed; top: 0; left: 0; right: 0; height: 48px; background: rgba(250, 249, 245, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; }
+  .topnav-left { display: flex; align-items: center; gap: 18px; }
+  .topnav-left a { color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+  .topnav-left a:hover { color: var(--clay-deep); }
+  .topnav-home { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 600; font-size: 16px; color: var(--ink) !important; letter-spacing: -0.3px; }
+  .topnav-sep { color: var(--rule); font-size: 11px; }
+  .topnav-right { display: flex; gap: 16px; }
+  .topnav-right a { color: var(--ink-mute); text-decoration: none; font-size: 12px; transition: color 0.2s; }
+  .topnav-right a:hover { color: var(--clay-deep); }
+  .topnav-current { color: var(--ink) !important; font-weight: 600; position: relative; }
+  .topnav-current::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px; background: var(--clay); border-radius: 1px; }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 116px 28px 120px; }
+  .breadcrumb { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 12px; margin-bottom: 36px; display: flex; align-items: center; gap: 8px; color: var(--ink-mute); }
+  .breadcrumb a { color: var(--clay-deep); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--ink); }
+  .breadcrumb .bc-sep { color: var(--rule); }
+
+  .kicker { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--clay-deep); margin-bottom: 28px; }
+  h1 { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 400; font-size: 44px; line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 24px; color: var(--ink); word-break:keep-all;overflow-wrap:break-word;}
+  .dek { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 300; font-style: italic; font-size: 21px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 40px; word-break:keep-all;overflow-wrap:break-word;}
+  .byline { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--ink-mute); padding: 18px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 56px; display: flex; justify-content: space-between; }
+  .byline strong { font-weight: 500; color: var(--ink-soft); }
+
+  .lede { font-size: 19px; line-height: 1.72; margin-bottom: 22px; word-break:keep-all;overflow-wrap:break-word;}
+  .lede::first-letter { font-family: "Fraunces", serif; font-weight: 400; font-size: 68px; float: left; line-height: 0.88; padding: 8px 10px 0 0; color: var(--clay); }
+
+  h2 { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 500; font-size: 28px; line-height: 1.25; letter-spacing: -0.015em; margin: 64px 0 8px; color: var(--ink); scroll-margin-top: 80px; word-break:keep-all;overflow-wrap:break-word;}
+  h2 .num { font-family: "Inter", sans-serif; font-size: 12px; font-weight: 600; color: var(--clay); letter-spacing: 0.1em; display: block; margin-bottom: 10px; }
+  h3 { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 500; font-size: 18px; margin: 34px 0 10px; color: var(--ink); letter-spacing: -0.01em; word-break:keep-all;overflow-wrap:break-word;}
+  p { margin: 0 0 22px; word-break:keep-all;overflow-wrap:break-word;}
+  p + p { margin-top: -6px; }
+  strong { font-weight: 500; color: var(--ink); }
+  em { font-style: italic; }
+  code { font-family: "JetBrains Mono", monospace; font-size: 0.88em; background: var(--code-bg); padding: 2px 6px; border-radius: 3px; color: var(--clay-deep); }
+  a { color: var(--clay-deep); }
+
+  blockquote {
+    margin: 32px 0;
+    padding: 4px 0 4px 22px;
+    border-left: 2px solid var(--clay);
+    font-family: "Fraunces", "Noto Serif KR", serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .key-box {
+    margin: 20px 0 26px;
+    padding: 14px 18px;
+    border-left: 2px solid var(--clay);
+    background: rgba(204, 120, 92, 0.06);
+    font-family: "Inter", "Noto Sans KR", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .key-box .label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+    margin-right: 8px;
+  }
+
+  ul.flow {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 24px;
+    font-family: "Inter", "Noto Sans KR", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--rule);
+    padding-left: 20px;
+  }
+  ul.flow li { margin-bottom: 5px; }
+  ul.flow li::before { content: "·"; color: var(--clay); font-weight: 700; margin-right: 8px; }
+
+  ol.steps {
+    margin: 16px 0 28px;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+    font-family: "Inter", "Noto Sans KR", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  ol.steps li {
+    position: relative;
+    padding-left: 44px;
+    margin-bottom: 14px;
+    counter-increment: step;
+  }
+  ol.steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 3px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--clay-deep);
+    letter-spacing: 0.05em;
+  }
+  ol.steps li strong { color: var(--ink); font-weight: 600; }
+
+  .data-table { width: 100%; margin: 28px 0; border-collapse: collapse; font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 14.5px; line-height: 1.55; }
+  .data-table thead th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--clay-deep); padding: 12px 14px; border-bottom: 2px solid var(--clay); background: var(--code-bg); }
+  .data-table tbody td { padding: 12px 14px; border-bottom: 1px solid var(--rule); color: var(--ink-soft); vertical-align: top; }
+  .data-table tbody tr:last-child td { border-bottom: 2px solid var(--rule); }
+  .data-table .model-name { color: var(--ink); font-weight: 500; white-space: nowrap; }
+  .table-cap { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 12.5px; color: var(--ink-mute); margin: -18px 0 32px; line-height: 1.6; }
+
+  pre.diagram {
+    background: var(--code-bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 18px 22px;
+    font-family: "JetBrains Mono", "Menlo", monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin: 24px 0 28px;
+    color: var(--ink-soft);
+    white-space: pre;
+  }
+
+  .source-note { margin-top: 40px; padding: 18px 22px; background: var(--code-bg); border-left: 2px solid var(--clay); font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--ink-mute); line-height: 1.7; border-radius: 2px; }
+  .source-note strong { color: var(--ink-soft); font-weight: 600; }
+  .source-note a { color: var(--clay-deep); text-decoration: none; border-bottom: 1px dotted var(--clay); }
+  .source-note a:hover { color: var(--ink); }
+  .source-note ul { margin: 8px 0 0; padding-left: 18px; }
+  .source-note li { margin-bottom: 4px; }
+
+  .rule { border: none; border-top: 1px solid var(--rule); margin: 56px 0; }
+  .footer { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--ink-mute); line-height: 1.65; }
+  .footer strong { color: var(--ink-soft); font-weight: 600; }
+  .footer a { color: var(--clay-deep); text-decoration: none; }
+  .bottom-nav { margin-top: 72px; padding: 36px 0; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .bottom-nav a { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--clay-deep); text-decoration: none; transition: color 0.2s; }
+  .bottom-nav a:hover { color: var(--ink); }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 92px 22px 80px; }
+    h1 { font-size: 34px; word-break:keep-all;overflow-wrap:break-word;}
+    .dek { font-size: 18px; word-break:keep-all;overflow-wrap:break-word;}
+    body { font-size: 17px; }
+    .topnav-right { display: none; }
+    pre.diagram { font-size: 10.5px; }
+    .data-table { font-size: 13px; display: block; overflow-x: auto; }
+    .data-table thead th, .data-table tbody td { padding: 10px 8px; }
+  }
+
+  @media (max-width: 400px) {
+    h1 { font-size: 26px !important; line-height: 1.22; }
+    .dek { font-size: 16px !important; }
+    h2 { font-size: 22px !important; }
+  }
+  figure.hero { margin: 0 0 48px; }
+  figure.hero img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 4px; }
+  figure.hero figcaption, .cards figcaption { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 12.5px; color: var(--ink-mute); margin-top: 10px; line-height: 1.6; }
+  .cards { margin: 28px 0 8px; }
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cards-grid a { display: block; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--cream-deep); }
+  .cards-grid img { width: 100%; height: auto; display: block; }
+  .cards-grid a:hover { border-color: var(--clay); }
+  @media (max-width: 560px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-left">
+    <a href="/" class="topnav-home">CDSA</a>
+    <span class="topnav-sep">|</span>
+    <a href="/">홈페이지</a>
+    <a href="/blog/" class="topnav-current">블로그</a>
+  </div>
+  <nav class="topnav-right">
+    <a href="/framework.html">프레임워크</a>
+    <a href="/fullcourse.html">Full Course</a>
+  </nav>
+</header>
+
+<button class="blog-hamburger" aria-label="블로그 목록 열기"><span></span><span></span><span></span></button>
+<div class="blog-overlay"></div>
+<aside class="blog-left">
+  <div class="blog-left-title">Blog Posts</div>
+  <ol class="blog-left-list"></ol>
+</aside>
+<aside class="blog-right">
+  <div class="blog-right-title">On This Page</div>
+  <ul class="blog-toc"></ul>
+</aside>
+
+<article class="wrap">
+
+  <nav class="breadcrumb">
+    <a href="/">← CDSA 홈</a>
+    <span class="bc-sep">/</span>
+    <a href="/blog/">블로그</a>
+    <span class="bc-sep">/</span>
+    <span>서울 월드 모델 2</span>
+  </nav>
+
+  <div class="kicker">Curation &middot; 논문 읽기</div>
+
+  <h1>서울 월드 모델 2:<br>말 한마디로 실제 도시를<br>시뮬레이션하는 AI</h1>
+
+  <p class="dek">"이 구역에 시간당 90mm 비가 오면 어떻게 될까?" 이 한 문장을 받아 서울의 지형·건물·도로 기록을 뒤지고, 거리에서 하늘까지 카메라를 스스로 계획해 영상으로 답하는 모델이 나왔다. 네이버와 KAIST가 함께 만든 Seoul World Model 2를 공공·도시행정의 눈으로 읽는다.</p>
+
+  <div class="byline">
+    <span><strong>신성진</strong>  &middot;  한국데이터사이언티스트협회</span>
+    <span>2026. 12. 8</span>
+  </div>
+
+  <figure class="hero">
+    <img src="/blog/img/seoul-world-model-2/og.png" alt="서울 월드 모델 2 — 말 한마디로 실제 도시를 시뮬레이션하는 AI" width="1200" height="630">
+    <figcaption>이 글의 요약 카드뉴스 9장은 글 끝에 모아 두었다.</figcaption>
+  </figure>
+
+  <p class="lede">2026년 12월 3일, arXiv에 <strong>"Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky"</strong>가 올라왔습니다. NAVER AI Lab, NAVER LABS, KAIST AI, 서울대 AIIS가 함께 쓴 논문입니다. 제목을 그대로 풀면 "실제 도시를, 거리에서 하늘까지, 에이전트가 시뮬레이션한다"입니다. 3월에 나온 1편이 <em>실제 서울을 그대로 그려내는</em> 모델이었다면, 2편은 <em>서울에서 어떤 일이 벌어지면 어떻게 되는지</em>를 묻고 답하는 모델입니다. 공공기관과 지자체가 이 논문을 읽어야 하는 이유는 하나입니다. 이 모델이 근거로 삼는 재료가 바로 우리가 개방한 공공데이터이기 때문입니다.</p>
+
+  <h2 id="s01"><span class="num">01  /  개념</span>월드 모델은 '그림 그리는 AI'가 아니다</h2>
+
+  <p>영상 생성 AI는 "강가의 도시"라고 입력하면 어디에도 없는 그럴듯한 도시를 만들어 냅니다. 월드 모델(world model)은 여기서 한 걸음 더 나갑니다. <strong>카메라가 움직이거나 사건이 벌어졌을 때 세계가 어떻게 바뀌는지</strong>를 예측합니다. 자율주행 차량의 시뮬레이터, 게임 엔진, 로봇 학습 환경이 모두 이 계열입니다.</p>
+
+  <p>문제는 지금까지의 월드 모델이 대부분 <strong>상상의 도시</strong>를 만든다는 점이었습니다. 2026년 3월 공개된 1편 Seoul World Model(SWM)은 이 질문을 던졌습니다. "실제로 존재하는 도시를 그대로 시뮬레이션할 수 있는가?" 네이버지도에서 수집한 서울 거리 파노라마 120만 장(비식별화 처리 후 44만 장을 학습에 사용)과 CARLA 합성 영상 1만 2,700편으로 학습해, 좌표를 주면 그 자리의 실제 거리를 영상으로 이어 그렸습니다. 학습에 쓰지 않은 부산과 미국 앤아버에서도 작동했습니다.</p>
+
+  <h2 id="s02"><span class="num">02  /  한계</span>1편은 잘 그렸지만 '무슨 일이 일어날지'는 사람이 정해야 했다</h2>
+
+  <p>2편 논문의 서론은 1편의 네 가지 공백을 솔직하게 적습니다.</p>
+
+  <ul class="flow">
+    <li><strong>지리적 근거의 부족.</strong> 사건이 그 장소에서 실제로 어떤 의미를 갖는지(지형, 건물 높이, 도로 구조) 모델이 모른다.</li>
+    <li><strong>시나리오 제어의 한계.</strong> "태풍에 왼쪽 나무가 쓰러진다"처럼 구체적인 사건을 텍스트로 지시해도 자주 무시됐다.</li>
+    <li><strong>직관적이지 않은 상호작용.</strong> 사용자가 카메라 경로를 직접 지정해야 했다. 정작 묻고 싶은 것은 "어디서 이 사건이 중요한가"인데.</li>
+    <li><strong>단일 스케일.</strong> 관측 높이가 거리 하나뿐이었다. 침수처럼 위에서 봐야 보이는 사건을 다루지 못했다.</li>
+  </ul>
+
+  <p>한 줄로 줄이면, 1편은 <strong>도시 렌더러</strong>였지 <strong>가상 사건 시뮬레이터</strong>는 아니었다는 자기 진단입니다.</p>
+
+  <h2 id="s03"><span class="num">03  /  구조</span>질문 한 문장이 영상이 되기까지, 다섯 모듈</h2>
+
+  <p>2편의 핵심은 월드 모델 앞에 <strong>AI 에이전트</strong>를 붙인 것입니다. 사용자는 자연어로 묻기만 합니다. 에이전트가 장소, 범위, 관측 높이를 결정하고, 월드 모델에 넣을 세 가지 조건(카메라 경로, 시뮬레이션 초안, 캡션)을 만들어 냅니다. 다섯 모듈이 하나의 구조화된 상태(SceneState)를 공유하며, 필요에 따라 건너뛰거나 되돌아갑니다.</p>
+
+  <table class="data-table">
+    <thead><tr><th>모듈</th><th>하는 일</th><th>예시</th></tr></thead>
+    <tbody>
+      <tr><td class="model-name">I. 질의 이해</td><td>요청이 답변인지, 탐색인지, 시뮬레이션인지 분류하고 어떤 모듈을 돌릴지 정한다</td><td>"가장 높은 건물은?" / "근처 랜드마크로 가 줘" / "이 거리가 침수되면?"</td></tr>
+      <tr><td class="model-name">II. 지리 근거</td><td>장소를 고르고, 공공 기록에서 물리 제약(지형, 건물, 도로)을 도출한다</td><td>"강 옆 가장 높은 건물 근처의 화재" → 하천 조회, 높이순 건물 조회, 거리 계산</td></tr>
+      <tr><td class="model-name">III. 카메라 계획</td><td>거리·공중 파노라마 그래프에서 사건이 보이고 참조 사진이 충분한 경로를 탐색한다</td><td>침수는 공중에서, 사고는 목격 지점에서 정지</td></tr>
+      <tr><td class="model-name">IV. 시뮬레이션 초안</td><td>사건의 대상, 공간 범위, 시간 단계를 3D 계획으로 세우고 각 참조 사진에 투영해 편집한다</td><td>침수 범위 마스크를 사진 위에 그려 넣음</td></tr>
+      <tr><td class="model-name">V. 영상 생성</td><td>월드 모델이 초안 사이의 변화를 합성한다</td><td>초안 간 동역학 생성</td></tr>
+    </tbody>
+  </table>
+  <p class="table-cap">논문 Table 1과 Section 3, Appendix A를 바탕으로 정리. 검증·수정 루프가 카메라 경로, 초안, 캡션을 되돌려 고친다.</p>
+
+  <p>중요한 설계 선택이 하나 있습니다. 에이전트는 사건의 범위를 <strong>지어내지 않고 계산하거나 기록에서 찾거나, 그도 안 되면 '가정'으로 명시적으로 기록</strong>합니다. 예를 들어 안개 속 가시거리는 코쉬미더(Koschmieder) 공식으로 계산하고, 계산 근거가 없는 값은 가정으로 남깁니다. 생성형 AI를 행정에 쓸 때 우리가 요구해야 하는 바로 그 태도입니다.</p>
+
+  <p>에이전트의 두뇌 역할을 하는 LLM은 특정 모델에 묶여 있지 않습니다. 논문은 Claude Opus 5.5, Gemma 4, Cosmos 3 추론기 세 가지로 테스트했다고 밝힙니다. 참조 사진 편집에는 Gemini 3 Pro와 Qwen-Image-2.1을, 결과 검증에는 Gemma 4 31B를 썼습니다.</p>
+
+  <h2 id="s04"><span class="num">04  /  데이터</span>무엇으로 학습했고, 무엇을 근거로 삼는가</h2>
+
+  <p>월드 모델 본체는 NVIDIA의 Cosmos 3 Nano(160억 파라미터)를 H100 GPU 24장으로 미세조정했습니다. 학습 데이터는 세 종류입니다.</p>
+
+  <ol class="steps">
+    <li><strong>실제 파노라마 126만 장.</strong> 서울 주요 지역의 거리 파노라마와 지리 좌표가 붙은 공중 파노라마. 논문은 "현지 지도 서비스 제공사가 연구 목적으로 허가"했다고 적고, 1편과 같은 비식별화 처리를 거쳤다고 밝힙니다.</li>
+    <li><strong>합성 영상.</strong> 자율주행 시뮬레이터 CARLA의 공중 확장판(CARLA-AIR)과, 국토부 V-World의 서울 3D 데이터를 재구성해 렌더링한 영상. 경로, 속도, 고도, 시선을 바꿔 가며 공중에서 지상으로 내려오는 궤적까지 만들었습니다.</li>
+    <li><strong>공개 카메라 데이터셋.</strong> Waymo, DL3DV-10K, Sekai 등. 공중 파노라마가 듬성듬성하기 때문에 그 사이를 메우는 보간 모델을 따로 학습하는 데 썼습니다.</li>
+  </ol>
+
+  <p>그리고 에이전트가 <strong>추론 시점에 조회하는 기록</strong>이 따로 있습니다. 이 부분이 공공 담당자에게 가장 중요합니다.</p>
+
+  <table class="data-table">
+    <thead><tr><th>출처</th><th>내용</th><th>용도</th></tr></thead>
+    <tbody>
+      <tr><td class="model-name">VISIT SEOUL</td><td>관광 명소, 공원</td><td>장소 선택</td></tr>
+      <tr><td class="model-name">소상공인 상권정보</td><td>점포, 시설</td><td>장소 선택</td></tr>
+      <tr><td class="model-name">국토부 GIS 건물정보</td><td>높이, 층수, 용도</td><td>물리 제약(붕괴, 그림자, 태양광 입지)</td></tr>
+      <tr><td class="model-name">OpenStreetMap</td><td>도로망</td><td>경로 계획</td></tr>
+      <tr><td class="model-name">Copernicus DEM</td><td>지형 고도, 경사</td><td>침수, 산사태 범위</td></tr>
+    </tbody>
+  </table>
+  <p class="table-cap">논문 Table 5. 여기에 Depth Anything 3(깊이), SAM 3(분할) 같은 인식 도구가 참조 사진을 측정한다.</p>
+
+  <div class="key-box">
+    <span class="label">핵심</span>이 모델이 "강 옆 가장 높은 건물"을 찾을 때 쓰는 것은 AI의 기억이 아니라 국토부 건물정보다. 그 데이터가 틀리면 시뮬레이션도 틀린다.
+  </div>
+
+  <h2 id="s05"><span class="num">05  /  성과</span>숫자로 보면</h2>
+
+  <p>논문이 서론에서 내세우는 숫자는 세 개입니다.</p>
+
+  <table class="data-table">
+    <thead><tr><th>지표</th><th>1편 (SWM1)</th><th>2편 (SWM2)</th><th>변화</th></tr></thead>
+    <tbody>
+      <tr><td class="model-name">거리 영상 FVD (낮을수록 좋음)</td><td>511.80</td><td>372.15</td><td>−27.3%</td></tr>
+      <tr><td class="model-name">공중 카메라 오차 (낮을수록 좋음)</td><td>0.2504</td><td>0.0853</td><td>−65.9%</td></tr>
+      <tr><td class="model-name">공중 영상 FVD</td><td>373.11</td><td>275.01</td><td>−26.3%</td></tr>
+      <tr><td class="model-name">도시 시나리오 66개 시뮬레이션 성공률</td><td>31.8%</td><td>83.3%</td><td>+51.5%p</td></tr>
+    </tbody>
+  </table>
+  <p class="table-cap">논문 Table 2(Teacher Forcing 설정, 거리 점수는 부산·앤아버 평균)와 Section 1. FVD는 생성 영상과 실제 영상 분포의 거리, 카메라 오차는 지시한 경로와 생성된 경로의 차이. 시나리오 성공률은 VLM 심사(Gemma 4)와 특징 추적기로 평가.</p>
+
+  <p>두 가지를 눈여겨볼 만합니다. 첫째, 비교군에는 Lyra 2.0, Yume 1.5, Aether, Lingbot 등 최근 월드 모델 8종이 들어 있고 SWM2가 거리·공중 모두에서 가장 좋거나 두 번째로 좋습니다. 둘째, 시나리오 성공률 83.3%는 <strong>시뮬레이션 영상으로 학습한 적이 없는</strong> 상태에서 나온 수치입니다. 사건의 모습을 월드 모델에 가르친 게 아니라, 에이전트가 참조 사진을 편집한 초안을 "시각 프롬프트"로 넣어 유도한 결과입니다.</p>
+
+  <p>논문 Figure 1의 시나리오를 보면 감이 옵니다. 마포 한강변에서 랜드마크를 찾아 카메라를 띄우고, 태양 위치를 계산해 태양광 패널을 올릴 옥상을 고르고, 경기장 화재의 연기 기둥을 풍속 두 가지로 비교합니다. 남산 일대 침수, "서울에서 지진에 가장 취약한 지역은?" 같은 질의도 예시로 나옵니다.</p>
+
+  <h2 id="s06"><span class="num">06  /  의미</span>공공·도시행정에 무엇을 뜻하는가</h2>
+
+  <p>저자들이 적은 응용 분야는 도시계획, 재난 시뮬레이션, 자율주행 실험입니다. 저는 여기에 세 가지 해석을 보태고 싶습니다.</p>
+
+  <p><strong>첫째, 디지털 트윈의 입력 방식이 바뀝니다.</strong> 지금의 도시 디지털 트윈은 전문가가 시나리오 파라미터를 설정하고 결과를 읽어야 합니다. 이 모델은 담당 주무관이 "이 골목에 시간당 90mm가 오면?"이라고 묻는 방식입니다. 결과가 영상이라 의사결정자와 주민에게 설명하기도 쉽습니다.</p>
+
+  <p><strong>둘째, 공공데이터가 '참고 자료'에서 'AI의 근거'로 승격됩니다.</strong> 이 논문에서 공공데이터는 학습 재료가 아니라 추론 시점의 근거입니다. 에이전트가 매번 조회합니다. 건물 높이가 틀리면 붕괴 시뮬레이션이 틀리고, 지형 고도가 낡으면 침수 범위가 틀립니다. 데이터 품질이 곧 시뮬레이션 품질입니다.</p>
+
+  <p><strong>셋째, 국산 AI 연구가 한국 공공데이터 위에서 세계 수준의 결과를 냈습니다.</strong> 네이버의 지도 데이터, 국토부의 건물·3D 데이터, 서울시의 관광 데이터가 한 논문 안에서 결합됐습니다. 데이터를 개방한 쪽이 생각하지 못한 용도로 쓰였다는 점이 개방의 효과를 보여 줍니다.</p>
+
+  <h2 id="s07"><span class="num">07  /  한계</span>'그럴듯함'과 '실제로 그렇게 됨'은 아직 다르다</h2>
+
+  <p>논문 부록 H의 한계 항목은 행정이 이 기술을 대할 때 지켜야 할 선을 그대로 보여 줍니다.</p>
+
+  <ol class="steps">
+    <li><strong>시뮬레이션의 물리적 타당성은 검증되지 않았다.</strong> 벤치마크는 사건이 그려졌는지, 도시 풍경이 보존됐는지, 시간적으로 일관됐는지를 잽니다. 실제로 그렇게 될지는 재지 않습니다. 저자들은 태양 위치처럼 독립 검증이 되는 값과, 침수 범위·붕괴 양상처럼 배수 용량·구조 상태·사람의 대응에 좌우되는 값을 구분하고, 후자는 "관측된 과거 사건이나 검증된 물리 시뮬레이터에 근거한 벤치마크"가 필요하다고 씁니다.</li>
+    <li><strong>기록과 사진이 낡는다.</strong> 건물과 도로가 바뀝니다. 추론 시점 조회 구조라 백본을 다시 학습하지 않고 최신 근거를 넣을 수 있지만, 그 근거를 최신으로 유지하는 것은 데이터 제공자의 몫입니다.</li>
+    <li><strong>차량 불연속.</strong> 거리 파노라마는 시간이 아니라 거리 간격으로 찍혀서 차량이 갑자기 나타나고 사라집니다. 고정밀 지도와 차량 궤적 조건이 다음 과제로 적혀 있습니다.</li>
+    <li><strong>코드와 모델은 아직 공개 전입니다.</strong> GitHub 저장소(naver-ai/seoul-world-model-2)는 "Coming soon" 상태이고, 논문은 CC BY-NC-SA 4.0입니다. 파노라마 원본 데이터는 연구 목적 허가로 쓰였으므로 공개 대상이 아닙니다.</li>
+  </ol>
+
+  <div class="key-box">
+    <span class="label">주의</span>이 모델의 영상을 재난 대응 계획의 근거로 바로 쓰는 것은 저자들 스스로 경고하는 사용법이다. 지금 단계에서는 시나리오를 "보여 주는" 도구이지 "예측하는" 도구가 아니다.
+  </div>
+
+  <h2 id="s08"><span class="num">08  /  준비</span>공공 담당자가 지금 할 수 있는 일</h2>
+
+  <p><strong>건물·지형·상권 데이터의 정확도와 갱신 주기를 점검하세요.</strong> 이 논문이 조회하는 데이터셋의 담당 부서라면, 여러분의 데이터가 이미 AI의 근거로 쓰이고 있다는 뜻입니다. 높이, 층수, 용도 값의 결측과 오류가 그대로 시뮬레이션 오류가 됩니다.</p>
+
+  <p><strong>3D 도시 데이터의 개방 범위를 다시 보세요.</strong> V-World 3D 데이터가 학습용 합성 영상의 재료가 됐습니다. 지자체가 보유한 3D 모델, 드론 촬영 자료의 개방 조건이 다음 연구의 범위를 정합니다.</p>
+
+  <p><strong>과거 실제 사건 기록을 검증 자료로 정리하세요.</strong> 저자들이 요구하는 "관측된 과거 사건 기반 벤치마크"는 행정만 만들 수 있습니다. 어느 날 어느 골목이 얼마나 잠겼는지, 사진과 좌표와 강우량이 함께 남아 있어야 합니다.</p>
+
+  <p><strong>비식별화 기준을 확인하세요.</strong> 논문은 번호판과 보행자를 가린 데이터를 썼다고 밝힙니다. 기관이 거리 영상을 연구용으로 제공할 때 같은 수준의 처리가 전제되어야 합니다.</p>
+
+  <p><strong>논문의 '가정 기록' 원칙을 조달 요건으로 삼으세요.</strong> 계산한 값, 기록에서 찾은 값, 가정한 값을 구분해 남기는 에이전트 설계는 행정에 AI를 들일 때 요구할 최소 기준입니다.</p>
+
+  <hr class="rule">
+
+  <h2 id="s09"><span class="num">09  /  마무리</span>이 모델의 품질은 우리가 개방한 데이터의 품질이다</h2>
+
+  <p>서울 월드 모델 2는 "실제 도시를 시뮬레이션한다"는 문장을 처음으로 자연어 질의 수준까지 끌어내린 연구입니다. 기술적으로는 월드 모델 앞에 에이전트를 세우고, 참조 사진을 편집한 초안을 시각 프롬프트로 쓴 설계가 핵심입니다. 행정의 관점에서는 공공데이터가 AI의 근거가 됐다는 사실, 그리고 그 근거의 품질을 책임지는 쪽이 우리라는 사실이 핵심입니다.</p>
+
+  <blockquote>AI는 서울을 상상하지 않았다.<br>기록을 찾아보고, 계산하고, 모르는 것은 가정이라고 적었다.<br>그 기록을 관리하는 것은 행정의 일이다.</blockquote>
+
+  <div class="cards" id="cards">
+    <h3>카드뉴스로 다시 보기</h3>
+    <div class="cards-grid">
+      <a href="/blog/img/seoul-world-model-2/card-01.png" target="_blank" rel="noopener"><img src="/blog/img/seoul-world-model-2/card-01.png" alt="카드 1: 서울 월드 모델 2, 말 한마디로 실제 도시를 시뮬레이션하는 AI" loading="lazy" width="1080" height="1080"></a>
+      <a href="/blog/img/seoul-world-model-2/card-02.png" target="_blank" rel="noopener"><img src="/blog/img/seoul-world-model-2/card-02.png" alt="카드 2: 월드 모델이란" loading="lazy" width="1080" height="1080"></a>
+      <a href="/blog/img/seoul-world-model-2/card-03.png" target="_blank" rel="noopener"><img src="/blog/img/seoul-world-model-2/card-03.png" alt="카드 3: 1편의 한계" loading="lazy" width="1080" height="1080"></a>
+      <a href="/blog/img/seoul-world-model-2/card-04.png" target="_blank" rel="noopener"><img src="/blog/img/seoul-world-model-2/card-04.png" alt="카드 4: 2편의 질문" loading="lazy" width="1080" height="1080"></a>
+      <a href="/blog/img/seoul-world-model-2/card-05.png" target="_blank" rel="noopener"><img src="/blog/img/seoul-world-model-2/card-05.png" alt="카드 5: 다섯 단계 에이전트 파이프라인" loading="lazy" width="1080" height="1080"></a>
+      <a href="/blog/img/seoul-world-model-2/card-06.png" target="_blank" rel="noopener"><img src="/blog/img/seoul-world-model-2/card-06.png" alt="카드 6: 숫자로 보는 성과" loading="lazy" width="1080" height="1080"></a>
+      <a href="/blog/img/seoul-world-model-2/card-07.png" target="_blank" rel="noopener"><img src="/blog/img/seoul-world-model-2/card-07.png" alt="카드 7: 근거가 된 공공데이터" loading="lazy" width="1080" height="1080"></a>
+      <a href="/blog/img/seoul-world-model-2/card-08.png" target="_blank" rel="noopener"><img src="/blog/img/seoul-world-model-2/card-08.png" alt="카드 8: 한계와 과제" loading="lazy" width="1080" height="1080"></a>
+      <a href="/blog/img/seoul-world-model-2/card-09.png" target="_blank" rel="noopener"><img src="/blog/img/seoul-world-model-2/card-09.png" alt="카드 9: 공공 담당자에게" loading="lazy" width="1080" height="1080"></a>
+    </div>
+    <figcaption>카드를 누르면 1080×1080 원본이 열린다. 출처(cdsa.kr)를 밝히면 교육·내부 공유용으로 자유롭게 쓸 수 있다.</figcaption>
+  </div>
+
+  <div class="source-note">
+    <strong>출처</strong>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2612.05086" target="_blank" rel="noopener">Park et al., Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky (arXiv 2612.05086, 2026.12.3)</a></li>
+      <li><a href="https://arxiv.org/abs/2603.15583" target="_blank" rel="noopener">Seo, Choi et al., Grounding World Simulation Models in a Real-World Metropolis — Seoul World Model (arXiv 2603.15583, 2026.3.16)</a></li>
+      <li><a href="https://github.com/naver-ai/seoul-world-model-2" target="_blank" rel="noopener">GitHub – naver-ai/seoul-world-model-2 (코드·모델 공개 예정)</a></li>
+      <li><a href="https://seoul-world-model-2.github.io/" target="_blank" rel="noopener">프로젝트 페이지 – Seoul World Model 2</a></li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <strong>신성진 (Shinsungjin)</strong><br>
+    한국데이터사이언티스트협회 대표 &middot; CDSA<br>
+    개인·조직 AX 변화관리 컨설턴트 &middot; AX/DX 교육 설계 &middot; 공공기관 커리큘럼 설계<br>
+    YouTube @workbyax<br>
+    의견·질문은 <a href="mailto:sjshin@cdsa.kr">sjshin@cdsa.kr</a> 로 보내주세요.
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="/blog/embeddinggemma-2-airgapped-rag.html">← 이전 글: EmbeddingGemma 2, 폐쇄망에서도 돌아가는 멀티모달 RAG</a>
+    <a href="/blog/">블로그 목록 →</a>
+  </nav>
+
+</article>
+
+<script src="/blog/_posts.js" defer></script>
+</body>
+</html>
