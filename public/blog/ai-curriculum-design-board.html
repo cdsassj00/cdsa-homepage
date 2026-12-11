@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>교육과정을 표 한 장으로 설계하다 — 생성형 AI 업무활용 교육과정 설계 보드, 그리고 쉽게 가르치는 법 · CDSA 블로그</title>
+<meta name="description" content="CDSA가 만든 생성형 AI 업무활용 교육과정 설계 보드를 소개합니다. 업무 영역과 AI 활용 방법(L1 대화형~L4 구축형)으로 나눈 표에서 역량 모듈 83개, 실습 예시 591개를 골라 일차별 과정표를 만듭니다. 이 보드를 만들며 정리한, 어렵지 않게 가르치는 교육의 원칙도 함께 적습니다.">
+<meta property="og:title" content="교육과정을 표 한 장으로 설계하다 — 생성형 AI 업무활용 교육과정 설계 보드">
+<meta property="og:description" content="업무 영역 × AI 활용 방법 매트릭스에서 역량 모듈을 골라 기관 맞춤 과정표를 만드는 보드. 그리고 쉽게 이해되는 AI 교육은 어떻게 짜야 하는지.">
+<meta property="og:type" content="article">
+<meta name="keywords" content="AI 교육과정 설계, 생성형 AI 업무활용, 공공기관 AI 교육, 역량 모듈, 폐쇄망 AI, 바이브코딩, VibeStack, 신성진, CDSA">
+
+<link rel="canonical" href="https://cdsa.kr/blog/ai-curriculum-design-board.html">
+<meta property="og:url" content="https://cdsa.kr/blog/ai-curriculum-design-board.html">
+<meta property="og:site_name" content="한국데이터사이언티스트협회">
+<meta property="og:image" content="https://cdsa.kr/blog/images/ai-curriculum-design-board/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-07T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-07T09:00:00+09:00">
+<meta property="article:author" content="신성진">
+<meta property="article:section" content="AI 교육 설계">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="교육과정을 표 한 장으로 설계하다 — 생성형 AI 업무활용 교육과정 설계 보드">
+<meta name="twitter:description" content="역량 모듈 83개, 실습 예시 591개를 표에서 골라 기관 맞춤 과정표로. 쉽게 가르치는 AI 교육의 원칙까지.">
+<meta name="twitter:image" content="https://cdsa.kr/blog/images/ai-curriculum-design-board/og.png">
+<meta name="author" content="신성진">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "교육과정을 표 한 장으로 설계하다 — 생성형 AI 업무활용 교육과정 설계 보드, 그리고 쉽게 가르치는 법",
+  "description": "업무 영역과 AI 활용 방법으로 나눈 매트릭스에서 역량 모듈을 골라 기관 맞춤 과정표를 만드는 설계 보드를 소개하고, 쉽게 이해되는 AI 교육의 원칙을 정리합니다.",
+  "datePublished": "2026-12-07T09:00:00+09:00",
+  "dateModified": "2026-12-07T09:00:00+09:00",
+  "author": {
+    "@type": "Person",
+    "name": "신성진",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "한국데이터사이언티스트협회",
+      "url": "https://cdsa.kr"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "한국데이터사이언티스트협회",
+    "url": "https://cdsa.kr",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://cdsa.kr/og-image.png"
+    }
+  },
+  "image": ["https://cdsa.kr/blog/images/ai-curriculum-design-board/og.png"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://cdsa.kr/blog/ai-curriculum-design-board.html"
+  },
+  "articleSection": "AI 교육 설계",
+  "inLanguage": "ko-KR"
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NZL39P5EYZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NZL39P5EYZ');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/_layout.css">
+<style>
+  :root {
+    --cream: #faf9f5;
+    --cream-deep: #f3efe3;
+    --ink: #1a1a1a;
+    --ink-soft: #3d3d3a;
+    --ink-mute: #6b6b66;
+    --rule: #d9d6cc;
+    --clay: #cc785c;
+    --clay-deep: #a85a42;
+    --code-bg: #f2f0e8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  body { font-family: "Fraunces", "Noto Serif KR", Georgia, serif; font-weight: 300; font-size: 19px; line-height: 1.72; letter-spacing: -0.005em; }
+
+  .topnav { position: fixed; top: 0; left: 0; right: 0; height: 48px; background: rgba(250, 249, 245, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; }
+  .topnav-left { display: flex; align-items: center; gap: 18px; }
+  .topnav-left a { color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+  .topnav-left a:hover { color: var(--clay-deep); }
+  .topnav-home { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 600; font-size: 16px; color: var(--ink) !important; letter-spacing: -0.3px; }
+  .topnav-sep { color: var(--rule); font-size: 11px; }
+  .topnav-right { display: flex; gap: 16px; }
+  .topnav-right a { color: var(--ink-mute); text-decoration: none; font-size: 12px; transition: color 0.2s; }
+  .topnav-right a:hover { color: var(--clay-deep); }
+  .topnav-current { color: var(--ink) !important; font-weight: 600; position: relative; }
+  .topnav-current::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px; background: var(--clay); border-radius: 1px; }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 116px 28px 120px; }
+  .breadcrumb { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 12px; margin-bottom: 36px; display: flex; align-items: center; gap: 8px; color: var(--ink-mute); }
+  .breadcrumb a { color: var(--clay-deep); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--ink); }
+  .breadcrumb .bc-sep { color: var(--rule); }
+
+  .kicker { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--clay-deep); margin-bottom: 28px; }
+  h1 { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 400; font-size: 42px; line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 24px; color: var(--ink); word-break:keep-all;overflow-wrap:break-word;}
+  .dek { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 300; font-style: italic; font-size: 21px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 40px; word-break:keep-all;overflow-wrap:break-word;}
+  .byline { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--ink-mute); padding: 18px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 56px; display: flex; justify-content: space-between; }
+  .byline strong { font-weight: 500; color: var(--ink-soft); }
+
+  .lede { font-size: 19px; line-height: 1.72; margin-bottom: 22px; word-break:keep-all;overflow-wrap:break-word; text-align: left;}
+  .lede::first-letter { font-family: "Fraunces", serif; font-weight: 400; font-size: 68px; float: left; line-height: 0.88; padding: 8px 10px 0 0; color: var(--clay); }
+
+  h2 { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 500; font-size: 28px; line-height: 1.25; letter-spacing: -0.015em; margin: 64px 0 16px; color: var(--ink); scroll-margin-top: 80px; word-break:keep-all;overflow-wrap:break-word;}
+  h2 .num { font-family: "Inter", sans-serif; font-size: 12px; font-weight: 600; color: var(--clay); letter-spacing: 0.1em; display: block; margin-bottom: 10px; }
+  p { margin: 0 0 22px; text-align: justify; text-justify: inter-word; word-break:keep-all;overflow-wrap:break-word;}
+  p + p { margin-top: -6px; }
+  .lede, .dek { text-align: left; }
+  strong { font-weight: 600; color: var(--ink); }
+  em { font-style: italic; }
+  a { color: var(--clay-deep); }
+  a:hover { color: var(--ink); }
+  code { font-family: "JetBrains Mono", monospace; font-size: 0.9em; background: var(--code-bg); padding: 1px 6px; border-radius: 3px; color: var(--ink-soft); }
+
+  .pull {
+    font-family: "Fraunces", "Noto Serif KR", serif;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--ink);
+    font-weight: 400;
+    font-style: italic;
+    margin: 40px 0;
+    padding: 22px 0 22px 26px;
+    border-left: 3px solid var(--clay);
+    letter-spacing: -0.01em;
+  }
+
+  .table-wrap { overflow-x: auto; margin: 28px 0 36px; -webkit-overflow-scrolling: touch; }
+  .data-table { width: 100%; min-width: 640px; margin: 0; border-collapse: collapse; font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 14.5px; line-height: 1.55; }
+  .data-table thead th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--clay-deep); padding: 12px 14px; border-bottom: 2px solid var(--clay); background: var(--code-bg); }
+  .data-table tbody td { padding: 12px 14px; border-bottom: 1px solid var(--rule); color: var(--ink-soft); vertical-align: top; }
+  .data-table tbody tr:last-child td { border-bottom: 2px solid var(--rule); }
+  .data-table .model-name { color: var(--ink); font-weight: 500; }
+  .table-note { margin: -20px 0 28px; font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 12.5px; color: var(--ink-mute); line-height: 1.6; }
+
+  .source-note { margin-top: 40px; padding: 18px 22px; background: var(--code-bg); border-left: 2px solid var(--clay); font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--ink-mute); line-height: 1.7; border-radius: 2px; }
+  .source-note strong { color: var(--ink-soft); font-weight: 600; }
+  .source-note a { color: var(--clay-deep); text-decoration: none; border-bottom: 1px dotted var(--clay); }
+  .source-note a:hover { color: var(--ink); }
+
+  .hashtags { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule); font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 12px; color: var(--ink-mute); letter-spacing: 0.02em; display: flex; flex-wrap: wrap; gap: 14px; }
+  .footer { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--rule); font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--ink-mute); line-height: 1.65; }
+  .footer strong { color: var(--ink-soft); font-weight: 600; }
+  .bottom-nav { margin-top: 72px; padding: 36px 0; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .bottom-nav a { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--clay-deep); text-decoration: none; transition: color 0.2s; }
+  .bottom-nav a:hover { color: var(--ink); }
+  .bottom-nav-home { font-family: "Fraunces", "Noto Serif KR", serif !important; font-size: 16px !important; font-style: italic; font-weight: 400; }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 92px 22px 80px; }
+    h1 { font-size: 32px; }
+    .dek { font-size: 18px; }
+    body { font-size: 17px; }
+    .topnav-right { display: none; }
+    .data-table { font-size: 13px; }
+    .data-table thead th, .data-table tbody td { padding: 10px 8px; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 26px !important; line-height: 1.22; }
+    .dek { font-size: 16px !important; }
+    h2 { font-size: 22px !important; }
+  }
+  .shot { margin: 34px -40px 38px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule); box-shadow: 0 10px 30px rgba(26,26,26,0.10); }
+  .shot figcaption { margin-top: 12px; padding: 0 40px; font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--ink-mute); line-height: 1.6; word-break: keep-all; }
+  @media (max-width: 760px) { .shot { margin: 28px 0 32px; } .shot figcaption { padding: 0; } }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-left">
+    <a href="/" class="topnav-home">CDSA</a>
+    <span class="topnav-sep">|</span>
+    <a href="/">홈페이지</a>
+    <a href="/blog/" class="topnav-current">블로그</a>
+  </div>
+  <nav class="topnav-right">
+    <a href="/framework.html">프레임워크</a>
+    <a href="/fullcourse.html">Full Course</a>
+  </nav>
+</header>
+
+<button class="blog-hamburger" aria-label="블로그 목록 열기"><span></span><span></span><span></span></button>
+<div class="blog-overlay"></div>
+<aside class="blog-left">
+  <div class="blog-left-title">Blog Posts</div>
+  <ol class="blog-left-list"></ol>
+</aside>
+<aside class="blog-right">
+  <div class="blog-right-title">On This Page</div>
+  <ul class="blog-toc"></ul>
+</aside>
+
+<article class="wrap">
+
+  <nav class="breadcrumb">
+    <a href="/">← CDSA 홈</a>
+    <span class="bc-sep">/</span>
+    <a href="/blog/">블로그</a>
+    <span class="bc-sep">/</span>
+    <span>교육 설계</span>
+  </nav>
+
+  <div class="kicker">AI 교육 설계</div>
+
+  <h1>교육과정을 표 한 장으로 설계하다<br>생성형 AI 업무활용 교육과정 설계 보드, 그리고 쉽게 가르치는 법</h1>
+
+  <p class="dek">
+    "우리 기관에 맞는 AI 교육을 짜 주세요." 가장 자주 받는 부탁입니다. 그런데 무엇을 넣고 무엇을 뺄지 정하는 기준이 없으면, 과정은 늘 도구 소개로 흘러갑니다. 그래서 교육과정을 표 한 장 위에서 고르고 맞추는 설계 보드를 만들었습니다. 보드를 소개하고, 만들면서 정리한 '쉽게 가르치는 교육'의 원칙을 함께 적습니다.
+  </p>
+
+  <div class="byline">
+    <span><strong>신성진</strong> &nbsp;&middot;&nbsp; 한국데이터사이언티스트협회</span>
+    <span>2026. 12. 07</span>
+  </div>
+
+  <p class="lede">AI 교육을 듣고 나온 분들에게 가장 많이 듣는 말은 "재미있었는데, 내일 내 일에 어떻게 쓸지는 모르겠다"입니다. 강의가 나빴다기보다 과정의 출발점이 도구였기 때문인 경우가 많습니다. ChatGPT 기능을 보여 주고, 이미지 생성 서비스를 보여 주고, 자동화 도구를 보여 주다 보면 하루가 끝납니다. 듣는 사람 머릿속에는 도구 이름만 남고, 자기 업무와 이어지는 선은 그어지지 않습니다.</p>
+
+  <p>그래서 출발점을 바꿨습니다. 도구가 아니라 <strong>업무</strong>에서 시작하고, 난이도가 아니라 <strong>AI를 쓰는 방법</strong>으로 나누고, 모든 시간에 <strong>손에 남는 산출물</strong>을 붙였습니다. 그렇게 정리한 것이 <a href="https://ag-firebase-board-2026.web.app/curriculum/" target="_blank" rel="noopener">생성형 AI 업무활용 교육과정 설계 보드</a>입니다.</p>
+
+  <figure class="shot">
+    <img src="/blog/images/ai-curriculum-design-board/hero.webp" alt="생성형 AI 업무활용 교육과정 설계 보드 첫 화면. 역량 모듈 83, 실습 예시 591, 추가 후보 8이 표시되어 있다." width="1440" height="900" loading="lazy">
+    <figcaption>설계 보드 첫 화면. 역량 모듈 83개, 실습 예시 591개, 검토 중인 추가 후보 8개가 들어 있습니다.</figcaption>
+  </figure>
+
+  <h2 id="s01"><span class="num">01 / 보드의 뼈대</span>가로는 업무, 세로는 AI를 쓰는 방법</h2>
+
+  <p>보드의 중심은 표 하나입니다. 가로축은 <strong>업무 영역</strong>입니다. 리서치·지식검색, 문서 작성·편집, 콘텐츠 제작, 데이터 분석, 업무처리·연계 다섯 칸이 있고, 그 앞에 어느 과정에나 들어가는 공통 기반이 한 줄 놓입니다. 세로축은 <strong>AI 활용 방법</strong>입니다. 대화창 안에서 묻고 맡기는 L1 대화형, NotebookLM이나 전사 서비스처럼 전용 AI 서비스에 맡기는 L2 위임형, AI가 짜 준 코드로 도구를 만드는 L3 제작형, 에이전트와 시스템을 직접 세우는 L4 구축형입니다.</p>
+
+  <p>여기서 하나를 분명히 했습니다. 세로축은 난이도가 아닙니다. L1이라고 다 쉬운 것도 아니고, L3라고 다 어려운 것도 아닙니다. 난이도는 모듈마다 입문·기초·중급·심화·프로젝트로 따로 붙였습니다. 방법과 난이도를 섞지 않아야 "나는 지금 어떤 방법으로 AI를 쓰고 있고, 다음엔 어떤 방법을 배울 차례인가"가 보입니다.</p>
+
+  <figure class="shot">
+    <img src="/blog/images/ai-curriculum-design-board/matrix.webp" alt="업무 영역 × AI 활용 방법 매트릭스. 가로로 리서치, 문서, 콘텐츠, 데이터, 업무처리 영역이, 세로로 L1 대화형과 L2 위임형 칸의 모듈이 보인다." width="1440" height="900" loading="lazy">
+    <figcaption>업무 영역 × AI 활용 방법 매트릭스. 칸을 누르면 그 칸의 역량 모듈만 아래에 나옵니다. 위쪽에서 직무·난이도·망 환경·도구로 거를 수 있습니다.</figcaption>
+  </figure>
+
+  <p>표 위에는 거르기 장치가 있습니다. 전 직원 공통, 서무·총괄, 정책·제도, 기획·예산·재무, 홍보·대변인, 민원·현장, 연구·R&amp;D, 정보화·전산 같은 <strong>직무·직렬</strong>, 다섯 단계의 <strong>난이도</strong>, 그리고 공공기관에서 가장 먼저 물어보는 <strong>망 환경</strong>입니다. "폐쇄망에서 가능"을 고르면 인터넷이 막힌 PC에서도 할 수 있는 모듈만 남습니다. 도구 이름으로도 거를 수 있습니다.</p>
+
+  <h2 id="s02"><span class="num">02 / 모듈 한 장</span>설명, 적용 사례, 실습 예시, 산출물</h2>
+
+  <p>표의 칸마다 역량 모듈이 들어 있습니다. 모듈 한 장에는 무엇을 익히는지에 대한 짧은 설명, 쓰는 도구, 끝나면 손에 남는 <strong>산출물</strong>, 공공과 민간 각각의 적용 사례, 그리고 일곱 개 안팎의 실습 예시가 들어 있습니다.</p>
+
+  <p>예를 들어 '결과 검증과 환각 점검' 모듈의 산출물은 업무별 AI 결과 검수표입니다. 공공 적용 사례에는 AI가 쓴 검토 보고서의 통계·법령 인용을 원문과 대조하는 검수표를 결재 전에 적용하는 중앙부처 사무관이 나오고, 실습 예시에는 인용 출처를 원문에서 역추적하기, 표·통계 숫자를 Excel로 재검산하기, 법령 조문과 논문이 실재하는지 확인하기가 있습니다. '보안 경계와 컨텍스트 설계' 모듈의 산출물은 자료 등급별 AI 사용 판단표이고, '로컬·기관 AI 대화창 준비와 활용' 모듈은 외부망에서 설치 파일과 모델을 받아 폐쇄망에 반입하는 절차까지 다룹니다.</p>
+
+  <p>모든 모듈 끝에는 같은 문장이 붙어 있습니다. <em>예시는 강사가 기관에 맞게 바꿉니다.</em> 591개의 실습 예시는 정답지가 아니라 재료입니다. 같은 '문서 초안·요약' 모듈이라도 구청 복지정책과에는 회의 메모를 회의록과 기한표로 바꾸는 실습을, 공단 기획팀에는 50쪽 보고서를 1쪽 요약으로 줄이는 실습을 고릅니다.</p>
+
+  <h2 id="s03"><span class="num">03 / 과정표</span>고른 모듈이 일차별 시간표가 된다</h2>
+
+  <p>모듈의 '담기'를 누르면 오른쪽 과정표에 들어갑니다. 일차와 오전·오후로 나눠 순서를 바꾸고, 모듈마다 실습 예시를 골라 넣습니다. 처음부터 짜기 막막하면 예시 과정을 불러올 수 있습니다. 지금은 전 직원 입문 1일, 폐쇄망 기관 2일, 외부망 기관 AI 실무 1일, 바이브코딩 업무 도구 2일 네 가지가 있습니다. 원하는 조건을 말로 적어 AI에게 과정 구성을 맡기는 버튼도 있습니다.</p>
+
+  <figure class="shot">
+    <img src="/blog/images/ai-curriculum-design-board/builder.webp" alt="역량 모듈 카드와 오른쪽의 우리 기관 과정표. 전 직원 생성형 AI 입문 1일 예시 과정을 불러와 1일차 오전에 모듈들이 담겨 있다." width="1440" height="900" loading="lazy">
+    <figcaption>왼쪽은 역량 모듈 카드, 오른쪽은 과정표. '전 직원 입문 1일' 예시를 불러온 모습입니다.</figcaption>
+  </figure>
+
+  <p>과정표 아래에는 이 과정이 어떻게 생겼는지가 숫자로 나옵니다. '전 직원 입문 1일' 예시를 불러오면 역량 모듈 12개가 담기고, 활용 방법은 L1 대화형 11개와 L2 위임형 1개, 난이도는 입문 9개와 기초 3개, 업무 영역 다섯 곳이 모두 한 번 이상 들어 있다고 보여 줍니다. 그리고 외부망이 필요한 모듈이 5개라서 교육장 인터넷과 개인 계정을 미리 준비하라고 알려 줍니다. 준비할 도구 목록도 함께 뽑아 줍니다. 과정표는 텍스트로 복사하거나 PDF로 인쇄할 수 있습니다.</p>
+
+  <p>표 아래쪽에는 아직 매트릭스에 넣지 않은 <strong>추가 후보</strong>도 공개해 두었습니다. Git·GitHub로 결과물 관리하기, MCP 서버 직접 만들기, 지도·공간 데이터 시각화, 웹 접근성 점검, 음성 안내·콜봇, 에이전트 평가와 운영 기록 관리처럼 현장에서 수요는 들리지만 아직 다듬는 중인 주제들입니다.</p>
+
+  <h2 id="s04"><span class="num">04 / 쉽게 가르치는 법</span>보드를 만들며 정한 다섯 가지 원칙</h2>
+
+  <p>설계 보드는 결국 교육에 대한 생각을 화면으로 옮긴 것입니다. 만들면서 정한 원칙을 적어 둡니다. AI 교육을 직접 기획하는 분들이 과정표를 검토할 때 체크리스트로 써도 좋겠습니다.</p>
+
+  <p><strong>첫째, 도구가 아니라 업무에서 시작한다.</strong> "오늘은 ChatGPT를 배웁니다"보다 "오늘은 회의 메모를 회의록과 기한표로 바꿉니다"가 훨씬 쉽게 들어옵니다. 듣는 사람은 도구의 기능 목록이 아니라 자기 책상 위의 일로 이해합니다. 보드의 가로축이 업무 영역이고 직무 필터가 맨 위에 있는 이유입니다.</p>
+
+  <p><strong>둘째, 방법과 난이도를 섞지 않는다.</strong> L1에서 L4로 올라가는 계단처럼 가르치면 "나는 아직 L1이니까"라며 멈추는 분이 생깁니다. 실제로는 대화창 안에서도 딥리서치나 파일 생성처럼 깊은 일을 할 수 있고, 코드로 만드는 작은 도구도 입문 수준에서 시작할 수 있습니다. 방법은 "어디서 일을 시키는가", 난이도는 "얼마나 익숙해야 하는가"로 따로 보여 주면, 배우는 사람이 자기 위치를 정확히 찾습니다.</p>
+
+  <p><strong>셋째, 예시는 그 기관의 말로 바꾼다.</strong> 같은 원리라도 남의 회사 사례로 들으면 남의 일입니다. 그래서 모듈마다 공공과 민간 사례를 따로 두고, 실습 예시는 강사가 기관에 맞게 고르게 했습니다. 쉬운 교육은 내용을 줄이는 것이 아니라, 이미 아는 장면에 새 내용을 얹는 것입니다.</p>
+
+  <p><strong>넷째, 모든 시간 끝에 산출물을 남긴다.</strong> 판단표, 검수표, 템플릿, 작은 HTML 도구처럼 교육장을 나설 때 들고 갈 수 있는 것이 있어야 다음 날 다시 꺼내 봅니다. 산출물이 없는 시간은 시연으로 끝나기 쉽습니다. 보드의 모든 모듈에 산출물 칸을 둔 이유입니다.</p>
+
+  <p><strong>다섯째, 제약을 먼저 말하고 검증을 일찍 가르친다.</strong> 공공기관 교육에서 가장 허무한 순간은 실습 도구가 교육장 망에서 열리지 않을 때입니다. 그래서 모듈마다 외부망 필요 여부와 폐쇄망 대안을 적고, 과정표가 준비물을 미리 알려 주게 했습니다. 그리고 결과 검증과 보안 경계는 마지막 날이 아니라 첫날에 넣습니다. 예시 과정 '전 직원 입문 1일'에도 보안 경계와 결과 검증이 함께 들어 있습니다. 쓰는 법보다 믿어도 되는지 확인하는 법을 먼저 아는 편이, 현장에서는 훨씬 오래 갑니다.</p>
+
+  <p class="pull">
+    쉬운 교육은 내용을 덜어 내는 교육이 아닙니다. 배우는 사람이 이미 아는 업무 위에, 오늘 들고 갈 산출물 하나를 올려 주는 교육입니다.
+  </p>
+
+  <h2 id="s05"><span class="num">05 / 써 보기</span>교육 담당자와 강사에게</h2>
+
+  <p>보드는 누구나 열어 볼 수 있습니다. 기관 교육 담당자라면 직무와 망 환경을 먼저 고른 뒤 예시 과정을 불러와 보시길 권합니다. 무엇이 빠졌고 무엇이 과한지가 숫자로 보입니다. 강사라면 모듈의 실습 예시를 훑어보며 그 기관의 업무 장면을 떠올려 보시면 됩니다. 과정표를 만든 뒤에는 보드 안의 '이 과정으로 교육 문의'로 바로 상담을 요청할 수 있습니다.</p>
+
+  <p>도구 이름과 기능은 서비스 사정에 따라 계속 바뀝니다. 그래서 보드는 도구가 아니라 업무와 방법을 기준으로 짰고, 도구는 그때그때 바꿔 끼우는 부품으로 두었습니다. 모듈과 예시도 현장 수업을 거치며 계속 고쳐 나가겠습니다.</p>
+
+  <div class="source-note">
+    <strong>바로 가기.</strong> <a href="https://ag-firebase-board-2026.web.app/curriculum/" target="_blank" rel="noopener">생성형 AI 업무활용 교육과정 설계 보드</a>. 본문의 모듈 수, 실습 예시 수, 예시 과정 구성은 2026년 12월 7일 화면 기준입니다.
+  </div>
+
+  <div class="hashtags">
+    <span>#AI교육과정</span>
+    <span>#교육설계</span>
+    <span>#공공AX</span>
+    <span>#생성형AI업무활용</span>
+    <span>#폐쇄망AI</span>
+    <span>#역량모듈</span>
+  </div>
+
+  <div class="footer">
+    <p><strong>신성진</strong> — 한국데이터사이언티스트협회 대표이사. 행정안전부 전문위원, 과학기술정보통신부 자문위원. 행정·공공·민간 폐쇄망 조직의 골목길 문제를 작은 AI로 직접 풀어내는 바이브 코딩 교육에 집중한다.</p>
+    <p>의견·질문은 <a href="mailto:sjshin@cdsa.kr">sjshin@cdsa.kr</a>로 보내 주세요.</p>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="/blog/" class="bottom-nav-home">← 블로그 목록</a>
+    <a href="/blog/public-ai-not-freelancer.html">공공 바이브코딩 글 읽기 →</a>
+  </nav>
+
+</article>
+
+<script src="/blog/_posts.js" defer></script>
+</body>
+</html>

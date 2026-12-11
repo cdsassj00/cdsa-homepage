@@ -122,7 +122,7 @@ h2 .gold{color:var(--gold)}h2 .red{color:var(--red)}h2 .accent{color:var(--accen
 .mod-result{font-size:13px;color:var(--accent-hi);margin-top:8px;font-weight:500}
 
 /* 팀 */
-.team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);/* HIDDEN:김태유 원문 repeat(5,1fr) */gap:12px;margin-top:28px}
 .team-card{background:var(--surf);border:1px solid var(--hair);border-radius:16px;overflow:hidden;text-align:center;transition:border-color .3s,transform .3s}
 .team-card:hover{border-color:var(--gold);transform:translateY(-4px)}
 .team-card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;filter:grayscale(.15) brightness(.92)}
@@ -451,13 +451,14 @@ h2 .gold{color:var(--gold)}h2 .red{color:var(--red)}h2 .accent{color:var(--accen
   <div style="max-width:880px;margin:0 auto">
     <h2>그래서 이 과정을<br><span class="gold">누가 만들고 가르치는지</span>가 중요합니다.</h2>
     <p class="t">한국데이터사이언티스트협회 CDSA는 AI 유행 이후 ChatGPT 사용법만 가르치기 시작한 교육회사가 아닙니다. 데이터분석, 머신러닝, Power BI, Python, AI 리터러시, 생성형 AI, 업무자동화, 공공 AX까지 서로 다른 기술을 실무 교육으로 연결해온 전문가 집단입니다.</p>
-    <p class="t">AI챔피언과 관련된 공공 AI 교육 현장에서 신성진·이중균·현중균·김태유·김용재 5인의 전문가가 역량체계, 커리큘럼, 교육, 평가, 자문, 컨설팅 영역에 참여해 왔습니다.</p>
+    <!-- HIDDEN:김태유 원문: 신성진·이중균·현중균·김태유·김용재 5인의 -->
+    <p class="t">AI챔피언과 관련된 공공 AI 교육 현장에서 신성진·이중균·현중균·김용재 4인의 전문가가 역량체계, 커리큘럼, 교육, 평가, 자문, 컨설팅 영역에 참여해 왔습니다.</p>
 
     <div class="team-grid">
       <div class="team-card"><img src="/tutors/shin-sungjin.jpg" alt="신성진"><div class="team-info"><div class="team-name">신성진</div><div class="team-spec">AI 교육설계 / 공공 AX</div></div></div>
       <div class="team-card"><img src="/tutors/hyun-jungkyun.jpg" alt="현중균"><div class="team-info"><div class="team-name">현중균</div><div class="team-spec">생성형 AI / 자동화</div></div></div>
       <div class="team-card"><img src="/tutors/lee-jungkyun.jpg" alt="이중균"><div class="team-info"><div class="team-name">이중균</div><div class="team-spec">데이터분석 / Python</div></div></div>
-      <div class="team-card"><img src="/tutors/kim-taeyou.jpg" alt="김태유"><div class="team-info"><div class="team-name">김태유</div><div class="team-spec">AI 서비스 / Agent</div></div></div>
+      <!-- HIDDEN:김태유 START <div class="team-card"><img src="/tutors/kim-taeyou.jpg" alt="김태유"><div class="team-info"><div class="team-name">김태유</div><div class="team-spec">AI 서비스 / Agent</div></div></div> HIDDEN:김태유 END -->
       <div class="team-card"><img src="/tutors/kim-yongjae.jpg" alt="김용재"><div class="team-info"><div class="team-name">김용재</div><div class="team-spec">공공 AI 교육 / 컨설팅</div></div></div>
     </div>
 
@@ -602,6 +603,7 @@ h2 .gold{color:var(--gold)}h2 .red{color:var(--red)}h2 .accent{color:var(--accen
         <div class="frow"><label>연락처</label><input name="phone" maxlength="20" placeholder="010-0000-0000"></div>
       </div>
       <div class="frow"><label>문의 내용</label><textarea name="message" rows="5" maxlength="1500" placeholder="궁금하신 내용을 자유롭게 남겨주세요."></textarea></div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--body);margin-bottom:14px;line-height:1.6"><input type="checkbox" name="consent" required style="margin-top:3px"><span>문의 회신을 위해 이름·이메일·소속·연락처를 수집하며, 회신 목적으로만 이용합니다. 이에 동의합니다. *</span></label>
       <button type="submit" class="btn" id="inqSubmit" style="width:100%;justify-content:center">문의 접수하기</button>
     </form>
     <div class="form-done" id="inqDone">
@@ -661,7 +663,7 @@ function closeArticle(e){if(e&&e.target!==e.currentTarget&&!e.target.classList.c
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeArticle()});
 
 /* Work by AX 인기 영상 — 랜덤 셔플 */
-var VIDS=[['JdwtRzZKlNg','생성형 AI 실무 완벽 마스터 — AI 챔피언 그린 명강의'],['ibHaiA8dRwA','7개 AI에 똑같이 시켰더니 결과가 완전히 달랐습니다'],['3w8CVXmzFUI','GPT-5.6 사용법 — Chat과 Work의 결정적 차이'],['s-HXqJdxEFs','파이썬 바이브코딩'],['3_NzfgZbC9U','엑셀 VBA 바이브코딩'],['clTItVDsr64','바이브코딩으로 데이터 분석하기'],['xDl9DZrZYqc','AI 에이전트로 데이터 분석'],['GFcAeC2O_D8','생성형 AI 활용 PPT 제어'],['KsDDaAUoqfE','생성형 AI 활용 엑셀 함수'],['A1S19JzHN2M','10분 생성형 AI 트렌드'],['PhdqYl5T3p0','구글 제미나이 특강']];
+var VIDS=[['a1bAK0J5CA8','AI 에이전트 업무자동화 12 — 클로드 웹·앱·Cowork의 차이'],['QjmsnaS9JJE','AI 에이전트 업무자동화 11 — Cowork와 Code, GitHub 자동 배포의 원리'],['DPbiFO9vPys','AI 에이전트 업무자동화 10 — 클로드 코드로 주식 분석 챗봇 만들기'],['hnNya4LlIMk','AI 에이전트 업무자동화 9 — 단일 HTML로 업무도구 만들기'],['flcLWYAl3T8','AI 에이전트 업무자동화 8 — HTML 공개와 API 키를 숨기는 백엔드'],['46wqHxGWYa8','AI 에이전트 업무자동화 7 — 핸드오버 문서와 Vercel·Supabase 연결'],['GcvXagplAk8','AI 에이전트 업무자동화 6 — AI로 만든 사이트에 로그인·DB 붙이기'],['p1TH5vsS2kw','AI 에이전트 업무자동화 5 — 내 사이트에 AI 챗봇 붙이기'],['7_VHGu6XBMw','AI 에이전트 업무자동화 4 — PDF 디자인을 내 문서에 입히는 AI 스킬'],['M70OC1pgqQE','AI 에이전트 업무자동화 3 — API와 MCP는 뭐가 다를까'],['0vfsJwbMC-4','AI 에이전트 업무자동화 2 — LLM은 시키기만 한다'],['RT8npwoWHCs','AI 에이전트 업무자동화 1 — 이제 에이전트가 직접 검색해 파일 만든다'],['MRqUQ4C-Vzg','신성진 — AX 업무전환 쇼릴'],['zyQ4GWF6iGc','AI챔피언 강사양성 44 — 문서 10개를 3D 그래프로 연결하기'],['JdwtRzZKlNg','생성형 AI 실무 완벽 마스터 — AI 챔피언 그린 명강의'],['ibHaiA8dRwA','7개 AI에 똑같이 시켰더니 결과가 완전히 달랐습니다'],['3w8CVXmzFUI','GPT-5.6 사용법 — Chat과 Work의 결정적 차이'],['s-HXqJdxEFs','파이썬 바이브코딩'],['3_NzfgZbC9U','엑셀 VBA 바이브코딩'],['clTItVDsr64','바이브코딩으로 데이터 분석하기'],['xDl9DZrZYqc','AI 에이전트로 데이터 분석'],['GFcAeC2O_D8','생성형 AI 활용 PPT 제어'],['KsDDaAUoqfE','생성형 AI 활용 엑셀 함수'],['A1S19JzHN2M','10분 생성형 AI 트렌드'],['PhdqYl5T3p0','구글 제미나이 특강']];
 function renderVids(){var a=VIDS.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
 document.getElementById('vidGrid').innerHTML=a.slice(0,3).map(function(v){return '<div class="vid" onclick="openVideo(\''+v[0]+'\')"><div class="vid-thumb"><img src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg" alt="'+v[1]+'" loading="lazy"><span class="vid-play"><i>▶</i></span></div><div class="vid-title">'+v[1]+'</div></div>'}).join('')}
 function openVideo(id){var f=document.getElementById('articleIframe');f.style.background='#000';f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0';document.getElementById('articleModal').classList.add('open');document.body.style.overflow='hidden'}
@@ -671,7 +673,7 @@ renderVids();
 function openInquiry(){document.getElementById('inquiryModal').classList.add('open');document.body.style.overflow='hidden'}
 function closeInquiry(e){if(e&&e.target!==e.currentTarget&&!e.target.classList.contains('modal-close'))return;document.getElementById('inquiryModal').classList.remove('open');document.body.style.overflow=''}
 function submitInquiry(ev){ev.preventDefault();var f=ev.target,b=document.getElementById('inqSubmit');b.disabled=true;b.textContent='접수 중…';
-  fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({course:'AI챔피언 강사양성',name:f.name.value,email:f.email.value,org:f.org.value,phone:f.phone.value,message:f.message.value,website:f.website.value})})
+  fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({course:'AI챔피언 강사양성',name:f.name.value,email:f.email.value,org:f.org.value,phone:f.phone.value,message:f.message.value,website:f.website.value,consent:f.consent.checked})})
   .then(function(r){if(!r.ok)throw 0;f.style.display='none';document.getElementById('inqDone').style.display='block';if(typeof gtag==='function')gtag('event','inquiry_submit',{course:'ai-champion-instructor'})})
   .catch(function(){b.disabled=false;b.textContent='다시 시도하기';alert('전송에 실패했습니다. 잠시 후 다시 시도해 주세요.')})}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeInquiry()});

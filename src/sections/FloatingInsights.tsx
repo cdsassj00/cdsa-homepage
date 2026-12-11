@@ -1,10 +1,41 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { announcePanel, onPanelChange } from './floatingBus'
 
 const articles = [
   {
     title: '서울 월드 모델 2: 말 한마디로 실제 도시를 시뮬레이션하는 AI',
     description: '네이버·KAIST의 에이전트형 월드 모델. 공공데이터가 AI의 근거가 된 사례와 물리적 타당성 미검증 같은 한계, 공공 담당자가 준비할 일. 카드뉴스 9장 포함.',
     href: '/blog/seoul-world-model-2.html',
+  },
+  {
+    title: '교육과정을 표 한 장으로 설계하다 — AI 업무활용 교육과정 설계 보드',
+    description: '업무 영역 × AI 활용 방법 표에서 역량 모듈을 골라 기관 맞춤 과정표로. 쉽게 이해되는 AI 교육의 다섯 가지 원칙까지.',
+    href: '/blog/ai-curriculum-design-board.html',
+  },
+  {
+    title: '이 열기가 금지령으로 끝나지 않으려면 — 공공 바이브코딩에 바라는 것',
+    description: '상상을 현실로 만드는 열기를 함께 만든 사람의 자기 점검. 만든 것이 남아야 이 흐름이 오래간다.',
+    href: '/blog/public-ai-not-freelancer.html',
+  },
+  {
+    title: '타자기가 아니라 화가 — Inception Mercury(dLLM)와 체험 사이트 사용법',
+    description: '세계 최초의 상용 디퓨전 LLM Mercury가 왜 중요한지, 그리고 수강생이 설명 없이 "느끼게" 할 수 있는 체험 사이트의 네 가지 탭을 어떻게 돌려봐야 하는지 — 비개발자용 가이드.',
+    href: '/blog/inception-mercury-studio.html',
+  },
+  {
+    title: 'AI 네이티브 환경은 오늘 시작하는 조직의 것이다',
+    description: '격차는 규모가 아니라 연식이다. 1인당 매출 348만 달러 vs 58만 달러, CIO 84%가 레거시로 AI 취소. 공공·대기업·학교가 "개인은 쓰는데 조직은 못 쓰는" 상태를 벗어나는 세 가지 길.',
+    href: '/blog/ai-native-organization.html',
+  },
+  {
+    title: 'Cloudflare가 Deno 팀을 품었다 — 진짜 핵심은 celld다',
+    description: 'Workers 앱을 기관 자체 서버에서 돌리는 celld. 바이브코딩 결과물이 운영 시스템이 되는 길과 폐쇄망 도입 전 확인할 것들.',
+    href: '/blog/cloudflare-deno-celld.html',
+  },
+  {
+    title: 'AI가 검색하는 것이 아니라, AI가 만든 의미 지도를 탐색한다',
+    description: '브라우저에서 서버 없이 돌아가는 로컬 시맨틱 검색 제작기. EmbeddingGemma 2로 의미를 좌표로 바꾸면 검색은 수학이 한다.',
+    href: '/blog/local-semantic-search.html',
   },
   {
     title: 'EmbeddingGemma 2: 폐쇄망에서도 돌아가는 멀티모달 RAG',
@@ -31,6 +62,11 @@ const articles = [
     description: '하네스는 에이전트 팀 이름표가 아니다. 검색·실행·반복·검증·로그가 없으면 에이전트 오케스트레이션이다.',
     href: '/blog/harness-is-not-a-label.html',
   },
+  // HIDDEN:김태유   {
+  // HIDDEN:김태유     title: '좋은 기획은 기능이 아니라 사람을 먼저 본다',
+  // HIDDEN:김태유     description: '도구를 도입하지 말고 사람의 하루를 재설계하라. 통제감, 예측 가능성, 판단을 키우는 자동화.',
+  // HIDDEN:김태유     href: '/blog/people-first-design.html',
+  // HIDDEN:김태유   },
   {
     title: '코드가 사라진 자리에 무엇이 들어오는가 — 카파시 인터뷰 정리',
     description: '소프트웨어 3.0, 들쭉날쭉한 지능, 유령 비유, 에이전틱 엔지니어링, 싱킹과 이해, 오토 리서치까지 여덟 가지',
@@ -100,7 +136,14 @@ const articles = [
 ]
 
 export default function FloatingInsights() {
-  const [open, setOpen] = useState(false)
+  const [open, setOpenRaw] = useState(false)
+  const setOpen = (next: boolean) => {
+    setOpenRaw(next)
+    announcePanel(next ? 'insights' : null)
+  }
+  useEffect(() => onPanelChange((id) => {
+    if (id && id !== 'insights') setOpenRaw(false)
+  }), [])
 
   if (articles.length === 0) return null
 
@@ -109,22 +152,22 @@ export default function FloatingInsights() {
       {/* Floating button — 우하단 */}
       <button
         onClick={() => setOpen(!open)}
-        className={`fixed bottom-6 right-6 z-[90] flex items-center gap-2 shadow-lg transition-all duration-300 ${
+        className={`fixed bottom-6 right-6 z-[90] flex items-center gap-2.5 shadow-lg transition-all duration-300 ${
           open
-            ? 'bg-clay-700 text-cream-50 px-4 py-3 rounded-full'
-            : 'bg-ink-900 text-cream-50 hover:bg-clay-700 px-5 py-3 rounded-full floating-pulse'
+            ? 'bg-clay-700 text-cream-50 px-5 py-4 rounded-full'
+            : 'bg-ink-900 text-cream-50 hover:bg-clay-700 px-6 py-4 rounded-full floating-pulse'
         }`}
         aria-label="관점 · 인사이트 열기"
       >
         <svg
-          width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"
+          width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"
           className={`transition-transform duration-300 ${open ? 'rotate-45' : ''}`}
         >
           <line x1="10" y1="4" x2="10" y2="16" />
           <line x1="4" y1="10" x2="16" y2="10" />
         </svg>
         {!open && (
-          <span className="text-[13px] font-medium tracking-wide">관점 · 인사이트</span>
+          <span className="text-[15px] font-medium tracking-wide">관점 · 인사이트</span>
         )}
       </button>
 
@@ -135,7 +178,7 @@ export default function FloatingInsights() {
             className="fixed inset-0 z-[85]"
             onClick={() => setOpen(false)}
           />
-          <div className="fixed bottom-20 right-6 z-[90] w-[300px] bg-cream-50 border border-ink-700/15 rounded-sm shadow-2xl overflow-hidden">
+          <div className="fixed bottom-[96px] right-6 z-[95] w-[340px] bg-cream-50 border border-ink-700/15 rounded-sm shadow-2xl overflow-hidden">
             <div className="px-5 py-3 border-b border-ink-700/10">
               <span className="font-mono text-[10px] tracking-[0.2em] text-clay-600 uppercase">
                 관점 · 인사이트

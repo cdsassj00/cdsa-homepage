@@ -4,10 +4,10 @@ export const site = {
   name: '한국데이터사이언티스트협회',
   short: 'CDSA',
   // 고객 · 컨설팅 문의 (일반 inquiry)
-  inquiryUrl: 'https://cdsapaper.lovable.app/inquiry/cdsa',
+  inquiryUrl: 'https://leadfolio.app/inquiry/cdsa',
   // 커리큘럼 미리보기 · 커리큘럼 관련 문의 (flip-book 뷰어)
-  curriculumUrl: 'https://cdsapaper.lovable.app/view/s8p63pyg',
-  builderUrl: 'https://aicurri.lovable.app',
+  curriculumUrl: 'https://leadfolio.app/view/s8p63pyg',
+  builderUrl: '/builder',
   marketUrl: 'https://vivecoding.lovable.app/',
   youtubeChannel: 'https://www.youtube.com/@workbyax',
   email: 'sjshin@cdsa.kr',
@@ -20,9 +20,9 @@ export const hero = {
   title2: '일하는 방식을 바꾸는 전문가들.',
   mid: '한국데이터사이언티스트협회와 함께\n변화하는 AX시대, 개인과 조직의 역량을 증폭시키세요.',
   subtitle:
-    '공공·대기업 150여 기관에서 AI·데이터 교육을 직접 설계하고 실행합니다. 가르치는 강사가 교육을 설계하고, 컨설턴트가 직접 연락드립니다.',
-  ctaPrimary: { label: '교육 · 컨설팅 문의', href: 'https://cdsapaper.lovable.app/inquiry/cdsa' },
-  ctaSecondary: { label: '커리큘럼 미리보기', href: 'https://cdsapaper.lovable.app/view/s8p63pyg' },
+    '중앙정부·지자체·공기업·대기업 등 600개 기관에서 AI·데이터 교육을 직접 설계하고 실행합니다. 가르치는 강사가 교육을 설계하고, 컨설턴트가 직접 연락드립니다.',
+  ctaPrimary: { label: '교육 · 컨설팅 문의', href: 'https://leadfolio.app/inquiry/cdsa' },
+  ctaSecondary: { label: '커리큘럼 미리보기', href: 'https://leadfolio.app/view/s8p63pyg' },
 }
 
 // 기존 heroFragments는 더 이상 사용하지 않음 — 히어로는 heroCloud(기관 워드 클라우드)를 사용.
@@ -74,67 +74,76 @@ export const heroCloud: CloudItem[] = [
   { name: '바이브 코딩', weight: 3, kind: 'emphasis' },
   { name: '현장에서 쓰는 AI', weight: 2, kind: 'emphasis' },
   { name: '일잘러 AI', weight: 2, kind: 'emphasis' },
-  // Public — 중앙정부/공공기관 (20개)
+  // Public — 중앙부처·공공기관 (강의기관 전수목록 2026-07 검증분)
   { name: '행정안전부', weight: 3, kind: 'public' },
   { name: 'NIA', weight: 3, kind: 'public' },
   { name: '과학기술정보통신부', weight: 3, kind: 'public' },
-  { name: '국민권익위원회', weight: 3, kind: 'public' },
+  { name: '인사혁신처', weight: 3, kind: 'public' },
   { name: '식품의약품안전처', weight: 3, kind: 'public' },
   { name: '법무부', weight: 3, kind: 'public' },
-  { name: '통계청', weight: 3, kind: 'public' },
-  { name: '인사혁신처', weight: 3, kind: 'public' },
-  { name: '국가공무원인재개발원', weight: 2, kind: 'public' },
-  { name: '관세인재개발원', weight: 2, kind: 'public' },
+  { name: '환경부', weight: 3, kind: 'public' },
+  { name: '통일부', weight: 2, kind: 'public' },
   { name: '농촌진흥청', weight: 3, kind: 'public' },
   { name: '소방청', weight: 3, kind: 'public' },
   { name: '산림청', weight: 2, kind: 'public' },
   { name: '방위사업청', weight: 2, kind: 'public' },
+  { name: '국세공무원교육원', weight: 2, kind: 'public' },
   { name: '한국연구재단', weight: 3, kind: 'public' },
   { name: '국민건강보험공단', weight: 3, kind: 'public' },
-  { name: 'LH 주택도시공사', weight: 3, kind: 'public' },
+  { name: '국민연금공단', weight: 2, kind: 'public' },
+  { name: 'LH 한국토지주택공사', weight: 3, kind: 'public' },
   { name: 'KOTRA', weight: 3, kind: 'public' },
+  { name: 'KOICA', weight: 2, kind: 'public' },
+  { name: '한국전력공사', weight: 3, kind: 'public' },
   { name: '한국도로공사', weight: 2, kind: 'public' },
-  { name: '한국지역난방공사', weight: 2, kind: 'public' },
-  { name: '강원랜드', weight: 2, kind: 'public' },
-  { name: '보건산업진흥원', weight: 2, kind: 'public' },
-  // Corporate — 대기업 (22개)
+  { name: '한국보건복지인재원', weight: 2, kind: 'public' },
+  { name: '중소벤처기업진흥공단', weight: 2, kind: 'public' },
+  { name: '한국소비자원', weight: 2, kind: 'public' },
+  // Corporate — 대기업 (검증분)
   { name: '삼성전자 인재개발원', weight: 3, kind: 'corp' },
+  { name: 'SK텔레콤', weight: 3, kind: 'corp' },
   { name: 'LG에너지솔루션', weight: 3, kind: 'corp' },
+  { name: 'LG인화원', weight: 2, kind: 'corp' },
   { name: 'KCC', weight: 3, kind: 'corp' },
   { name: '한진그룹', weight: 3, kind: 'corp' },
   { name: '풀무원', weight: 3, kind: 'corp' },
-  { name: '롯데정밀화학', weight: 3, kind: 'corp' },
+  { name: '유한양행', weight: 2, kind: 'corp' },
+  { name: '아모레퍼시픽', weight: 2, kind: 'corp' },
+  { name: '카카오엔터테인먼트', weight: 3, kind: 'corp' },
+  { name: 'CJ올리브영', weight: 3, kind: 'corp' },
+  { name: 'CJ프레시웨이', weight: 2, kind: 'corp' },
+  { name: '신세계아이앤씨', weight: 2, kind: 'corp' },
+  { name: '롯데정밀화학', weight: 2, kind: 'corp' },
+  { name: 'HD현대중공업', weight: 2, kind: 'corp' },
   { name: '한화첨단소재', weight: 2, kind: 'corp' },
   { name: '한화투자증권', weight: 2, kind: 'corp' },
   { name: '한솔그룹', weight: 2, kind: 'corp' },
-  { name: '신세계아이엔씨', weight: 2, kind: 'corp' },
-  { name: 'CJ프레시웨이', weight: 3, kind: 'corp' },
-  { name: 'NS홈쇼핑', weight: 2, kind: 'corp' },
+  { name: '강원랜드', weight: 2, kind: 'corp' },
   { name: 'GS홈쇼핑', weight: 2, kind: 'corp' },
-  { name: '카카오엔터테인먼트', weight: 3, kind: 'corp' },
-  { name: '동원산업', weight: 2, kind: 'corp' },
-  { name: '대상그룹', weight: 2, kind: 'corp' },
-  { name: 'KT그룹', weight: 3, kind: 'corp' },
-  { name: 'LS산전', weight: 2, kind: 'corp' },
-  { name: 'SK', weight: 3, kind: 'corp' },
+  { name: 'NS홈쇼핑', weight: 2, kind: 'corp' },
+  { name: '동원그룹', weight: 2, kind: 'corp' },
   { name: '풍산그룹', weight: 2, kind: 'corp' },
-  { name: '이랜드 이네스트', weight: 2, kind: 'corp' },
-  { name: '한세엠케이', weight: 2, kind: 'corp' },
-  // Academy (7개)
+  { name: 'LS ELECTRIC', weight: 2, kind: 'corp' },
+  // Academy (검증분)
   { name: 'KAIST', weight: 3, kind: 'academy' },
+  { name: '연세대학교', weight: 2, kind: 'academy' },
   { name: '한양대학교', weight: 2, kind: 'academy' },
   { name: '명지대학교', weight: 2, kind: 'academy' },
-  { name: '카톨릭대 성심교정', weight: 2, kind: 'academy' },
   { name: '강원대학교', weight: 2, kind: 'academy' },
+  { name: '가톨릭대학교', weight: 2, kind: 'academy' },
   { name: '한국외국어대학교', weight: 2, kind: 'academy' },
+  { name: 'GIST', weight: 2, kind: 'academy' },
   { name: 'aSSIST', weight: 2, kind: 'academy' },
-  // City (6개)
+  // City — 지자체·교육청 (검증분)
+  { name: '경상남도', weight: 1, kind: 'city' },
+  { name: '전북특별자치도', weight: 1, kind: 'city' },
+  { name: '서울특별시교육청', weight: 1, kind: 'city' },
+  { name: '성남시', weight: 1, kind: 'city' },
+  { name: '고양특례시', weight: 1, kind: 'city' },
+  { name: '안양시', weight: 1, kind: 'city' },
   { name: '김천시', weight: 1, kind: 'city' },
   { name: '의성군', weight: 1, kind: 'city' },
-  { name: '안양시', weight: 1, kind: 'city' },
-  { name: '화성시청', weight: 1, kind: 'city' },
-  { name: '충청북도', weight: 1, kind: 'city' },
-  { name: '경상남도', weight: 1, kind: 'city' },
+  { name: '화성시', weight: 1, kind: 'city' },
 ]
 
 // 교육 커리큘럼 카탈로그 — 실제 판매 중인 교육명
@@ -405,7 +414,7 @@ export const showcases = [
     subtitle: '드래그 앤 드랍으로 조립하는 교육과정',
     description:
       '원하는 역량 단계에 맞춰 직접 교육 모듈을 조립해보세요. 바이브 코딩으로 만든 체류형 커리큘럼 디자이너.',
-    href: 'https://aicurri.lovable.app',
+    href: '/builder',
     badge: '교육 설계 도구',
     accent: 'moss',
   },
@@ -438,10 +447,10 @@ export const showcases = [
   },
   {
     title: '문서 리드 수집 플랫폼',
-    subtitle: '이 홈페이지의 문의 폼도 우리가 만들었습니다',
+    subtitle: '커리큘럼 플립북과 리드 수집을 한 곳에서',
     description:
       '플립북 뷰어로 커리큘럼을 미리 보여주고 리드를 수집하는 통합 플랫폼. 이 인터랙션도 우리 교육에서 가르치는 방식으로 만들어졌습니다.',
-    href: 'https://cdsapaper.lovable.app/inquiry/cdsa',
+    href: 'https://leadfolio.app/inquiry/cdsa',
     badge: '리드 수집',
     accent: 'ink',
   },
@@ -504,7 +513,7 @@ export const tracks = [
 
 // 전문가 네트워크
 // photo: 향후 이미지 URL로 교체 (현재는 이니셜 SVG 사용)
-export const tutors = [
+const allTutors = [
   {
     name: '신성진',
     role: '대표이사',
@@ -547,6 +556,7 @@ export const tutors = [
   },
   {
     name: '김태유',
+    hidden: true, // HIDDEN:김태유 — 사정으로 잠시 감춤
     role: 'AI 전문교수',
     headline: 'MSTY Korea 대표 · 前 KPMG AI 총괄 리드 · Swiss AI 박사',
     bio: 'MSTY Korea 대표(폐쇄망 기반 LLM 솔루션 개발). 前 KPMG AI 총괄 리드(Director), KPMG Canada(Toronto)·US(New York). Swiss School of Management AI 박사, Business School Lausanne 빅데이터 MBA, Indiana University Kelley School of Business.',
@@ -578,6 +588,7 @@ export const tutors = [
     photo: '/tutors/shinjh.png',
   },
 ]
+export const tutors = allTutors.filter((t) => !t.hidden)
 
 // 홈페이지 노출 기관 리스트 — 공개 가능한 실제 출강 이력만 (제안·입찰 건 제외)
 // weight: 1 = small, 2 = medium, 3 = large, 4 = very large, 5 = hero (most prominent)
@@ -749,6 +760,20 @@ export const institutions: Institution[] = [
 
 // YouTube — 실제 영상 ID + 제목 (대표 제공 2026-04-12)
 export const videos = [
+  { id: 'a1bAK0J5CA8', title: 'AI 에이전트 업무자동화 12 — 클로드 웹·앱·Cowork의 차이' },
+  { id: 'QjmsnaS9JJE', title: 'AI 에이전트 업무자동화 11 — Cowork와 Code, GitHub 자동 배포의 원리' },
+  { id: 'DPbiFO9vPys', title: 'AI 에이전트 업무자동화 10 — 클로드 코드로 주식 분석 챗봇 만들기' },
+  { id: 'hnNya4LlIMk', title: 'AI 에이전트 업무자동화 9 — 단일 HTML로 업무도구 만들기' },
+  { id: 'flcLWYAl3T8', title: 'AI 에이전트 업무자동화 8 — HTML 공개와 API 키를 숨기는 백엔드' },
+  { id: '46wqHxGWYa8', title: 'AI 에이전트 업무자동화 7 — 핸드오버 문서와 Vercel·Supabase 연결' },
+  { id: 'GcvXagplAk8', title: 'AI 에이전트 업무자동화 6 — AI로 만든 사이트에 로그인·DB 붙이기' },
+  { id: 'p1TH5vsS2kw', title: 'AI 에이전트 업무자동화 5 — 내 사이트에 AI 챗봇 붙이기' },
+  { id: '7_VHGu6XBMw', title: 'AI 에이전트 업무자동화 4 — PDF 디자인을 내 문서에 입히는 AI 스킬' },
+  { id: 'M70OC1pgqQE', title: 'AI 에이전트 업무자동화 3 — API와 MCP는 뭐가 다를까' },
+  { id: '0vfsJwbMC-4', title: 'AI 에이전트 업무자동화 2 — LLM은 시키기만 한다' },
+  { id: 'RT8npwoWHCs', title: 'AI 에이전트 업무자동화 1 — 이제 에이전트가 직접 검색해 파일 만든다' },
+  { id: 'MRqUQ4C-Vzg', title: '신성진 — AX 업무전환 쇼릴' },
+  { id: 'zyQ4GWF6iGc', title: 'AI챔피언 강사양성 44 — 문서 10개를 3D 그래프로 연결하기' },
   { id: 'PhdqYl5T3p0', title: '구글 제미나이 특강' },
   { id: 'xDl9DZrZYqc', title: 'AI 에이전트로 데이터 분석' },
   { id: 'clTItVDsr64', title: '바이브코딩으로 데이터 분석하기' },
