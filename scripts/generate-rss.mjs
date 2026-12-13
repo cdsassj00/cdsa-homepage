@@ -43,11 +43,11 @@ function extractBody(slug) {
     return null; // 파일 없으면 skip
   }
 
-  // <article class="wrap"> ... </article> 추출
-  const m = html.match(/<article\s+class="wrap">([\s\S]*?)<\/article>/);
+  // <article class="wrap"> ... </article> 추출 (일부 글은 <main class="wrap">)
+  const m = html.match(/<(article|main)\s+class="wrap">([\s\S]*?)<\/\1>/);
   if (!m) return null;
 
-  let body = m[1];
+  let body = m[2];
 
   // breadcrumb, kicker, byline, bottom-nav, source-note, footer 등 네비게이션 요소 제거
   body = body.replace(/<nav\s+class="breadcrumb">[\s\S]*?<\/nav>/g, '');

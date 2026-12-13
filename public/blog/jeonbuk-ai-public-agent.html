@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전북 Open WebUI 사례로 본 공공부문 1인 1에이전트의 기술적 대안 · CDSA 블로그</title>
+<meta name="description" content="전북AI 공개 사례를 바탕으로, 공공기관에 에이전트를 들이려 할 때 서버에 모으기·각자 실행하기·브라우저에서 돌리기 세 방식을 비교한 기술정책 연구노트.">
+<meta property="og:title" content="전북 Open WebUI 사례로 본 공공부문 1인 1에이전트의 기술적 대안">
+<meta property="og:description" content="서버에 모으기, 각자 실행하기, 브라우저에서 돌리기. 공공부문 1인 1에이전트의 세 가지 아키텍처를 공개 자료와 자체 실험으로 비교한다.">
+<meta property="og:type" content="article">
+<meta name="keywords" content="전북AI, Open WebUI, 공공 AI, 1인 1에이전트, 하네스, OpenCode, Pi, VibeStack, 폐쇄망, DRM, 신성진">
+
+<link rel="canonical" href="https://cdsa.kr/blog/jeonbuk-ai-public-agent.html">
+<meta property="og:url" content="https://cdsa.kr/blog/jeonbuk-ai-public-agent.html">
+<meta property="og:site_name" content="한국데이터사이언티스트협회">
+<meta property="og:image" content="https://cdsa.kr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-05T17:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-05T17:00:00+09:00">
+<meta property="article:author" content="신성진">
+<meta property="article:section" content="기술정책 연구노트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전북 Open WebUI 사례로 본 공공부문 1인 1에이전트의 기술적 대안">
+<meta name="twitter:description" content="1인 1에이전트가 반드시 직원마다 GPU 한 대는 아니다. 전북AI와 자체 실험으로 비교한 세 가지 아키텍처.">
+<meta name="twitter:image" content="https://cdsa.kr/og-image.png">
+<meta name="author" content="신성진">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "전북 Open WebUI 빌더 하네스 구축 사례로 본 공공부문 1인 1에이전트의 기술적 대안",
+  "description": "전북AI 공개 사례를 바탕으로 공공부문 1인 1에이전트를 중앙집중형·개인 실행형·브라우저 분산형 세 아키텍처로 비교한 기술정책 연구노트.",
+  "datePublished": "2026-12-05T17:00:00+09:00",
+  "dateModified": "2026-12-05T17:00:00+09:00",
+  "author": {
+    "@type": "Person",
+    "name": "신성진",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "한국데이터사이언티스트협회",
+      "url": "https://cdsa.kr"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "한국데이터사이언티스트협회",
+    "url": "https://cdsa.kr",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://cdsa.kr/og-image.png"
+    }
+  },
+  "image": ["https://cdsa.kr/og-image.png"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://cdsa.kr/blog/jeonbuk-ai-public-agent.html"
+  },
+  "articleSection": "기술정책 연구노트",
+  "inLanguage": "ko-KR"
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NZL39P5EYZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NZL39P5EYZ');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/_layout.css">
+<style>
+  :root {
+    --cream: #faf9f5;
+    --cream-deep: #f3efe3;
+    --ink: #1a1a1a;
+    --ink-soft: #3d3d3a;
+    --ink-mute: #6b6b66;
+    --rule: #d9d6cc;
+    --clay: #cc785c;
+    --clay-deep: #a85a42;
+    --code-bg: #f2f0e8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:var(--cream); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  body { font-family:"Fraunces","Noto Serif KR",Georgia,serif; font-weight:300; font-size:19px; line-height:1.72; letter-spacing:-0.005em; }
+
+  .topnav { position:fixed; top:0; left:0; right:0; height:48px; background:rgba(250,249,245,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--rule); z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 24px; font-family:"Inter","Noto Sans KR",sans-serif; font-size:13px; }
+  .topnav-left { display:flex; align-items:center; gap:18px; }
+  .topnav-left a { color:var(--ink-soft); text-decoration:none; transition:color 0.2s; }
+  .topnav-left a:hover { color:var(--clay-deep); }
+  .topnav-home { font-family:"Fraunces","Noto Serif KR",serif; font-weight:600; font-size:16px; color:var(--ink) !important; letter-spacing:-0.3px; }
+  .topnav-sep { color:var(--rule); font-size:11px; }
+  .topnav-right { display:flex; gap:16px; }
+  .topnav-right a { color:var(--ink-mute); text-decoration:none; font-size:12px; transition:color 0.2s; }
+  .topnav-right a:hover { color:var(--clay-deep); }
+  .topnav-current { color:var(--ink) !important; font-weight:600; position:relative; }
+  .topnav-current::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:2px; background:var(--clay); border-radius:1px; }
+
+  .wrap { max-width:680px; margin:0 auto; padding:116px 28px 120px; }
+  .breadcrumb { font-family:"Inter","Noto Sans KR",sans-serif; font-size:12px; margin-bottom:36px; display:flex; align-items:center; gap:8px; color:var(--ink-mute); }
+  .breadcrumb a { color:var(--clay-deep); text-decoration:none; transition:color 0.2s; }
+  .breadcrumb a:hover { color:var(--ink); }
+  .breadcrumb .bc-sep { color:var(--rule); }
+  .kicker { font-family:"Inter","Noto Sans KR",sans-serif; font-size:12px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--clay-deep); margin-bottom:28px; }
+  h1 { font-family:"Fraunces","Noto Serif KR",serif; font-weight:400; font-size:42px; line-height:1.2; letter-spacing:-0.02em; margin:0 0 24px; color:var(--ink); word-break:keep-all; overflow-wrap:break-word; }
+  .dek { font-family:"Fraunces","Noto Serif KR",serif; font-weight:300; font-style:italic; font-size:20px; line-height:1.55; color:var(--ink-soft); margin:0 0 40px; word-break:keep-all; overflow-wrap:break-word; }
+  .byline { font-family:"Inter","Noto Sans KR",sans-serif; font-size:13px; color:var(--ink-mute); padding:18px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); margin-bottom:56px; display:flex; justify-content:space-between; }
+  .byline strong { font-weight:500; color:var(--ink-soft); }
+  .lede { font-size:19px; line-height:1.72; margin-bottom:22px; word-break:keep-all; overflow-wrap:break-word; }
+  .lede::first-letter { font-family:"Fraunces",serif; font-weight:400; font-size:68px; float:left; line-height:0.88; padding:8px 10px 0 0; color:var(--clay); }
+  h2 { font-family:"Fraunces","Noto Serif KR",serif; font-weight:500; font-size:28px; line-height:1.25; letter-spacing:-0.015em; margin:64px 0 8px; color:var(--ink); scroll-margin-top:80px; word-break:keep-all; overflow-wrap:break-word; }
+  h2 .num { font-family:"Inter",sans-serif; font-size:12px; font-weight:600; color:var(--clay); letter-spacing:0.1em; display:block; margin-bottom:10px; }
+  h3 { font-family:"Fraunces","Noto Serif KR",serif; font-weight:500; font-size:20px; margin:36px 0 10px; color:var(--ink); word-break:keep-all; overflow-wrap:break-word; }
+  p { margin:0 0 22px; word-break:keep-all; overflow-wrap:break-word; }
+  p + p { margin-top:-6px; }
+  strong { font-weight:500; color:var(--ink); }
+  em { font-style:italic; }
+  blockquote { margin:28px 0; padding:4px 22px; border-left:3px solid var(--clay); color:var(--ink-soft); font-style:italic; }
+  .sources { margin:40px 0 0; padding:22px 24px; background:var(--code-bg); border:1px solid var(--rule); border-radius:4px; font-family:"Inter","Noto Sans KR",sans-serif; font-size:13px; line-height:1.7; color:var(--ink-soft); }
+  .sources .src-title { font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--clay-deep); margin-bottom:10px; }
+  .sources a { color:var(--ink-soft); text-decoration:none; border-bottom:1px solid var(--rule); }
+  .sources a:hover { color:var(--clay-deep); border-bottom-color:var(--clay-deep); }
+  .sources p { margin:0 0 6px; }
+  .sources p:last-child { margin-bottom:0; }
+  .footer { margin-top:72px; padding-top:28px; border-top:1px solid var(--rule); font-family:"Inter","Noto Sans KR",sans-serif; font-size:13px; color:var(--ink-mute); line-height:1.65; }
+  .footer strong { color:var(--ink-soft); font-weight:600; }
+  .footer a { color:var(--clay-deep); text-decoration:none; }
+  .footer a:hover { color:var(--ink); }
+  .bottom-nav { margin-top:72px; padding:36px 0; border-top:1px solid var(--rule); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-family:"Inter","Noto Sans KR",sans-serif; font-size:13px; }
+  .bottom-nav a { color:var(--clay-deep); text-decoration:none; }
+  .bottom-nav a:hover { color:var(--ink); }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-left">
+    <a href="/" class="topnav-home">CDSA</a>
+    <span class="topnav-sep">·</span>
+    <a href="/blog/">블로그</a>
+  </div>
+  <div class="topnav-right">
+    <a href="/blog/" class="topnav-current">블로그</a>
+    <a href="/#courses">강좌</a>
+    <a href="/#contact">문의</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="breadcrumb">
+    <a href="/">CDSA</a>
+    <span class="bc-sep">/</span>
+    <a href="/blog/">블로그</a>
+    <span class="bc-sep">/</span>
+    <span>전북 Open WebUI 사례로 본 공공부문 1인 1에이전트</span>
+  </div>
+
+  <div class="kicker">기술정책 연구노트 · 2026년 12월 5일</div>
+
+  <h1>전북 Open WebUI 빌더 하네스 구축 사례로 본 공공부문 1인 1에이전트의 기술적 대안</h1>
+
+  <p class="dek">중앙집중형, 개인 실행형, 브라우저 분산형. 전북AI 공개 자료와 자체 VibeStack 실험을 바탕으로 세 아키텍처를 같은 눈높이에서 비교하고, 공공기관이 "1인 1에이전트"를 꺼낼 때 무엇을 먼저 정해야 하는지 정리한 노트입니다.</p>
+
+  <div class="byline">
+    <span><strong>신성진</strong> · 한국데이터사이언티스트협회</span>
+    <span>CDSA 기술정책 연구노트</span>
+  </div>
+
+  <p class="lede">질문에 답하는 AI를 넘어, 직원 대신 엑셀과 한글 보고서를 실제로 만들어 주는 'AI 에이전트'를 공공기관에 들이려면 무엇이 필요한지 정리했습니다. 전북특별자치도의 「전북AI」 공개 사례를 바탕으로, 에이전트를 돌리는 세 가지 방법 — 서버에 모으기, 각자 실행하기, 브라우저에서 돌리기 — 을 비교했습니다. 결론은 한 가지 방법을 고르는 것이 아니라, 업무 성격에 따라 셋을 섞어 쓰는 것입니다. 공개 자료와 개발 기록을 바탕으로 한 사례 분석과 제안이며, 같은 조건에서 직접 비교 실험을 한 결과는 아닙니다.</p>
+
+  <h2><span class="num">01 · 서론</span>왜 이 글을 썼나</h2>
+
+  <p>직원에게 ChatGPT 같은 AI 계정을 나눠 주는 것과, 직원마다 일을 대신해 주는 AI 에이전트를 주는 것은 다른 일입니다. 계정만 있으면 문서를 요약하거나 질문에 답하는 정도에 머뭅니다. 하지만 여러 문서를 비교해 엑셀 표를 만들고, 기관 서식에 맞춘 한글(HWPX) 보고서까지 쓰게 하려면 이야기가 달라집니다. AI가 "이 파일을 열어서 이렇게 정리하자"고 판단하면, 그 판단대로 실제 프로그램을 돌려 주는 장치가 따로 있어야 하기 때문입니다.</p>
+
+  <p>공공기관은 여기에 사정이 하나 더 붙습니다. 인터넷 연결, 프로그램 설치 권한, 내부 파일 접근, 행정시스템 연동이 저마다 다른 규칙으로 묶여 있습니다. 그래서 "민간의 AI 에이전트를 그대로 가져올 수 있나"보다 "지금 있는 장비와 규칙 안에서 같은 일을 어떻게 해낼 수 있나"가 더 중요한 질문입니다.</p>
+
+  <blockquote>'1인 1에이전트'는 직원마다 AI 모델을 하나씩 설치하는 것이 아닙니다. 직원마다 자기 권한과 자기 작업 공간을 가진 일꾼을 하나씩 주는 것입니다.</blockquote>
+
+  <h2><span class="num">02 · 용어 정리</span>에이전트를 이루는 세 부분</h2>
+
+  <p>이 글에서는 AI 에이전트를 세 부분으로 나눠서 봅니다. AI 모델은 질문과 자료를 보고 다음에 무엇을 할지 판단하는 두뇌입니다. 직접 파일을 열거나 프로그램을 돌리지는 않습니다. 실행 관리 코드는 모델에게 질문을 보내고, 모델이 "이 도구를 써 달라"고 하면 그 도구를 실행한 뒤 결과를 다시 모델에게 돌려줍니다. 요즘 많이 쓰는 '하네스(harness)'라는 말이 바로 이 층을 가리킵니다. 그리고 실행 환경은 실제로 코드가 돌아가고 파일이 만들어지는 곳입니다. 기관 서버일 수도 있고, 직원 PC나 직원 브라우저일 수도 있습니다.</p>
+
+  <p>이 셋을 어디에 두느냐가 아키텍처를 가릅니다. 셋이 다 서버에 있으면 중앙집중형, 실행 관리 코드와 환경이 직원 쪽에 있으면 개인 실행형, 실행 관리 코드가 브라우저 안에 들어가면 브라우저 분산형입니다.</p>
+
+  <h2><span class="num">03 · 사례</span>전북AI는 어떻게 만들었나</h2>
+
+  <p>전북특별자치도는 비싼 상용 AI 서비스 구독료와 민감한 행정 정보를 외부로 보내야 하는 부담을 피하려고, 오픈소스 프로그램과 자체 모델로 직접 만들었습니다. 2025년 12월부터 정식으로 운영됐고, 행정자료 검색, 문서 만들기, 코드 실행 같은 기능을 차례로 붙였습니다. 담당자가 공개한 자료에 따르면 약 3억 원 예산으로 99종의 기능을 만들었고, 2026년 10월 기준 누적 질문은 약 48만 건입니다.</p>
+
+  <p>공개된 구성은 Open WebUI(채팅 화면과 서버), vLLM·SGLang(모델을 돌리는 서버), Jupyter Server와 Open Terminal(코드를 실행하는 서버), MCP(외부 도구 연결)입니다. 여기서 눈여겨볼 점은 Open WebUI가 단순한 채팅 화면이 아니라는 것입니다. 서버 쪽에서 로그인과 대화 기록을 관리할 뿐 아니라, 모델을 부르고 도구를 실행시키는 '실행 관리 코드' 역할도 합니다. 실제 코드를 돌리는 일은 Jupyter와 Open Terminal이 따로 맡습니다.</p>
+
+  <p>공개 자료만으로 알 수 없는 부분도 있습니다. 전북이 직원마다 독립된 컨테이너 공간을 줬는지, 파일과 네트워크를 어떻게 막았는지는 드러나지 않았습니다. 전북이 왜 Open WebUI를 골랐는지 내부 판단 근거도 공개되지 않았습니다. 다만 여러 직원을 한 곳에서 관리하는 포털을 만들기에 알맞다는 점은 합리적인 이유로 볼 수 있습니다.</p>
+
+  <h2><span class="num">04 · 세 가지 방식</span>서버·개인·브라우저</h2>
+
+  <p>첫 번째 방식인 <strong>서버에 모으기(A)</strong>는 전북 사례의 방식입니다. 모든 직원이 기관 서버 한곳에 접속하고, 실행도 서버에서 합니다. 계정과 대화, 도구를 한곳에서 관리하기 좋고, 문서 처리 프로그램도 서버에서 한 번에 맞출 수 있습니다. 대신 모든 직원의 작업 부담이 서버로 몰리고, 직원마다 작업 공간을 나누는 일을 따로 설계해야 합니다.</p>
+
+  <p>두 번째인 <strong>각자 실행하기(B)</strong>는 OpenCode나 Pi 같은 CLI 에이전트를 직원 PC에 설치하거나, 기관 서버 안에 직원별로 하나씩 띄우는 방식입니다. 서버에 띄우는 쪽이면 PC마다 설치할 필요는 없지만, 누구에게 어떤 실행 공간을 줄지, 위험한 작업은 누가 승인할지, 자원을 얼마나 쓰게 할지를 정해야 합니다. OpenCode와 Pi의 기능과 승인 방식이 같다고 가정해서는 안 됩니다.</p>
+
+  <p>세 번째 <strong>브라우저에서 돌리기(C)</strong>는 직원 PC의 브라우저가 실행 관리와 문서 처리를 맡습니다. 기관 서버는 AI 모델 운영, 웹페이지 배포, 꼭 필요한 내부 기능에만 집중합니다. 브라우저로 하기 어려운 컴퓨터 조작(프로그램 실행 등)은 승인된 서버 기능으로만 허용합니다. 다만 하나의 실행 공간을 모든 직원이 같이 쓰면 파일과 권한이 뒤섞이므로, 로그인과 실행 공간 배정을 분리해야 합니다.</p>
+
+  <h2><span class="num">05 · 서버형의 칸막이</span>Docker라는 상자</h2>
+
+  <p>기관이 에이전트를 줄 때 가장 큰 걱정은 AI 모델 자체보다 "AI가 만든 코드가 어디서, 어떤 권한으로 실행되는가"입니다. 이때 많이 쓰는 도구가 Docker입니다. Docker는 프로그램을 서로 분리된 작은 상자(컨테이너) 안에서 돌리게 해 줍니다. 직원 PC마다 설치할 필요는 없고 서버에만 설치하면 됩니다. 직원은 브라우저로 접속하고, 서버가 직원마다 상자를 하나씩 만들어 줍니다.</p>
+
+  <p>상자는 서버의 운영체제 핵심 부분을 함께 씁니다. 그래서 완벽한 칸막이는 아닙니다. 관리자 권한으로 돌리거나 서버 폴더를 넓게 연결하는 설정은 피해야 하고, 위험이 큰 코드라면 가상 머신처럼 더 강하게 분리하는 방법도 비교해 봐야 합니다. JupyterHub, Coder, Kubernetes 같은 도구는 상자 배정과 수명 관리, 자원 제한을 도와주는 상위 장치입니다. 작은 시범 사업에는 꼭 필요하지 않지만, 조직 규모가 커지면 서서히 들여야 합니다.</p>
+
+  <h2><span class="num">06 · 브라우저형 실험</span>VibeStack 이야기</h2>
+
+  <p>브라우저는 웹페이지를 보여 주는 프로그램이지만, 안에 JavaScript라는 프로그래밍 언어를 돌리는 엔진이 들어 있습니다. 즉 설치 없이 쓸 수 있는 실행 환경입니다. VibeStack 실습 페이지는 이 점을 이용해, 실행 관리 코드(lab.js)를 브라우저 안에서 직접 돌립니다. 바깥에 두는 것은 AI 모델을 불러 주는 중계 서버(Cloudflare Worker)뿐입니다. 파이썬 코드는 브라우저 안에서 파이썬을 돌려 주는 Pyodide(0.26.4)가 실행합니다.</p>
+
+  <p>정리하면 지금 구현은 "JavaScript가 일을 지휘하고, 실제 문서 작업은 파이썬이 하는" 구조입니다. JavaScript만으로 엑셀이나 한글 파일을 만드는 기능은 아직 완성되지 않았습니다. AI 모델은 한 작업에서 최대 12번까지 부를 수 있고, 쓸 수 있는 도구는 파일 목록 보기·파일 읽기·파일 쓰기·파이썬 실행의 네 가지입니다. 파일을 저장하거나 코드를 실행하기 전에는 사용자가 승인하게 했습니다. 엑셀과 한글 파일을 만드는 파이썬 라이브러리(openpyxl, python-hwpx)를 사이트와 함께 배포하고, 만든 파일은 내려받을 수 있습니다.</p>
+
+  <p>자체 시험 결과 CSV 집계와 걸러내기, 엑셀 만들기, 한글 파일 만들기에 성공했습니다. 다만 한글 파일은 구조 검사만 통과했고 한글 프로그램에서 직접 열어 보지는 않았으며, 한 번은 작업이 끝나지 않았습니다. 그러니 이 결과는 "브라우저로도 된다"는 가능성을 보여 주는 첫 사례일 뿐, 기관에서 안정적으로 쓸 수 있다거나 더 효율적이라는 증거는 아닙니다.</p>
+
+  <h2><span class="num">07 · 목표 구조</span>섞어 쓰는 설계</h2>
+
+  <p>기관에 적용할 목표 구조는 셋 중 하나를 고르는 게 아니라, 업무 종류에 따라 연결하는 쪽에 가깝습니다. 위로는 기관 AI 포털이 통합 로그인과 규칙, 사용자 관리를 맡습니다. 그 아래로 세 갈래가 나뉩니다. <strong>일반 행정</strong>은 브라우저 에이전트가 JS와 WASM, 필요하면 파이썬으로 엑셀·보고서·차트를 만듭니다. <strong>공통 지식·업무</strong>는 Open WebUI가 문서 검색, 도구 호출, 내부 시스템 접근을 맡습니다. <strong>고급 자동화</strong>는 OpenCode나 Pi처럼 분리된 개인 작업 공간에서 개발이나 복잡한 파일 작업을 처리합니다. 세 곳 모두 같은 기관 AI 모델과 같은 도구 규칙을 공유합니다.</p>
+
+  <p>직원마다 GPU를 줄 필요도 없습니다. 1인 1에이전트는 직원마다 자기 작업 기록, 업무 스킬, 파일 접근 규칙을 갖되 AI 모델은 함께 쓰는 구조로 만들 수 있습니다. 다만 브라우저가 문서 처리를 나눠 맡아도, 모델에 몰리는 요청과 기록 보관, 내부 시스템 부담은 여전히 기관 서버에 남습니다.</p>
+
+  <h2><span class="num">08 · 공통 제약</span>DRM과 보안</h2>
+
+  <p>OpenCode가 명령을 자유롭게 실행할 수 있다고 해서, 암호가 걸린 문서를 읽을 수 있는 것은 아닙니다. 문서가 DRM(문서 보안 프로그램)으로 잠겨 있고 AI에게 그 문서를 풀 권한이 없다면, Open WebUI든 OpenCode든 브라우저 에이전트든 내용을 읽을 수 없습니다. 그래서 DRM은 브라우저 방식만의 약점이 아닙니다. AI 에이전트가 할 수 있는 일이 늘어나도, 문서를 볼 수 있는 권한이 저절로 늘어나지는 않습니다.</p>
+
+  <p>그래서 기관은 DRM 공급사, 보안 부서, 업무시스템 담당자와 함께 "어떤 문서를 어떤 경로로 열고 바꾸고 내보낼 수 있는지"를 먼저 정해야 합니다. 원본 문서의 보안 등급은 결과물에도 그대로 이어져야 하고, AI에 넣는 내용과 기록에도 같은 원칙을 적용해야 합니다. 브라우저 방식은 별도 작업 공간(Web Worker)이 일을 나눠 돌리는 장치이지 보안 칸막이가 아니라는 점도 함께 짚어야 합니다.</p>
+
+  <h2><span class="num">09 · 도입 단계</span>검증에서 확대로</h2>
+
+  <p>단계를 쪼개 보면 이렇습니다. 먼저 민감하지 않은 예시로 CSV·엑셀·한글 파일 같은 일을 시켜 보고, 숫자가 맞고 한글 프로그램에서 열리고 고칠 수 있는지 확인합니다. 그다음 외부 인터넷 없이 설치 없이 돌아가는 웹페이지로 배포해, 내부망만으로 동작하고 기관 브라우저 버전에서도 열리는지 확인합니다. 보안 검증은 다른 직원 파일 접근, AI가 만든 코드와 네트워크, DRM을 점검하고, 허락 밖의 접근이 막히고 기록이 남는지 확인합니다. 부하 검증은 같은 모델로 세 방식의 동시 작업을 비교해 기관이 정한 처리량과 응답 시간, 실패율을 만족하는지 봅니다. 마지막 확대 운영 단계에서는 직원별 스킬을 배포하고 버전을 관리하며 고급 공간을 추가합니다.</p>
+
+  <h2><span class="num">10 · 결론</span>섞어 쓰는 구조</h2>
+
+  <p>VibeStack 실험은 CSV 집계와 걸러내기, 엑셀 만들기, 한글 파일 만들기에 성공했지만, 한글 파일은 구조 검사만 통과했고 한글 프로그램에서 직접 열어 보지는 않았으며, 한 번은 작업이 끝나지 않았습니다. 그러니 이 결과는 "브라우저로도 된다"는 가능성을 보여 주는 첫 사례일 뿐입니다. 제대로 비교하려면 같은 AI 모델, 같은 원본 파일, 같은 업무 지침과 완료 기준으로 세 방법을 시험해야 합니다. 성공률, 다시 시도한 횟수, 사용량, 걸린 시간, 서버와 PC의 부담, 문서 서식 유지, 접근 통제, 고장 났을 때 복구까지 재야 합니다. 모델 크기만 보고 성공률이나 서버 비용을 짐작해서는 안 됩니다.</p>
+
+  <p>전북AI가 의미 있는 이유는 빅테크 제품을 그대로 베낀 것이 아니라, 주어진 조건 안에서 오픈소스를 엮어 기관 업무에 맞췄다는 데 있습니다. 같은 눈으로 보면 브라우저도 다시 볼 만합니다. 이미 모든 직원 PC에 깔려 있는 실행 환경이기 때문입니다. 설치할 수 없는 기술을 세우기보다, 이미 설치된 기술로 어디까지 일할 수 있는지를 설계하는 것이 공공 AI의 출발점입니다.</p>
+
+  <p>정리하면, AI 모델은 기관이 함께 쓰고, 실행은 업무의 성격과 위험도에 따라 서버나 개인 공간에 나눠 두는 섞어 쓰는 구조를 제안합니다. 특정 제품이 낫다는 주장이 아니라, 공공기관이 기술의 주도권을 쥘 수 있는 선택지를 보여 드리는 것입니다.</p>
+
+  <div class="sources">
+    <div class="src-title">참고</div>
+    <p>윤성호 (2026.10.26). 오픈소스로 직접 만든 저비용·고성능·고보안 업무용 생성형 AI 「전북AI」. 오픈소스 포털.</p>
+    <p>Böckeler, B. (2026.04.02). Harness Engineering for Coding Users. MartinFowler.com.</p>
+    <p>Open WebUI · OpenCode · Pi · Docker · JupyterHub · Coder · Kubernetes · MDN Web Workers·WebAssembly · SheetJS · Pyodide 공식 문서 (2026.12.05 확인).</p>
+    <p>신성진 (2026.12.05). 「브라우저에서 작동하는 하네스 에이전트: 개발 정리와 공공 적용 가정」. VibeStack /agent-lab, PR #29 미리보기 개발 기록 (비공개 자료, 독립 검증 필요).</p>
+    <p class="src-title" style="margin-top:14px;">범위와 한계</p>
+    <p>이 글은 학술 심사를 거친 논문이 아니라 기술정책 연구노트입니다. 전북의 자체 수정 내용, 직원별 칸막이 정책, DRM 제품별 지원 범위, 기관 내부 모델의 실제 성능, VibeStack 실습의 소스와 운영 환경은 따로 검증하지 않았습니다. 브라우저 확장 기능과 섞어 쓰기 구조는 제안입니다.</p>
+  </div>
+
+  <div class="footer">
+    <p><strong>신성진</strong> · 한국데이터사이언티스트협회(CDSA) 대표 · 공공 AI와 바이브 코딩 거버넌스를 자문하고 교육합니다. 문의 <a href="mailto:sjshin@cdsa.kr">sjshin@cdsa.kr</a></p>
+  </div>
+
+  <div class="bottom-nav">
+    <a href="/blog/">← 블로그 목록</a>
+    <a href="/">CDSA 홈 →</a>
+  </div>
+
+</main>
+
+</body>
+</html>
