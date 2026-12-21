@@ -52,6 +52,12 @@
   </url>
   <!-- Blog Posts -->
   <url>
+    <loc>https://cdsa.kr/blog/google-model-specializer.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://cdsa.kr/blog/seoul-world-model-2.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>

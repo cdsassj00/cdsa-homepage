@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>대화 다섯 번이면 AI 미세조정이 끝난다: 구글 모델 스페셜라이저가 보여 준 것과 공공이 준비할 것 · CDSA 블로그</title>
+<meta name="description" content="2026년 12월 18일 구글 리서치가 공개한 연구용 에이전트 모델 스페셜라이저. 현업 전문가와 평균 다섯 번 대화하고 90분 안에 데이터 점검·미세조정·평가까지 끝낸다. 무엇을 자동화했고 무엇이 여전히 사람의 몫인지, 공공기관 소형 모델 미세조정 관점에서 읽는다.">
+<meta property="og:title" content="대화 다섯 번이면 AI 미세조정이 끝난다: 구글 모델 스페셜라이저">
+<meta property="og:description" content="미세조정의 병목은 코드가 아니라 문제 정의·데이터·평가 지표였다. 구글의 연구용 에이전트가 그 병목을 어떻게 다루는지, 공공 현장은 무엇을 준비해야 하는지 정리한다.">
+<meta property="og:type" content="article">
+<!-- BEGIN SEO -->
+<meta name="keywords" content="모델 스페셜라이저, Model Specializer, 구글 리서치, AI 미세조정, 파인튜닝, 프롬프트 최적화, Gemma 3, MedGemma, 소형 언어모델, 감사 에이전트, 평가 지표, 공공기관 AI, 신성진">
+
+<link rel="canonical" href="https://cdsa.kr/blog/google-model-specializer.html">
+<meta property="og:url" content="https://cdsa.kr/blog/google-model-specializer.html">
+<meta property="og:site_name" content="한국데이터사이언티스트협회">
+<meta property="og:image" content="https://cdsa.kr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-21T11:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-21T11:00:00+09:00">
+<meta property="article:author" content="신성진">
+<meta property="article:section" content="큐레이션 · 연구 읽기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="대화 다섯 번이면 AI 미세조정이 끝난다: 구글 모델 스페셜라이저">
+<meta name="twitter:description" content="미세조정의 병목은 코드가 아니라 문제 정의·데이터·평가 지표였다. 구글의 연구용 에이전트와 공공 현장이 준비할 것.">
+<meta name="twitter:image" content="https://cdsa.kr/og-image.png">
+<meta name="author" content="신성진">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "대화 다섯 번이면 AI 미세조정이 끝난다: 구글 모델 스페셜라이저가 보여 준 것과 공공이 준비할 것",
+  "description": "2026년 12월 18일 구글 리서치가 공개한 연구용 에이전트 모델 스페셜라이저. 현업 전문가와 평균 다섯 번 대화하고 90분 안에 데이터 점검·미세조정·평가까지 끝낸다. 공공기관 소형 모델 미세조정 관점에서 읽는다.",
+  "datePublished": "2026-12-21T11:00:00+09:00",
+  "dateModified": "2026-12-21T11:00:00+09:00",
+  "author": {
+    "@type": "Person",
+    "name": "신성진",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "한국데이터사이언티스트협회",
+      "url": "https://cdsa.kr"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "한국데이터사이언티스트협회",
+    "url": "https://cdsa.kr",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://cdsa.kr/og-image.png"
+    }
+  },
+  "image": [
+    "https://cdsa.kr/og-image.png"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://cdsa.kr/blog/google-model-specializer.html"
+  },
+  "articleSection": "큐레이션 · 연구 읽기",
+  "inLanguage": "ko-KR"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CDSA",
+      "item": "https://cdsa.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "블로그",
+      "item": "https://cdsa.kr/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "대화 다섯 번이면 AI 미세조정이 끝난다: 구글 모델 스페셜라이저가 보여 준 것과 공공이 준비할 것",
+      "item": "https://cdsa.kr/blog/google-model-specializer.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "구글 모델 스페셜라이저(Model Specializer)는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "구글 리서치가 2026년 12월 18일 공개한 연구용 에이전트 시스템입니다. 현업 전문가가 자기 데이터로 업무용 모델을 만들 수 있도록 데이터 점검, 모델 선택, 미세조정 또는 프롬프트 최적화, 성능 평가를 에이전트가 대신 진행합니다. 제품이 아닌 연구용 시제품이며, 초기 이용 신청을 받고 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "모델 스페셜라이저의 성능은 어느 정도인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "구글 발표에 따르면 사용자와 평균 다섯 번 정도 대화하고 평균 90분 안에 전 과정을 마쳤습니다. 핵심 과제 실행의 76%에서 기존 모델보다 성능이 올랐고, 평균 향상 폭은 오픈웨이트 모델 11.7%포인트, API 모델 7.5%포인트였습니다. 하이퍼파라미터 선택은 머신러닝 전문가의 선택과 평균 5% 이내로 비슷했습니다. 다만 모든 평가는 모의 사용자를 둔 시뮬레이션 환경에서 이뤄졌습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공공기관은 이 기술을 어떻게 받아들여야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지금 바로 업무에 쓸 도구라기보다 소형 모델 미세조정이 어디까지 쉬워지는지 보여 주는 신호로 보는 것이 좋습니다. 기술 장벽이 낮아질수록 남는 일은 문제 정의, 학습용 데이터 정비와 비식별 처리, 업무에 맞는 평가 지표 선택입니다. 초기 이용도 비임상·비식별 데이터의 연구 목적에 한정되어 있으니, 개인정보가 담긴 행정 데이터는 그대로 올릴 수 없습니다."
+      }
+    }
+  ]
+}
+</script>
+<!-- END SEO -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NZL39P5EYZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NZL39P5EYZ');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/_layout.css">
+<style>
+  :root {
+    --cream: #faf9f5;
+    --cream-deep: #f3efe3;
+    --ink: #1a1a1a;
+    --ink-soft: #3d3d3a;
+    --ink-mute: #6b6b66;
+    --rule: #d9d6cc;
+    --clay: #cc785c;
+    --clay-deep: #a85a42;
+    --code-bg: #f2f0e8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  body { font-family: "Fraunces", "Noto Serif KR", Georgia, serif; font-weight: 300; font-size: 19px; line-height: 1.72; letter-spacing: -0.005em; }
+
+  .topnav { position: fixed; top: 0; left: 0; right: 0; height: 48px; background: rgba(250, 249, 245, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; }
+  .topnav-left { display: flex; align-items: center; gap: 18px; }
+  .topnav-left a { color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+  .topnav-left a:hover { color: var(--clay-deep); }
+  .topnav-home { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 600; font-size: 16px; color: var(--ink) !important; letter-spacing: -0.3px; }
+  .topnav-sep { color: var(--rule); font-size: 11px; }
+  .topnav-right { display: flex; gap: 16px; }
+  .topnav-right a { color: var(--ink-mute); text-decoration: none; font-size: 12px; transition: color 0.2s; }
+  .topnav-right a:hover { color: var(--clay-deep); }
+  .topnav-current { color: var(--ink) !important; font-weight: 600; position: relative; }
+  .topnav-current::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px; background: var(--clay); border-radius: 1px; }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 116px 28px 120px; }
+  .breadcrumb { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 12px; margin-bottom: 36px; display: flex; align-items: center; gap: 8px; color: var(--ink-mute); }
+  .breadcrumb a { color: var(--clay-deep); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--ink); }
+  .breadcrumb .bc-sep { color: var(--rule); }
+
+  .kicker { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--clay-deep); margin-bottom: 28px; }
+  h1 { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 400; font-size: 44px; line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 24px; color: var(--ink); word-break:keep-all;overflow-wrap:break-word;}
+  .dek { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 300; font-style: italic; font-size: 21px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 40px; word-break:keep-all;overflow-wrap:break-word;}
+  .byline { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--ink-mute); padding: 18px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 56px; display: flex; justify-content: space-between; }
+  .byline strong { font-weight: 500; color: var(--ink-soft); }
+
+  .lede { font-size: 19px; line-height: 1.72; margin-bottom: 22px; word-break:keep-all;overflow-wrap:break-word;}
+  .lede::first-letter { font-family: "Fraunces", serif; font-weight: 400; font-size: 68px; float: left; line-height: 0.88; padding: 8px 10px 0 0; color: var(--clay); }
+
+  h2 { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 500; font-size: 28px; line-height: 1.25; letter-spacing: -0.015em; margin: 64px 0 8px; color: var(--ink); scroll-margin-top: 80px; word-break:keep-all;overflow-wrap:break-word;}
+  h2 .num { font-family: "Inter", sans-serif; font-size: 12px; font-weight: 600; color: var(--clay); letter-spacing: 0.1em; display: block; margin-bottom: 10px; }
+  h3 { font-family: "Fraunces", "Noto Serif KR", serif; font-weight: 500; font-size: 18px; margin: 34px 0 10px; color: var(--ink); letter-spacing: -0.01em; word-break:keep-all;overflow-wrap:break-word;}
+  p { margin: 0 0 22px; word-break:keep-all;overflow-wrap:break-word;}
+  p + p { margin-top: -6px; }
+  strong { font-weight: 500; color: var(--ink); }
+  em { font-style: italic; }
+  code { font-family: "JetBrains Mono", monospace; font-size: 0.88em; background: var(--code-bg); padding: 2px 6px; border-radius: 3px; color: var(--clay-deep); }
+  a { color: var(--clay-deep); }
+
+  blockquote {
+    margin: 32px 0;
+    padding: 4px 0 4px 22px;
+    border-left: 2px solid var(--clay);
+    font-family: "Fraunces", "Noto Serif KR", serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .key-box {
+    margin: 20px 0 26px;
+    padding: 14px 18px;
+    border-left: 2px solid var(--clay);
+    background: rgba(204, 120, 92, 0.06);
+    font-family: "Inter", "Noto Sans KR", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .key-box .label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+    margin-right: 8px;
+  }
+
+  ul.flow {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 24px;
+    font-family: "Inter", "Noto Sans KR", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--rule);
+    padding-left: 20px;
+  }
+  ul.flow li { margin-bottom: 5px; }
+  ul.flow li::before { content: "·"; color: var(--clay); font-weight: 700; margin-right: 8px; }
+
+  ol.steps {
+    margin: 16px 0 28px;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+    font-family: "Inter", "Noto Sans KR", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  ol.steps li {
+    position: relative;
+    padding-left: 44px;
+    margin-bottom: 14px;
+    counter-increment: step;
+  }
+  ol.steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 3px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--clay-deep);
+    letter-spacing: 0.05em;
+  }
+  ol.steps li strong { color: var(--ink); font-weight: 600; }
+
+  .data-table { width: 100%; margin: 28px 0; border-collapse: collapse; font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 14.5px; line-height: 1.55; }
+  .data-table thead th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--clay-deep); padding: 12px 14px; border-bottom: 2px solid var(--clay); background: var(--code-bg); }
+  .data-table tbody td { padding: 12px 14px; border-bottom: 1px solid var(--rule); color: var(--ink-soft); vertical-align: top; }
+  .data-table tbody tr:last-child td { border-bottom: 2px solid var(--rule); }
+  .data-table .model-name { color: var(--ink); font-weight: 500; white-space: nowrap; }
+  .table-cap { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 12.5px; color: var(--ink-mute); margin: -18px 0 32px; line-height: 1.6; }
+
+  pre.diagram {
+    background: var(--code-bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 18px 22px;
+    font-family: "JetBrains Mono", "Menlo", monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin: 24px 0 28px;
+    color: var(--ink-soft);
+    white-space: pre;
+  }
+
+  .source-note { margin-top: 40px; padding: 18px 22px; background: var(--code-bg); border-left: 2px solid var(--clay); font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--ink-mute); line-height: 1.7; border-radius: 2px; }
+  .source-note strong { color: var(--ink-soft); font-weight: 600; }
+  .source-note a { color: var(--clay-deep); text-decoration: none; border-bottom: 1px dotted var(--clay); }
+  .source-note a:hover { color: var(--ink); }
+  .source-note ul { margin: 8px 0 0; padding-left: 18px; }
+  .source-note li { margin-bottom: 4px; }
+
+  .rule { border: none; border-top: 1px solid var(--rule); margin: 56px 0; }
+  .footer { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--ink-mute); line-height: 1.65; }
+  .footer strong { color: var(--ink-soft); font-weight: 600; }
+  .footer a { color: var(--clay-deep); text-decoration: none; }
+  .bottom-nav { margin-top: 72px; padding: 36px 0; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .bottom-nav a { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 13px; color: var(--clay-deep); text-decoration: none; transition: color 0.2s; }
+  .bottom-nav a:hover { color: var(--ink); }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 92px 22px 80px; }
+    h1 { font-size: 34px; word-break:keep-all;overflow-wrap:break-word;}
+    .dek { font-size: 18px; word-break:keep-all;overflow-wrap:break-word;}
+    body { font-size: 17px; }
+    .topnav-right { display: none; }
+    pre.diagram { font-size: 10.5px; }
+    .data-table { font-size: 13px; display: block; overflow-x: auto; }
+    .data-table thead th, .data-table tbody td { padding: 10px 8px; }
+  }
+
+  @media (max-width: 400px) {
+    h1 { font-size: 26px !important; line-height: 1.22; }
+    .dek { font-size: 16px !important; }
+    h2 { font-size: 22px !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-left">
+    <a href="/" class="topnav-home">CDSA</a>
+    <span class="topnav-sep">|</span>
+    <a href="/">홈페이지</a>
+    <a href="/blog/" class="topnav-current">블로그</a>
+  </div>
+  <nav class="topnav-right">
+    <a href="/framework.html">프레임워크</a>
+    <a href="/fullcourse.html">Full Course</a>
+  </nav>
+</header>
+
+<button class="blog-hamburger" aria-label="블로그 목록 열기"><span></span><span></span><span></span></button>
+<div class="blog-overlay"></div>
+<aside class="blog-left">
+  <div class="blog-left-title">Blog Posts</div>
+  <ol class="blog-left-list"></ol>
+</aside>
+<aside class="blog-right">
+  <div class="blog-right-title">On This Page</div>
+  <ul class="blog-toc"></ul>
+</aside>
+
+<article class="wrap">
+
+  <nav class="breadcrumb">
+    <a href="/">← CDSA 홈</a>
+    <span class="bc-sep">/</span>
+    <a href="/blog/">블로그</a>
+    <span class="bc-sep">/</span>
+    <span>구글 모델 스페셜라이저</span>
+  </nav>
+
+  <div class="kicker">Editorial &middot; 큐레이션 &middot; 연구 읽기</div>
+
+  <h1>대화 다섯 번이면<br>AI 미세조정이 끝난다</h1>
+
+  <p class="dek">구글 리서치가 현업 전문가와 대화하며 데이터 점검부터 미세조정, 평가까지 혼자 해내는 연구용 에이전트를 공개했다. 코드가 자동화될수록 사람에게 남는 일은 무엇인지, 공공 현장은 무엇을 준비해야 하는지 정리한다.</p>
+
+  <div class="byline">
+    <span><strong>신성진</strong>  &middot;  한국데이터사이언티스트협회</span>
+    <span>2026. 12. 21</span>
+  </div>
+
+  <p class="lede">강의장에서 "우리 기관 데이터로 모델을 미세조정하면 되지 않느냐"는 질문을 자주 받습니다. 그때마다 드리는 답은 같았습니다. 미세조정이 어려운 이유는 학습 코드가 아니라, 무엇을 맞히게 할지 정하고, 데이터를 고르고 다듬고, 잘했는지를 어떤 잣대로 볼지 정하는 일에 있다고요. 2026년 12월 18일 구글 리서치가 공개한 <strong>모델 스페셜라이저(Model Specializer)</strong>는 바로 그 병목을 에이전트에게 맡겨 보려는 시도입니다. 구글 발표 기준으로 사용자와 평균 다섯 번쯤 대화하고, 평균 90분 안에, 빠른 경우 45분 만에 전 과정을 끝냈습니다.</p>
+
+  <h2 id="s01"><span class="num">01  /  개요</span>무엇이 나왔나</h2>
+
+  <p>모델 스페셜라이저는 의사나 연구자처럼 자기 분야의 데이터는 가졌지만 머신러닝 엔지니어는 아닌 사람이 업무용 모델을 직접 만들 수 있게 돕는 <strong>연구용 에이전트 시스템</strong>입니다. 사용자는 해결하고 싶은 문제와 데이터를 가져오고, 에이전트가 대화로 문제를 함께 정의한 다음 데이터 점검, 기반 모델 선택, 학습, 평가를 이어서 진행합니다. 구글은 이를 제품이 아니라 실험 단계의 연구 시제품이라고 분명히 밝혔고, 논문을 함께 공개하면서 초기 이용 신청을 받고 있습니다.</p>
+
+  <p>흥미로운 점은 이 에이전트가 무조건 미세조정부터 하지 않는다는 것입니다. 문제와 데이터를 보고 가중치를 바꾸는 <strong>지도 미세조정(SFT)</strong>이 맞는지, 모델은 그대로 두고 지시문을 다듬는 <strong>자동 프롬프트 최적화(APO)</strong>로 충분한지를 스스로 고릅니다. 현장에서 "미세조정해야 하나요, 프롬프트만 잘 쓰면 되나요"라는 질문이 가장 많은데, 그 판단 자체를 절차에 넣은 셈입니다.</p>
+
+  <h2 id="s02"><span class="num">02  /  구조</span>네 개의 에이전트가 역할을 나눈다</h2>
+
+  <p>내부는 여러 에이전트가 위아래로 역할을 나눈 구조이고, 정해진 상태 순서를 따라 격리된 실행 환경(샌드박스) 안에서 움직입니다. 데이터를 다루는 처리 담당, 방법을 조사하는 연구 담당, 코드를 짜고 돌리는 개발 담당이 있고, 그 옆에 이들과 독립된 <strong>감사 에이전트(Auditor)</strong>가 있습니다.</p>
+
+  <p>감사 에이전트가 이 시스템의 핵심이라고 봅니다. 다른 에이전트가 "정확도가 몇 점 올랐다"고 보고하면, 감사 에이전트는 그 숫자가 실제 샌드박스에서 코드를 돌린 기록과 맞는지 하나하나 대조합니다. 근거가 없는 수치이거나 데이터 쪽 위험을 무시한 경우에는 결과를 거부할 수 있습니다. 구글은 모의 사용자 세 유형으로 150번을 돌려 본 시험에서, 이런 방어 장치를 함께 썼을 때 전체 실패율이 14.7%에서 5.3%로 내려갔다고 밝혔습니다.</p>
+
+  <p>앞서 <a href="/blog/harness.html">하네스라는 단어</a>를 다룬 글에서, 모델은 판단만 하고 실제 일이 되게 만드는 것은 모델을 둘러싼 장치라고 썼습니다. 감사 에이전트는 그 장치의 좋은 예입니다. AI가 스스로 보고한 숫자를 그대로 믿지 않고, 실행 기록이라는 증거와 맞춰 보는 구조를 처음부터 넣어 둔 것입니다. 공공에서 AI 결과물을 결재 문서에 쓰려면 반드시 필요한 사고방식이기도 합니다.</p>
+
+  <h2 id="s03"><span class="num">03  /  수치</span>숫자로 보면</h2>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>항목</th><th>구글 발표 내용</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="model-name">시험한 모델</td><td>Gemini 3.1 Flash Lite(API), Gemma 3 4B, MedGemma 1.5 4B(오픈웨이트)</td></tr>
+      <tr><td class="model-name">데이터셋</td><td>임상·생명과학·사회 분야 13개 (핵심 과제 5개 + 범용성 확인 8개, 법안 요약 BillSum 포함)</td></tr>
+      <tr><td class="model-name">소요 시간</td><td>대화 평균 약 5번, 전 과정 평균 90분 미만, 일부 과제 약 45분</td></tr>
+      <tr><td class="model-name">성능 향상</td><td>핵심 과제 실행의 76%에서 향상. 평균 +11.7%p(오픈웨이트), +7.5%p(API)</td></tr>
+      <tr><td class="model-name">전문가 대비</td><td>한 번의 설정으로 머신러닝 전문가의 하이퍼파라미터 선택과 평균 5% 이내</td></tr>
+      <tr><td class="model-name">방법론 준수</td><td>13개 데이터셋 중 98%에서 올바른 머신러닝 절차를 따름</td></tr>
+      <tr><td class="model-name">감사 효과</td><td>150회 시험에서 실패율 14.7% → 5.3%</td></tr>
+    </tbody>
+  </table>
+  <p class="table-cap">출처: 구글 리서치 블로그(2026.12.18)와 arXiv 논문 2612.25603. 성능이 오르지 않으면 기존 모델을 그대로 두는 방식이라 "실패해도 손해는 없는" 구조입니다.</p>
+
+  <p>여기서 오픈웨이트 쪽 향상 폭이 더 크다는 점을 눈여겨볼 만합니다. 40억 파라미터급 작은 모델은 처음에는 성능이 낮지만, 업무 데이터로 다듬었을 때 올라가는 폭이 큽니다. 기관이 내부에 직접 두고 쓸 수 있는 크기의 모델이 바로 이 체급입니다.</p>
+
+  <h2 id="s04"><span class="num">04  /  장면</span>가장 인상적인 장면: 평가 지표를 스스로 바꿨다</h2>
+
+  <p>AI타임스 보도에 따르면, 온라인 유해 댓글을 찾는 과제에서 에이전트는 전체 댓글 가운데 유해 댓글이 0.2%도 안 된다는 점을 먼저 확인하고, 정확도 대신 매크로 F1을 평가 기준으로 골랐습니다. 이 판단이 왜 중요한지는 데이터 분석을 배워 본 분이라면 바로 아실 겁니다. 유해 댓글이 0.2%뿐이면 "전부 정상"이라고만 답해도 정확도가 99.8%가 나옵니다. 숫자는 훌륭하지만 정작 찾아야 할 것은 하나도 못 찾는 모델입니다.</p>
+
+  <p>강의에서 "정확도 98%의 함정"을 따로 떼어 설명하는 이유가 여기에 있습니다. 위기가구 발굴, 부정수급 탐지, 민원 중 긴급 건 분류처럼 공공의 중요한 과제는 대부분 찾아야 할 대상이 드문 과제입니다. 에이전트가 이 판단을 대신 해 준다는 것은 반가운 일이지만, 동시에 사람도 그 판단이 맞는지 알아볼 수 있어야 한다는 뜻입니다. 에이전트가 고른 지표를 보고 고개를 끄덕일 수 있는 사람과 그렇지 못한 사람의 차이가 앞으로 더 벌어질 것입니다.</p>
+
+  <h2 id="s05"><span class="num">05  /  공공</span>공공 현장에서 읽는 법</h2>
+
+  <p>여기서부터는 구글 자료가 아니라 필자의 해석입니다.</p>
+
+  <p><strong>첫째, 소형 모델 미세조정의 문턱이 확실히 내려가고 있습니다.</strong> 폐쇄망과 망분리 환경 때문에 외부 대형 모델을 쓰기 어려운 기관에게 현실적인 선택지는 내부에 두는 작은 오픈웨이트 모델입니다. 그동안 이 모델을 업무에 맞게 다듬으려면 외부 전문 인력과 긴 기간이 필요했습니다. 이번 연구는 그 과정의 상당 부분이 절차로 정리되고 자동화될 수 있다는 것을 보여 줍니다. 당장 이 도구를 폐쇄망에 들일 수 있다는 뜻은 아니지만, 방향은 분명합니다.</p>
+
+  <p><strong>둘째, 비용의 중심이 학습에서 데이터 준비로 옮겨 갑니다.</strong> 에이전트가 90분 만에 학습을 끝내도, 그 앞에 놓일 데이터는 사람이 만들어야 합니다. 어떤 민원이 어떤 부서로 갔는지, 어떤 문서가 어떤 유형인지 정답이 붙은 데이터가 정리되어 있어야 하고, 개인정보는 비식별 처리가 되어 있어야 합니다. 실제로 이번 초기 이용도 비임상이거나 비식별된 데이터의 연구 목적에 한정되어 있습니다. 행정 데이터를 그대로 올릴 수 있는 구조가 아니라는 점은 분명히 해 둡니다.</p>
+
+  <p><strong>셋째, 사람의 역할은 다섯 번의 대화에 있습니다.</strong> 에이전트와 나눈 평균 다섯 번의 대화는 결국 "무엇을 맞히게 할 것인가, 어떤 데이터가 근거인가, 무엇을 성공으로 볼 것인가"를 정하는 시간입니다. 저는 AI를 기술이 아니라 직무 단위의 오케스트레이션으로 봅니다. 이번 연구는 그 관점을 정확히 보여 줍니다. 코드는 에이전트가 쓰고, 문제를 정의하고 결과를 검증하는 일은 업무를 가장 잘 아는 사람이 맡습니다. AI 교육이 도구 사용법에서 문제 정의와 평가 감각으로 무게를 옮겨야 하는 이유입니다.</p>
+
+  <div class="key-box">
+    <span class="label">지금 준비할 일</span>우리 부서에서 AI가 맞혀 주면 좋을 판단 하나를 고르고, 그 판단의 정답이 붙은 과거 사례를 비식별 상태로 모아 두고, 성공을 무엇으로 잴지 한 문장으로 적어 두는 것. 도구가 들어왔을 때 이 세 가지가 준비된 기관이 가장 먼저 효과를 봅니다.
+  </div>
+
+  <h2 id="s06"><span class="num">06  /  한계</span>그대로 믿기 전에 볼 것</h2>
+
+  <p>모든 평가는 실제 사용자가 아니라 모의 사용자를 둔 시뮬레이션 환경에서 이뤄졌습니다. 구글도 실제 현장에서 얼마나 쓸 만한지는 앞으로 따로 연구해야 한다고 적었습니다. 시험한 데이터도 의료·생명과학 비중이 높고, 한국어 행정 문서에서의 성능은 알려진 바가 없습니다. 의료기기나 임상 판단용이 아니라는 점도 명시되어 있습니다. 그러니 이번 발표는 "이제 누구나 미세조정을 한다"는 선언이라기보다, 그 방향으로 가는 길이 어떻게 생겼는지 보여 준 설계도로 읽는 편이 맞습니다.</p>
+
+  <hr class="rule">
+
+  <h2 id="s07"><span class="num">07  /  마무리</span>코드가 사라지면 질문이 남는다</h2>
+
+  <p>미세조정은 오랫동안 전문가의 영역이었습니다. 모델 스페셜라이저는 그 영역의 상당 부분을 에이전트가 맡을 수 있다는 것을 보여 줬습니다. 그런데 자세히 보면, 에이전트가 맡지 못하는 부분이 더 선명해집니다. 무엇을 풀지 정하는 일, 근거가 될 데이터를 갖추는 일, 결과가 맞는지 알아보는 일입니다. 공공 현장이 지금 준비할 것은 바로 그 세 가지입니다.</p>
+
+  <blockquote>코드는 에이전트가 쓴다.<br>무엇을 맞힐지는 사람이 정한다.<br>그리고 그 답이 맞는지도 사람이 알아본다.</blockquote>
+
+  <div class="source-note">
+    <strong>출처</strong>
+    <ul>
+      <li><a href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/" target="_blank" rel="noopener">Google Research 블로그 – Beyond the bottleneck: Rapid AI prototyping with Model Specializer (2026.12.18)</a></li>
+      <li><a href="https://arxiv.org/pdf/2612.25603" target="_blank" rel="noopener">arXiv 논문 2612.25603</a></li>
+      <li><a href="https://www.aitimes.com/news/articleView.html?idxno=218632" target="_blank" rel="noopener">AI타임스 – 구글, 대화 5번으로 AI 미세조정하는 에이전트 공개 (2026.12.19)</a></li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <strong>신성진 (Shinsungjin)</strong><br>
+    한국데이터사이언티스트협회 대표 &middot; CDSA<br>
+    개인·조직 AX 변화관리 컨설턴트 &middot; AX/DX 교육 설계 &middot; 공공기관 커리큘럼 설계<br>
+    YouTube @workbyax<br>
+    의견·질문은 <a href="mailto:sjshin@cdsa.kr">sjshin@cdsa.kr</a> 로 보내주세요.
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="/blog/seoul-world-model-2.html">← 이전 글: 서울 월드 모델 2, 공공은 무엇을 준비해야 하나</a>
+    <a href="/blog/">블로그 목록 →</a>
+  </nav>
+
+</article>
+
+<script src="/blog/_posts.js" defer></script>
+</body>
+</html>

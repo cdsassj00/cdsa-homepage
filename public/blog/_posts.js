@@ -35,6 +35,17 @@
   // publishTime = '09:00:00' 같은 KST 시각. 미명시 시 '09:00:00'
   const POSTS = [
     {
+      slug: 'google-model-specializer',
+      title: '대화 다섯 번이면 AI 미세조정이 끝난다: 구글 모델 스페셜라이저가 보여 준 것과 공공이 준비할 것',
+      date: '2026. 12. 21',
+      category: '큐레이션 · 연구 읽기',
+      href: '/blog/google-model-specializer.html',
+      author: '신성진',
+      publishTime: '11:00:00',
+      dek: '2026년 12월 18일 구글 리서치가 공개한 연구용 에이전트 모델 스페셜라이저. 현업 전문가와 평균 다섯 번 대화하고 90분 안에 데이터 점검·미세조정·평가를 끝낸다. 네 에이전트 구조와 감사 에이전트, 평가 지표를 스스로 바꾼 장면, 그리고 소형 모델 미세조정 시대에 공공 현장이 준비할 문제 정의·데이터·평가 감각.',
+      views: { base: 10, daily: 8, publishedISO: '2026-12-21' },
+    },
+    {
       slug: 'seoul-world-model-2',
       title: '서울 월드 모델 2: 말 한마디로 실제 도시를 시뮬레이션하는 AI, 공공은 무엇을 준비해야 하나',
       date: '2026. 12. 8',

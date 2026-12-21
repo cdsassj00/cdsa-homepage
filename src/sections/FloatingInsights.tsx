@@ -3,6 +3,11 @@ import { announcePanel, onPanelChange } from './floatingBus'
 
 const articles = [
   {
+    title: '대화 다섯 번이면 AI 미세조정이 끝난다: 구글 모델 스페셜라이저',
+    description: '현업 전문가와 대화하며 데이터 점검·미세조정·평가까지 해내는 구글의 연구용 에이전트. 코드가 자동화될 때 공공 현장에 남는 일, 문제 정의·데이터·평가 감각.',
+    href: '/blog/google-model-specializer.html',
+  },
+  {
     title: '서울 월드 모델 2: 말 한마디로 실제 도시를 시뮬레이션하는 AI',
     description: '네이버·KAIST의 에이전트형 월드 모델. 공공데이터가 AI의 근거가 된 사례와 물리적 타당성 미검증 같은 한계, 공공 담당자가 준비할 일. 카드뉴스 9장 포함.',
     href: '/blog/seoul-world-model-2.html',
