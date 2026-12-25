@@ -10,6 +10,7 @@ export const site = {
   builderUrl: '/builder',
   marketUrl: 'https://vivecoding.lovable.app/',
   youtubeChannel: 'https://www.youtube.com/@workbyax',
+  connectUrl: 'https://comm.cdsa.kr',
   email: 'sjshin@cdsa.kr',
   address: '서울특별시 금천구 벚꽃로36길 30, 6층 622호(가산동, 가산 KS TOWER)',
 }

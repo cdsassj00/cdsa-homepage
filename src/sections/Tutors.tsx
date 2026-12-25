@@ -1,5 +1,5 @@
 import ExpertsCore from './ExpertsCore'
-import { tutors } from '../data/content'
+import { site, tutors } from '../data/content'
 import { experts } from '../data/experts'
 
 const coreNames = new Set(experts.map((e) => e.name))
@@ -21,6 +21,15 @@ export default function Tutors() {
         </div>
 
         <ExpertsCore />
+
+        <div className="mt-10 flex flex-wrap gap-3">
+          <a href={`${site.connectUrl}/#/studios`} className="text-sm font-medium px-5 py-3 rounded-full bg-ink-900 text-cream-50 hover:bg-clay-700 transition-colors">
+            전문가 연구노트 읽기
+          </a>
+          <a href={`${site.connectUrl}/#/teach`} className="text-sm font-medium px-5 py-3 rounded-full border border-ink-700/30 text-ink-900 hover:border-clay-700 hover:text-clay-700 transition-colors">
+            협회 강사로 지원하기
+          </a>
+        </div>
 
         {/* 함께하는 전문가 네트워크 */}
         <div className="mt-20 bg-clay-800 text-cream-50 p-8 md:p-12 relative overflow-hidden">
