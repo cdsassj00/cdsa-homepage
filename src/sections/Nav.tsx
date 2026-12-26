@@ -31,6 +31,7 @@ export default function Nav() {
     { label: '전문가', href: '#tutors' },
     { label: '프레임워크', href: '/framework.html' },
     { label: '블로그', href: '/blog/' },
+    { label: '커뮤니티', href: site.connectUrl },
   ]
 
   return (

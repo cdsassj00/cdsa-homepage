@@ -13,7 +13,7 @@ export default function Footer() {
             <p className="mt-1 text-sm text-ink-500">{site.address}</p>
             <p className="mt-1 text-sm text-ink-500">{site.email}</p>
           </div>
-          <div className="flex gap-8 text-sm">
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
             <button onClick={openInquiry} className="text-ink-700 hover:text-clay-700">
               교육 문의
             </button>
@@ -22,6 +22,12 @@ export default function Footer() {
             </a>
             <a href={site.marketUrl} target="_blank" rel="noopener noreferrer" className="text-ink-700 hover:text-clay-700">
               바이브마켓
+            </a>
+            <a href={site.connectUrl} className="text-ink-700 hover:text-clay-700">
+              커뮤니티
+            </a>
+            <a href={`${site.connectUrl}/#/teach`} className="text-ink-700 hover:text-clay-700">
+              강사 지원
             </a>
             <a href={site.youtubeChannel} target="_blank" rel="noopener noreferrer" className="text-ink-700 hover:text-clay-700">
               YouTube
