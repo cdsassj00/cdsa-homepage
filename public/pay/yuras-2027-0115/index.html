@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>(주)유라스코리아 AI 실무교육 결제 | AI 아카데미우스</title>
+<title>유라스코리아 일본 수입·수출 식품 실무 맞춤형 AI 업무자동화 교육 | AI 아카데미우스</title>
+<meta name="description" content="(주)유라스코리아 맞춤 1일 과정. 일본 수출식품 검토·견적·상품제안서와 시장조사·트렌드·수출상품 추천 AI 자동화. 2027-01-15 아카데미우스 교육장.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/favicon.svg">
 <script src="https://js.tosspayments.com/v2/standard"></script>
@@ -11,25 +12,88 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NZL39P5EYZ',{page_location:location.origin+location.pathname});</script>
 <link rel="stylesheet" href="/academius/course.css?v=27">
 <style>
-body{min-height:100vh;display:flex;flex-direction:column}
-main{flex:1;padding:118px 0 90px}
-footer{margin-top:auto}
-[hidden]{display:none!important}
-h1{font-size:clamp(26px,3.2vw,38px);line-height:1.3;margin-top:8px}
-.cr{margin-bottom:26px}
+.mb2{display:none}
+@media(max-width:1080px){
+  .mb2{display:block;position:relative;width:44px;height:44px;background:none;border:0;cursor:pointer;margin-left:auto}
+  .mb2 i{position:absolute;left:10px;right:10px;height:1px;background:#ece6da;transition:.3s}
+  .mb2 i:first-child{top:17px}.mb2 i:last-child{top:27px}
+  .mo2 .mb2 i:first-child{top:22px;transform:rotate(45deg)}
+  .mo2 .mb2 i:last-child{top:22px;transform:rotate(-45deg)}
+  header .btn{display:none!important}
+}
+.mn2{position:fixed;inset:0;z-index:39;background:#100d0a;padding:96px 30px 40px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:.35s;overflow:auto}
+.mn2 a{font-size:20px;padding:13px 0;border-bottom:1px solid rgba(236,230,218,.16);color:#ece6da}
+.mo2 .mn2{opacity:1;visibility:visible}
+.mo2 header{background:#100d0a!important;z-index:60!important}
+.need1{margin-top:16px;font-size:15px;color:#d9d0be}
+.need1 b{font-weight:500;color:#c9a96a;margin-right:10px}
+.need1.tl{margin-top:6px}
+.need1 span{display:block;font-size:13.5px;color:#a99d88;margin-top:1px}
+@media(max-width:760px){.mn2 a{font-size:17.5px}.need1{font-size:13.5px}.need1 span{font-size:12.5px}}
+
+/* 하루 시간표 */
+.day{margin-top:36px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--card)}
+.day .row{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid rgba(208,197,175,.16)}
+.day .row:last-child{border-bottom:0}
+.day .t{padding:20px 22px;color:var(--gold);font-weight:600;font-size:15px;border-right:1px solid rgba(208,197,175,.16);background:rgba(201,169,106,.05)}
+.day .b{padding:20px 24px}
+.day .b strong{display:block;font-weight:500;font-size:17.5px;color:var(--ink);margin-bottom:4px}
+.day .b span{display:block;color:var(--mut);font-size:15px;line-height:1.7}
+.day .row.brk .t,.day .row.brk .b{background:rgba(201,169,106,.08)}
+.day .row.brk .b strong{color:var(--gold)}
+@media(max-width:760px){.day .row{grid-template-columns:minmax(0,1fr)}.day .t{border-right:0;border-bottom:1px solid rgba(208,197,175,.12);padding:14px 18px}.day .b{padding:14px 18px 18px}}
+
+/* 커리큘럼 세션 (curriculum 밀도) */
+.cur{margin-top:28px}
+.se{display:grid;grid-template-columns:120px 1fr;gap:28px;padding:34px 0;border-top:1px solid var(--line)}
+.se:last-child{border-bottom:1px solid var(--line)}
+.se .t{color:var(--gold);font-weight:600;font-size:15.5px;line-height:1.5}
+.se .t i{display:block;font-style:normal;font-weight:300;font-size:42px;line-height:1.1;margin-bottom:4px}
+.se h3{font-size:22px;line-height:1.4;font-weight:500}
+.se .c{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px}
+.se small{display:block;color:var(--gold);font-weight:600;font-size:13.5px;margin-bottom:6px}
+.se .c ul{list-style:none}
+.se .c li{padding:4px 0 4px 16px;position:relative;line-height:1.7;color:var(--mut);font-size:15.5px}
+.se .c li:before{content:'·';position:absolute;left:3px;font-weight:900;color:var(--gold)}
+.se .f{display:grid;grid-template-columns:1.25fr 1fr;margin-top:18px;background:rgba(201,169,106,.06);border:1px solid rgba(201,169,106,.22)}
+.se .f div{padding:14px 18px;line-height:1.65;font-size:15px;color:var(--mut)}
+.se .f div+div{border-left:1px solid rgba(201,169,106,.22)}
+.se .f b{display:block;color:var(--gold);font-weight:600;font-size:13px;margin-bottom:4px}
+@media(max-width:760px){
+  .se{grid-template-columns:minmax(0,1fr);gap:12px;padding:26px 0}
+  .se .t i{display:inline;font-size:28px;margin-right:8px}
+  .se .c,.se .f{grid-template-columns:minmax(0,1fr)}
+  .se .f div+div{border-left:0;border-top:1px solid rgba(201,169,106,.22)}
+  .se h3{font-size:19px}
+}
+
+.op4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card);margin-top:28px}
+.op4 div{padding:22px 20px}
+.op4 div+div{border-left:1px solid rgba(208,197,175,.16)}
+.op4 b{display:block;font-weight:600;color:var(--gold);margin-bottom:6px}
+.op4 p{line-height:1.7;font-size:15px;color:var(--mut);margin:0}
+@media(max-width:900px){.op4{grid-template-columns:1fr 1fr}.op4 div:nth-child(3){border-left:0}.op4 div:nth-child(n+3){border-top:1px solid rgba(208,197,175,.16)}}
+@media(max-width:560px){.op4{grid-template-columns:minmax(0,1fr)}.op4 div+div{border-left:0;border-top:1px solid rgba(208,197,175,.16)}}
+
+.fee{display:grid;grid-template-columns:auto 1fr;gap:20px 56px;align-items:center;margin-top:16px;padding:30px 34px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(120deg,rgba(201,169,106,.12),rgba(201,169,106,.02))}
+.fee small{display:block;color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.14em}
+.fee p{font-size:17px;line-height:1.3;margin-top:6px}
+.fee p b{font:500 38px/1.2 'Noto Serif KR',serif;color:var(--gold);margin-right:3px}
+.fee span{display:block;font-size:13.5px;color:var(--mut);margin-top:4px}
+.fee ul{list-style:none;font-size:15px;color:var(--mut);border-left:1px solid var(--line);padding-left:40px}
+.fee li{padding:3px 0}
+@media(max-width:760px){.fee{grid-template-columns:minmax(0,1fr);padding:24px 22px}.fee ul{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:14px}.fee p b{font-size:32px}}
+
+/* 결제 블록 */
+#pay{scroll-margin-top:100px}
 .pg{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:start;margin-top:36px}
-.st2{font:500 19px/1.4 'Noto Serif KR',serif;margin:44px 0 16px;display:flex;align-items:center;gap:12px}
-.st2:first-child{margin-top:0}
+.st2{font:500 19px/1.4 'Noto Serif KR',serif;margin:0 0 16px;display:flex;align-items:center;gap:12px}
 .st2 i{font-style:normal;width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-size:14px;display:grid;place-items:center;flex:none}
-.mods{display:grid;gap:12px;margin:0}
-.mod{padding:18px 22px;border:1px solid rgba(208,197,175,.24);border-radius:4px;background:var(--card)}
-.mod small{display:block;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
-.mod p{margin:0;color:var(--ink);font-size:15.5px;line-height:1.7}
 .tw{background:#fff;border-radius:6px;overflow:hidden;min-height:120px}
 #pb{width:100%;margin-top:22px;padding:19px;font-size:17px}
 #pb:disabled{filter:grayscale(.85) brightness(.58);cursor:not-allowed}
 #er2{color:#E39B7B;margin-top:14px;font-size:15px}
-.msg{padding:16px 20px;border:1px solid rgba(227,155,123,.7);border-radius:4px;color:#f0c3ae;background:rgba(227,155,123,.08);margin-top:22px;font-size:15.5px}
+.msg{padding:16px 20px;border:1px solid rgba(227,155,123,.7);border-radius:4px;color:#f0c3ae;background:rgba(227,155,123,.08);margin:0 0 22px;font-size:15.5px}
 .nt{color:var(--mut);font-size:14px;margin-top:20px;line-height:1.9}
 .nt a{color:var(--gold)}
 .osum{position:sticky;top:104px;padding:30px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
@@ -41,65 +105,529 @@ h1{font-size:clamp(26px,3.2vw,38px);line-height:1.3;margin-top:8px}
 .osum .am div{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;color:var(--mut);padding:3px 0}
 .osum .am .tt{color:var(--ink);font-size:16px;margin-top:8px;padding-top:14px;border-top:1px solid rgba(208,197,175,.16)}
 .osum .am .tt b{font:500 25px/1.2 'Noto Serif KR',serif;color:var(--gold)}
-.hero-photo{margin-top:28px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0b0b0d}
-.hero-photo img{width:100%;height:auto;display:block;opacity:.92}
-@media(max-width:900px){
-  .pg{grid-template-columns:minmax(0,1fr);gap:30px}
-  .osum{position:static;order:-1;padding:24px}
-  main{padding:100px 0 64px}
-}
-@media(max-width:760px){
-  h1{font-size:24px}
-  .st2{font-size:16.5px}
-  .st2 i{font-size:12.5px}
-  .mod p{font-size:14.5px}
-  #pb{font-size:15.5px}
-  #er2{font-size:13.5px}
-  .msg{font-size:14px}
-  .nt{font-size:13px}
-  .osum h2{font-size:13px}
-  .osum dl{font-size:14px}
-  .osum dt{font-size:12px}
-  .osum .am div{font-size:13.5px}
-  .osum .am .tt{font-size:14.5px}
-  .osum .am .tt b{font-size:21px}
-}
+@media(max-width:900px){.pg{grid-template-columns:minmax(0,1fr);gap:30px}.osum{position:static;order:-1;padding:24px}}
+@media(max-width:760px){.st2{font-size:16.5px}#pb{font-size:15.5px}.osum .am .tt b{font-size:21px}}
+[hidden]{display:none!important}
 </style>
 </head>
-<body>
+<body class="t-ent">
 <header>
   <div class="w">
-    <a class="br" href="/academius.html">AI 아카데미우스<small>기업 실무교육 · 결제</small></a>
-    <a class="btn o" href="/academius.html">공간 안내</a>
+    <a class="br" href="/academius.html">AI 아카데미우스<small>기업 맞춤 실무교육 · 결제</small></a>
+    <nav>
+      <a href="#hours">하루 일정</a>
+      <a href="#curriculum">커리큘럼</a>
+      <a href="#faculty">교수진</a>
+      <a href="#pay">결제</a>
+    </nav>
+    <a class="btn" href="#pay">결제하기</a>
+    <button class="mb2" aria-label="메뉴" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
+<div class="mn2" aria-hidden="true">
+  <a href="/academius.html">AI 아카데미우스 홈</a>
+  <a href="#hours">하루 일정</a>
+  <a href="#curriculum">커리큘럼</a>
+  <a href="#faculty">교수진</a>
+  <a href="#pay">결제하기</a>
+  <a href="/academius.html#ent">기업 과정</a>
+</div>
 
 <main>
+<section id="hero">
+  <div class="hvb" aria-hidden="true">
+    <div class="hvm">
+      <picture>
+        <source media="(max-width:760px)" srcset="/academius/spacem.webp?v=27">
+        <img src="/academius/space.webp?v=27" width="1600" height="900" alt="">
+      </picture>
+      <video muted loop playsinline preload="none" src="/academius/space.mp4?v=27" data-m="/academius/spacem.mp4?v=27"></video>
+    </div>
+  </div>
   <div class="w">
-    <p class="cr"><a href="/academius.html">AI 아카데미우스</a><i>›</i><b>결제</b></p>
-    <p class="eb">견적번호 CDSA-2026-1230-01</p>
-    <h1>(주)유라스코리아 AI 실무교육 결제</h1>
+    <p class="cr">
+      <a href="/">CDSA 홈</a><i>›</i>
+      <a href="/academius.html">AI 아카데미우스</a><i>›</i>
+      <a href="/academius.html#ent">기업 과정</a><i>›</i>
+      <b>유라스코리아 맞춤 교육</b>
+    </p>
+    <div>
+      <p class="eb">기업 맞춤 과정 · 견적번호 CDSA-2026-1230-01</p>
+      <h1 style="font-size:clamp(30px,4.2vw,52px)">일본 수입·수출 식품 실무<br>맞춤형 AI 업무자동화</h1>
+      <p class="st">(주)유라스코리아 · 1일 과정</p>
+      <p class="lead">수출 검토와 견적·제안서를 자동화하고,<br>시장조사와 상품 추천까지 <b>하루 만에</b> 실습합니다.</p>
+      <div class="meta">
+        <div><b>1일 6시간</b><span>2027-01-15(금)</span></div>
+        <div><b>6명</b><span>유라스코리아 단독</span></div>
+        <div><b>결과물</b><span>검토·견적·추천 템플릿</span></div>
+      </div>
+      <p class="need1"><b>일시</b>2027-01-15(금) 10:00~17:00 · 중식 12:00~13:00 별도</p>
+      <p class="need1 tl"><b>장소</b>아카데미우스 교육장 (서울 금천구 벚꽃로36길 30, 가산KS타워 622호)<span>실습 교재 · 프롬프트 템플릿 포함 · 세부 비중은 사전 협의로 조정 가능</span></p>
+      <div class="bs">
+        <a class="btn" href="#pay">1,100,000원 결제</a>
+        <a class="btn o" href="#curriculum">커리큘럼 보기</a>
+      </div>
+    </div>
+    <div class="ew"><img class="emb" src="/academius/emblems/ent-4.webp?v=27" width="560" height="560" alt=""></div>
+  </div>
+</section>
+
+<section>
+  <div class="w g2">
+    <div class="rv">
+      <p class="eb">왜 이 과정인가</p>
+      <h2>수출 서류와 시장조사,<br><b>반복 업무를 AI로</b> 바꿉니다</h2>
+      <p class="tx">성분표·공정도 검토와 견적·상품제안서 작성, 일본 시장조사와 상품 추천은 같은 형식의 판단이 반복됩니다. 이 과정은 그 흐름을 프롬프트와 자동화 템플릿으로 옮기고, 참가자가 실제 업무 자료로 하루 안에 결과물을 완성합니다. 세부 비중은 사전 협의로 조정할 수 있습니다.</p>
+    </div>
+    <div class="rv">
+      <p class="eb">이런 분께 맞습니다</p>
+      <ul class="list">
+        <li>일본 수출식품 서류 검토를 매번 수작업으로 하는 실무자</li>
+        <li>견적서·상품제안서 초안을 빠르게 표준화하고 싶은 팀</li>
+        <li>식품 시장조사와 트렌드 자료를 자주 모아야 하는 기획·영업 담당</li>
+        <li>수출 후보 상품을 근거와 함께 추천하는 방식을 만들고 싶은 조직</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="hours" class="d">
+  <div class="w">
+    <div class="rv">
+      <p class="eb">하루 일정 · 2027-01-15(금)</p>
+      <h2>10시부터 17시까지, <b>실무 6시간</b></h2>
+      <p class="tx">오프닝과 환경 세팅 뒤 오전은 모듈 1, 오후는 모듈 2로 진행합니다. 마지막에 결과물을 공유하고 후속 활용을 정리합니다.</p>
+    </div>
+    <div class="day rv">
+      <div class="row">
+        <div class="t">10:00–10:30</div>
+        <div class="b"><strong>오프닝 · 실습 환경 세팅</strong><span>목표 공유, 노트북·도구 점검, 샘플 자료와 프롬프트 템플릿 배포</span></div>
+      </div>
+      <div class="row">
+        <div class="t">10:30–12:00</div>
+        <div class="b"><strong>모듈 1 · 오전</strong><span>일본 수출식품 성분표·공정도 적합성 검토 AI 자동화</span></div>
+      </div>
+      <div class="row brk">
+        <div class="t">12:00–13:00</div>
+        <div class="b"><strong>중식</strong><span>별도 시간 · 교육장 인근</span></div>
+      </div>
+      <div class="row">
+        <div class="t">13:00–14:30</div>
+        <div class="b"><strong>모듈 1 · 이어서</strong><span>견적서·상품제안서 AI 자동화 실습과 산출물 점검</span></div>
+      </div>
+      <div class="row">
+        <div class="t">14:30–16:30</div>
+        <div class="b"><strong>모듈 2 · 오후</strong><span>식품 시장조사·트렌드 분석, 일본 수출상품 추천 AI 자동화</span></div>
+      </div>
+      <div class="row">
+        <div class="t">16:30–17:00</div>
+        <div class="b"><strong>결과물 발표 · 마무리</strong><span>팀별 산출물 공유, 현업 적용 순서, 후속 과정 안내</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="curriculum">
+  <div class="w">
+    <div class="rv">
+      <p class="eb">세부 커리큘럼</p>
+      <h2>두 모듈을 <b>세션 단위</b>로 실습합니다</h2>
+      <p class="tx">아래는 계획안입니다. 사전 협의에 따라 세션 비중과 실습 자료를 조정할 수 있습니다.</p>
+    </div>
+
+    <div class="mods">
+      <div class="mod rv">
+        <div class="h">1<small>모듈 1 · 500,000원</small></div>
+        <div>
+          <h3>일본 수출식품 성분표·공정도 적합성 검토,<br>견적서 및 상품제안서 AI 자동화</h3>
+          <div class="bx">
+            <div><small>다루는 일</small>수출 검토 체크리스트, 원료·공정 정리표, 견적·제안서 초안 자동화</div>
+            <div><small>실습 산출물</small>검토 리포트 · 적합성 표 · 견적서/상품제안서 템플릿</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cur rv">
+      <div class="se">
+        <div class="t"><i>1</i>세션</div>
+        <div>
+          <h3>수출 검토 기준을 체크리스트로 만들기</h3>
+          <div class="c">
+            <div>
+              <small>핵심 이해</small>
+              <ul>
+                <li>성분표·공정도에서 반복 확인하는 항목을 구조화</li>
+                <li>표시·위생 관련 확인 포인트를 일반 체크리스트로 정리</li>
+                <li>사람 검토와 AI 초안 검토의 역할 나누기</li>
+              </ul>
+            </div>
+            <div>
+              <small>직접 실습</small>
+              <ul>
+                <li>샘플 성분표·공정도를 항목별로 분해</li>
+                <li>검토용 프롬프트와 점검 질문 세트 작성</li>
+                <li>누락·모호 표현을 찾는 초안 리포트 생성</li>
+              </ul>
+            </div>
+          </div>
+          <div class="f">
+            <div><b>1:1 코칭</b>각자 가져온 서류 형식이 체크리스트에 맞는지 함께 맞춥니다</div>
+            <div><b>남는 것</b>수출식품 검토 체크리스트 초안</div>
+          </div>
+        </div>
+      </div>
+      <div class="se">
+        <div class="t"><i>2</i>세션</div>
+        <div>
+          <h3>원료·공정 적합성 표를 자동으로 채우기</h3>
+          <div class="c">
+            <div>
+              <small>핵심 이해</small>
+              <ul>
+                <li>원료명·함량·공정 단계를 표로 정규화하는 방법</li>
+                <li>불확실 항목을 ‘확인 필요’로 표시하는 규칙</li>
+                <li>검토 근거를 문장으로 남기는 방식</li>
+              </ul>
+            </div>
+            <div>
+              <small>직접 실습</small>
+              <ul>
+                <li>원료·공정 정보를 표 형식으로 추출</li>
+                <li>적합성 검토 표와 확인 필요 목록 생성</li>
+                <li>담당자 확인란이 있는 검토 시트 완성</li>
+              </ul>
+            </div>
+          </div>
+          <div class="f">
+            <div><b>1:1 코칭</b>표 항목이 실제 검토 순서와 맞는지 한 줄씩 봐 드립니다</div>
+            <div><b>남는 것</b>원료·공정 적합성 표</div>
+          </div>
+        </div>
+      </div>
+      <div class="se">
+        <div class="t"><i>3</i>세션</div>
+        <div>
+          <h3>견적서·상품제안서 초안 자동화</h3>
+          <div class="c">
+            <div>
+              <small>핵심 이해</small>
+              <ul>
+                <li>견적·제안서에 공통으로 들어가는 블록 구조</li>
+                <li>상품 스펙·조건·납기 문구를 템플릿으로 고정</li>
+                <li>검토 결과를 제안 문구로 연결하는 흐름</li>
+              </ul>
+            </div>
+            <div>
+              <small>직접 실습</small>
+              <ul>
+                <li>견적서 초안 자동 생성</li>
+                <li>상품제안서 문단·표 채우기</li>
+                <li>수정 지시만으로 버전을 빠르게 바꾸는 연습</li>
+              </ul>
+            </div>
+          </div>
+          <div class="f">
+            <div><b>1:1 코칭</b>회사 톤에 맞는 문장 길이와 강조 항목을 함께 다듬습니다</div>
+            <div><b>남는 것</b>견적서·상품제안서 프롬프트 템플릿</div>
+          </div>
+        </div>
+      </div>
+      <div class="se">
+        <div class="t"><i>4</i>세션</div>
+        <div>
+          <h3>모듈 1 산출물 점검 · 현업 적용</h3>
+          <div class="c">
+            <div>
+              <small>핵심 이해</small>
+              <ul>
+                <li>AI 초안을 사람이 최종 확인하는 검수 순서</li>
+                <li>민감 정보·단가 취급 시 주의점</li>
+                <li>팀 내 공유용 폴더·버전 규칙</li>
+              </ul>
+            </div>
+            <div>
+              <small>직접 실습</small>
+              <ul>
+                <li>검토 리포트·표·견적/제안서 한 세트로 묶기</li>
+                <li>검수 체크리스트로 오류 찾기</li>
+                <li>다음 주 실제 건에 쓸 적용 순서 적기</li>
+              </ul>
+            </div>
+          </div>
+          <div class="f">
+            <div><b>1:1 코칭</b>돌아가서 첫 주에 적용할 건을 한 사람씩 정합니다</div>
+            <div><b>남는 것</b>모듈 1 실습 패키지</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mods" style="margin-top:56px">
+      <div class="mod rv">
+        <div class="h">2<small>모듈 2 · 500,000원</small></div>
+        <div>
+          <h3>식품 시장조사 및 트렌드 분석,<br>일본 수출상품 추천 AI 자동화</h3>
+          <div class="bx">
+            <div><small>다루는 일</small>시장·트렌드 리서치 에이전트, 경쟁 상품 비교, 추천 스코어카드</div>
+            <div><small>실습 산출물</small>조사 브리프 · 트렌드 요약 · 수출상품 추천표</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cur rv">
+      <div class="se">
+        <div class="t"><i>1</i>세션</div>
+        <div>
+          <h3>시장조사 리서치 에이전트 설계</h3>
+          <div class="c">
+            <div>
+              <small>핵심 이해</small>
+              <ul>
+                <li>조사 질문 → 수집 → 요약 → 근거 남기기 흐름</li>
+                <li>출처를 밝히고 불확실 정보를 분리하는 규칙</li>
+                <li>카테고리·가격대·채널 등 조사 축 잡기</li>
+              </ul>
+            </div>
+            <div>
+              <small>직접 실습</small>
+              <ul>
+                <li>일본 식품 카테고리 조사 프롬프트 작성</li>
+                <li>조사 결과를 표·요약 문장으로 정리</li>
+                <li>추가 확인이 필요한 공백 목록 만들기</li>
+              </ul>
+            </div>
+          </div>
+          <div class="f">
+            <div><b>1:1 코칭</b>팀이 실제로 쓰는 카테고리 언어로 조사 축을 맞춥니다</div>
+            <div><b>남는 것</b>시장조사 리서치 프롬프트</div>
+          </div>
+        </div>
+      </div>
+      <div class="se">
+        <div class="t"><i>2</i>세션</div>
+        <div>
+          <h3>트렌드·경쟁상품 분석 브리프</h3>
+          <div class="c">
+            <div>
+              <small>핵심 이해</small>
+              <ul>
+                <li>트렌드를 ‘유행어’가 아니라 비교 가능한 지표로 보기</li>
+                <li>경쟁 상품의 포지션·가격·클레임 비교 틀</li>
+                <li>내부 후보 상품과 외부 트렌드를 연결하는 방법</li>
+              </ul>
+            </div>
+            <div>
+              <small>직접 실습</small>
+              <ul>
+                <li>트렌드 요약 브리프 초안 생성</li>
+                <li>경쟁상품 비교표 작성</li>
+                <li>기회·리스크를 짧은 문장으로 정리</li>
+              </ul>
+            </div>
+          </div>
+          <div class="f">
+            <div><b>1:1 코칭</b>브리프가 의사결정에 바로 쓰일 만큼 짧은지 함께 다듬습니다</div>
+            <div><b>남는 것</b>트렌드·경쟁 분석 브리프</div>
+          </div>
+        </div>
+      </div>
+      <div class="se">
+        <div class="t"><i>3</i>세션</div>
+        <div>
+          <h3>일본 수출상품 추천 스코어카드</h3>
+          <div class="c">
+            <div>
+              <small>핵심 이해</small>
+              <ul>
+                <li>추천 기준(적합도·차별점·준비 난이도 등)을 점수화</li>
+                <li>근거 문장과 점수를 함께 남기는 형식</li>
+                <li>최종 후보는 사람이 고르는 의사결정 구조</li>
+              </ul>
+            </div>
+            <div>
+              <small>직접 실습</small>
+              <ul>
+                <li>후보 상품 스코어카드 템플릿 만들기</li>
+                <li>AI로 1차 점수·근거 초안 생성</li>
+                <li>팀 토론용 Top 추천안 정리</li>
+              </ul>
+            </div>
+          </div>
+          <div class="f">
+            <div><b>1:1 코칭</b>점수 항목이 회사 판단 기준과 맞는지 함께 조정합니다</div>
+            <div><b>남는 것</b>수출상품 추천 스코어카드</div>
+          </div>
+        </div>
+      </div>
+      <div class="se">
+        <div class="t"><i>4</i>세션</div>
+        <div>
+          <h3>결과물 발표 · 후속 적용</h3>
+          <div class="c">
+            <div>
+              <small>핵심 이해</small>
+              <ul>
+                <li>조사·추천 결과물을 주간 업무에 넣는 위치</li>
+                <li>모듈 1 검토 산출물과 모듈 2 추천안을 연결하는 방법</li>
+                <li>후속 심화(PB 기획·전문가 육성)로 이어질 과제 고르기</li>
+              </ul>
+            </div>
+            <div>
+              <small>직접 실습</small>
+              <ul>
+                <li>팀별 산출물 3분 공유</li>
+                <li>다음 업무에 쓸 체크리스트 확정</li>
+                <li>후속 과정 관심 주제 메모</li>
+              </ul>
+            </div>
+          </div>
+          <div class="f">
+            <div><b>1:1 코칭</b>각자 현업에서 바로 쓸 첫 과제를 정합니다</div>
+            <div><b>남는 것</b>모듈 2 실습 패키지 + 적용 메모</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="d">
+  <div class="w">
+    <div class="rv">
+      <p class="eb">소규모로 이렇게 진행합니다</p>
+      <h2>6명이 마주 앉아 <b>한 사람씩</b> 완성합니다</h2>
+    </div>
+    <div class="op4 rv">
+      <div><b>사전 협의</b><p>업무 자료와 비중을 듣고 실습 순서를 맞춥니다.</p></div>
+      <div><b>마주 앉기</b><p>6명이 서로의 화면이 보이는 서재에서 진행합니다.</p></div>
+      <div><b>1:1 코칭</b><p>세션마다 막히는 화면을 옆에서 함께 풉니다.</p></div>
+      <div><b>가져가기</b><p>교재·프롬프트 템플릿과 당일 산출물을 남깁니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <div class="rv">
+      <p class="eb">만들어 가는 것</p>
+      <h2>서재를 나설 때 <b>손에 남는 것</b></h2>
+    </div>
+    <div class="take rv">
+      <p class="sf">수출 검토·견적 자동화 패키지 + 시장조사·추천 스코어카드</p>
+      <ul>
+        <li>수출식품 검토 체크리스트</li>
+        <li>원료·공정 적합성 표</li>
+        <li>견적서·상품제안서 프롬프트 템플릿</li>
+        <li>시장조사 리서치 프롬프트</li>
+        <li>트렌드·경쟁 분석 브리프</li>
+        <li>일본 수출상품 추천 스코어카드</li>
+        <li>실습 교재 및 프롬프트 모음</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="d">
+  <div class="w">
+    <div class="rv">
+      <p class="eb">후속 과정 · 별도 협의</p>
+      <h2>같은 흐름으로 <b>더 깊게</b> 이어갈 수 있습니다</h2>
+      <p class="tx">당일 과정 이후 필요하면 아래 후속 모듈을 별도로 설계합니다.</p>
+    </div>
+    <div class="c n2 rv" style="grid-template-columns:1fr 1fr;display:grid;gap:16px;margin-top:28px">
+      <div>
+        <h3>모듈 3 · 로피아 맞춤 수출 PB상품 기획</h3>
+        <p>상품제안서 AI 자동화까지 이어서, PB 기획 문서를 실무 형식으로 다듬습니다.</p>
+      </div>
+      <div>
+        <h3>전문가 육성 심화과정</h3>
+        <p>팀 내 담당자가 템플릿을 유지·개선하고 동료에게 나눌 수 있게 심화합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="acd" class="acdb">
+  <div class="w">
+    <div class="acdb-v rv">
+      <img src="/academius/photo-1.webp?v=20?v=27" width="1672" height="941" alt="책장 앞에 가죽 의자 여덟 개가 놓인 622호 서재" loading="lazy">
+    </div>
+    <div class="rv">
+      <p class="eb">이 과정을 여는 곳</p>
+      <h2>AI 아카데미우스<b>AI를 위한 프라이빗 서재 워크샵 공간</b></h2>
+      <p class="acdb-q">트렌드를 쫓지 않습니다. 원리부터 배워 직접 만듭니다.</p>
+      <p class="tx">도구는 매주 바뀌지만 원리는 남습니다. AI 아카데미우스는 AI가 작동하는 원리를 이해하고, 내 업무에 쓸 프로그램을 직접 만드는 곳입니다. 대규모 강의 대신 소수가 마주 앉아 편하게 묻고, 함께 완성해 갑니다.</p>
+      <div class="bs">
+        <a class="btn o" href="/academius.html">아카데미우스 둘러보기</a>
+        <a class="btn o" href="/academius.html#space">공간 둘러보기</a>
+      </div>
+    </div>
+    <ul class="acdb-s rv">
+      <li><b>600+</b><span>교육 참여 기관</span></li>
+      <li><b>4년 연속</b><span>행정안전부·NIA 전문인재 과정 (2023–2026)</span></li>
+      <li><b>8종</b><span>저서 · 공저</span></li>
+      <li><b>97개</b><span>직접 만들어 공개한 작업</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="faculty" class="d">
+  <div class="w g2">
+    <div class="rv">
+      <p class="eb">누가 가르치나요</p>
+      <h2>행정안전부 <b>AI챔피언</b>을<br>설계한 CDSA가 가르칩니다</h2>
+      <p class="tx">600곳이 넘는 기관에서 강의한 한국데이터사이언티스트협회(CDSA)의 AI전문가가 한 사람씩 결과물을 봐 드립니다.</p>
+      <ul class="acdb-f">
+        <li><img src="/academius/faculty/shin-s.webp?v=27" width="240" height="300" alt="" loading="lazy"><b>신성진</b><span>AI전문가</span></li>
+        <li><img src="/academius/faculty/lee-s.webp?v=27" width="240" height="300" alt="" loading="lazy"><b>이중균</b><span>AI전문가</span></li>
+        <li><img src="/academius/faculty/hyun-s.webp?v=27" width="240" height="300" alt="" loading="lazy"><b>현중균</b><span>AI전문가</span></li>
+        <li><img src="/academius/faculty/kim-s.webp?v=27" width="240" height="300" alt="" loading="lazy"><b>김용재</b><span>AI전문가</span></li>
+      </ul>
+      <div class="bs"><a class="btn o" href="/academius.html#faculty">교수진 보기</a></div>
+    </div>
+    <div class="rv">
+      <p class="eb">자주 묻는 질문</p>
+      <details><summary>세부 커리큘럼을 바꿀 수 있나요?</summary><p>네. 견적서에 안내한 대로 세부 커리큘럼 비중은 사전 협의로 조정할 수 있습니다.</p></details>
+      <details><summary>무엇을 준비하나요?</summary><p>참가자별 노트북(Windows 또는 macOS)이 필요합니다. 가능하면 AI에 넣어도 되는 샘플 서류·상품 자료도 준비해 주세요.</p></details>
+      <details><summary>교재는 포함되나요?</summary><p>네. 실습 교재와 프롬프트 템플릿이 포함됩니다.</p></details>
+      <details><summary>전자세금계산서가 가능한가요?</summary><p>네. 교육 종료 후 전자세금계산서를 별도 발행할 수 있습니다.</p></details>
+      <details><summary>후속 과정도 있나요?</summary><p>모듈 3(로피아 맞춤 수출 PB상품 기획 및 상품제안서 AI 자동화)과 전문가 육성 심화과정은 별도 협의로 진행합니다.</p></details>
+      <details><summary>문의는 어디로 하면 되나요?</summary><p>TEL 070-8080-4475 · <a href="mailto:sjshin@cdsa.kr" style="color:var(--gold)">sjshin@cdsa.kr</a></p></details>
+    </div>
+  </div>
+</section>
+
+<section id="pay" class="d">
+  <div class="w">
+    <div class="rv">
+      <p class="eb">결제 · 견적번호 CDSA-2026-1230-01</p>
+      <h2>(주)유라스코리아 AI 실무교육 <b>결제</b></h2>
+      <p class="tx">법인카드로 토스페이먼츠 결제를 진행합니다. 결제가 끝나면 승인 내역과 영수증을 확인하실 수 있습니다.</p>
+    </div>
+
+    <div class="fee rv">
+      <div>
+        <small>합계 · VAT 포함</small>
+        <p><b>1,100,000</b>원</p>
+        <span>공급가액 1,000,000원 + 부가세 100,000원</span>
+      </div>
+      <ul>
+        <li>수신: (주)유라스코리아 · 참석 6명</li>
+        <li>일시: 2027-01-15(금) 10:00~17:00</li>
+        <li>장소: 아카데미우스 교육장 (가산KS타워 622호)</li>
+        <li>결제 수단: 법인카드 (토스페이먼츠)</li>
+        <li>전자세금계산서 발행 가능</li>
+        <li>문의: TEL 070-8080-4475 · sjshin@cdsa.kr</li>
+      </ul>
+    </div>
+
     <p class="msg" id="msg" role="alert" hidden></p>
 
     <div class="pg">
       <div>
-        <h2 class="st2"><i>1</i>교육 내용</h2>
-        <div class="mods">
-          <div class="mod">
-            <small>모듈 1</small>
-            <p>「일본 수출식품 성분표 및 공정도 적합성 검토, 견적서 및 상품제안서 AI 자동화」</p>
-          </div>
-          <div class="mod">
-            <small>모듈 2</small>
-            <p>「식품 시장조사 및 트렌드 분석, 일본 수출상품 추천 AI 자동화」</p>
-          </div>
-        </div>
-
-        <div class="hero-photo" aria-hidden="true">
-          <img src="/academius/photo-1.webp?v=20" width="1672" height="941" alt="" loading="lazy">
-        </div>
-
-        <h2 class="st2"><i>2</i>결제</h2>
+        <h2 class="st2"><i>1</i>결제</h2>
         <div class="tw" id="tw">
           <div id="payment-method"></div>
           <div id="agreement"></div>
@@ -107,9 +635,10 @@ h1{font-size:clamp(26px,3.2vw,38px);line-height:1.3;margin-top:8px}
         <p id="er2" role="alert"></p>
         <button class="btn" id="pb" type="button" disabled>1,100,000원 결제하기</button>
         <p class="nt">
-          결제 수단: 법인카드 (토스페이먼츠 카드 결제)<br>
+          공급자: 주식회사 한국데이터사이언티스트협회 (CDSA)<br>
           결제 완료 후 승인 내역과 영수증을 확인하실 수 있습니다.<br>
-          교육 종료 후 전자세금계산서를 별도 발행합니다.
+          교육 종료 후 전자세금계산서를 별도 발행합니다.<br>
+          문의: <a href="tel:07080804475">070-8080-4475</a> · <a href="mailto:sjshin@cdsa.kr">sjshin@cdsa.kr</a>
         </p>
       </div>
 
@@ -118,16 +647,20 @@ h1{font-size:clamp(26px,3.2vw,38px);line-height:1.3;margin-top:8px}
         <dl>
           <dt>견적번호</dt>
           <dd>CDSA-2026-1230-01</dd>
+          <dt>건명</dt>
+          <dd>유라스코리아 일본 수입·수출 식품 실무 맞춤형 AI 업무자동화 교육 (1일 과정)</dd>
           <dt>일시</dt>
           <dd>2027-01-15(금) 10:00~17:00</dd>
           <dt>장소</dt>
           <dd>아카데미우스 교육장 (가산KS타워 622호)</dd>
-          <dt>참석 인원</dt>
-          <dd>6명</dd>
+          <dt>참석</dt>
+          <dd>(주)유라스코리아 · 6명</dd>
+          <dt>모듈 1</dt>
+          <dd>성분표·공정도 검토, 견적·제안서 AI 자동화 · 500,000원</dd>
+          <dt>모듈 2</dt>
+          <dd>시장조사·트렌드, 수출상품 추천 AI 자동화 · 500,000원</dd>
           <dt>결제 수단</dt>
           <dd>법인카드</dd>
-          <dt>공급자</dt>
-          <dd>주식회사 한국데이터사이언티스트협회 (CDSA)</dd>
         </dl>
         <div class="am">
           <div><span>공급가액</span><span>1,000,000원</span></div>
@@ -137,19 +670,83 @@ h1{font-size:clamp(26px,3.2vw,38px);line-height:1.3;margin-top:8px}
       </aside>
     </div>
   </div>
+</section>
+
+<section>
+  <div class="w">
+    <div class="rv">
+      <p class="eb">같은 서재의 기업 과정</p>
+      <h2>공개 과정으로도 <b>이어갈 수 있습니다</b></h2>
+    </div>
+    <div class="c n3 rv">
+      <a href="/academius-corp-vibe.html">
+        <img src="/academius/emblems/pro-3.webp?v=27" alt="" width="84" height="84" loading="lazy">
+        <p>기업 과정</p>
+        <h3>기업 맞춤형 바이브코딩</h3>
+        <p>일정 협의 · 우리 회사 단독</p>
+      </a>
+      <a href="/academius-corp-job.html">
+        <img src="/academius/emblems/ent-4.webp?v=27" alt="" width="84" height="84" loading="lazy">
+        <p>기업 과정</p>
+        <h3>직무별 맞춤형 바이브코딩 & AI 실무</h3>
+        <p>직무 선택 · 일정 협의</p>
+      </a>
+      <a href="/academius-axp10.html">
+        <img src="/academius/emblems/pro-2.webp?v=27" alt="" width="84" height="84" loading="lazy">
+        <p>기업 과정</p>
+        <h3>AXP-10 생성형 AI 실무 심화</h3>
+        <p>2일 16시간 · 6~8명</p>
+      </a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="w">
-    ㈜한국데이터사이언티스트협회 (CDSA) · 325-88-02939 · 대표 신성진<br>
+    주식회사 한국데이터사이언티스트협회 (CDSA)<br>
     서울특별시 금천구 벚꽃로36길 30, 6층 622호 (가산동, 가산 KS TOWER)<br>
+    문의: TEL 070-8080-4475 · <a href="mailto:sjshin@cdsa.kr">sjshin@cdsa.kr</a><br>
     <a href="/privacy.html">개인정보처리방침</a> · <a href="/academius.html">AI 아카데미우스</a> · <a href="/">cdsa.kr</a>
   </div>
 </footer>
 
 <script>
+(function(){
+  var v=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.08});
+    v.forEach(function(x){o.observe(x)});
+  } else v.forEach(function(x){x.classList.add('in')});
+})();
+</script>
+<script>
+(function(){
+  var v=document.querySelector('#hero .hvb video');
+  if(!v) return;
+  var c=navigator.connection||{};
+  if(matchMedia('(max-width:760px)').matches && v.dataset.m) v.src=v.dataset.m;
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData) return;
+  new IntersectionObserver(function(e){
+    e.forEach(function(x){
+      if(x.isIntersecting){var p=v.play(); if(p&&p.catch)p.catch(function(){})}
+      else v.pause();
+    });
+  },{threshold:.05}).observe(v);
+})();
+</script>
+<script>
+(function(){
+  var b=document.body,m=document.querySelector('.mb2');
+  if(!m) return;
+  function t(o){b.classList.toggle('mo2',o);m.setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':''}
+  m.onclick=function(){t(!b.classList.contains('mo2'))};
+  document.querySelectorAll('.mn2 a').forEach(function(a){a.onclick=function(){t(false)}});
+  addEventListener('keydown',function(e){if(e.key==='Escape')t(false)});
+})();
+</script>
+<script>
 (async function () {
-  // 기존 결제 페이지와 동일한 live 위젯 클라이언트 키 (TOSS_SECRET_KEY 와 쌍을 맞춰야 함)
   var LIVE_CLIENT_KEY = 'live_gck_Gv6LjeKD8ab7wdXZRBEw3wYxAdXy';
   var CLIENT_KEY = (typeof window.__TOSS_CLIENT_KEY === 'string' && window.__TOSS_CLIENT_KEY)
     ? window.__TOSS_CLIENT_KEY
@@ -170,12 +767,10 @@ h1{font-size:clamp(26px,3.2vw,38px);line-height:1.3;margin-top:8px}
     msg.textContent = text || '';
     msg.hidden = !text;
   }
-
   function err(text) {
     er.textContent = text || '';
     return false;
   }
-
   function oid() {
     return PREFIX + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
   }
@@ -202,7 +797,7 @@ h1{font-size:clamp(26px,3.2vw,38px);line-height:1.3;margin-top:8px}
     ready = true;
     pb.disabled = false;
   } catch (e) {
-    say('결제 화면을 불러오지 못했습니다. 새로 고침 후에도 같으면 관리자에게 문의해 주세요.');
+    say('결제 화면을 불러오지 못했습니다. 새로 고침 후에도 같으면 070-8080-4475 또는 sjshin@cdsa.kr 로 문의해 주세요.');
   }
 
   pb.addEventListener('click', async function () {
